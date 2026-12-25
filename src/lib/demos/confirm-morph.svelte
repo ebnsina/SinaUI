@@ -10,12 +10,12 @@
 {#snippet bin()}<HugeiconsIcon icon={Delete02Icon} size={18} />{/snippet}
 
 <ConfirmMorph
-	label="Delete pattern"
+	label="Delete chapter"
 	icon={bin}
 	question="Delete it?"
 	confirmLabel="Delete"
 	pendingLabel="Deleting…"
-	doneLabel="Pattern deleted"
+	doneLabel="Chapter deleted"
 	failedLabel="Couldn’t delete"
 	onconfirm={remove}
 	onundo={() => {}}

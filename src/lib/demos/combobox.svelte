@@ -2,14 +2,14 @@
 	import { Combobox } from '#lib';
 
 	const cities = {
+		Baghdad: 'Iraq',
 		Bukhara: 'Uzbekistan',
-		Bursa: 'Türkiye',
 		Cairo: 'Egypt',
-		Dhaka: 'Bangladesh',
+		Córdoba: 'Spain',
+		Damascus: 'Syria',
 		Fez: 'Morocco',
 		Isfahan: 'Iran',
-		Lahore: 'Pakistan',
-		Rajshahi: 'Bangladesh'
+		Samarkand: 'Uzbekistan'
 	};
 	let city = $state<string | null>(null);
 </script>

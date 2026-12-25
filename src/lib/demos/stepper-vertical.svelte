@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { Stepper } from '#lib';
 
-	let step = $state<string | null>('weave');
+	let step = $state<string | null>('write');
 	const steps = [
-		{ value: 'warp', label: 'Warp', note: 'Tie the long threads', text: 'Tie 240 threads to the top beam, then pull them tight.' },
-		{ value: 'weave', label: 'Weave', note: 'Row by row', text: 'Pass the wool over and under. Press each row down before the next.' },
-		{ value: 'cut', label: 'Cut', note: 'Off the loom', text: 'Cut the threads a hand’s width from the edge.' },
-		{ value: 'wash', label: 'Wash', note: 'Then dry it flat', text: 'Wash it in cold water, and dry it flat for two days.' }
+		{ value: 'rule', label: 'Rule', note: 'Mark the lines', text: 'Press the paper on a corded board, so every line sits straight.' },
+		{ value: 'write', label: 'Write', note: 'Page by page', text: 'Copy the text with a reed pen. Check each page against the original.' },
+		{ value: 'sew', label: 'Sew', note: 'Into one block', text: 'Fold the pages into small groups, then sew the groups together.' },
+		{ value: 'cover', label: 'Cover', note: 'In leather', text: 'Paste on the covers, and fold the flap over the front edge.' }
 	];
 </script>
 
-<Stepper label="Make a rug" {steps} orientation="vertical" ondone={() => {}} bind:value={step}>
+<Stepper label="Make a book" {steps} orientation="vertical" ondone={() => {}} bind:value={step}>
 	{#snippet panel(current)}{current.text}{/snippet}
-	{#snippet finished()}<strong>Your rug is ready.</strong> Turn it around once a year so it wears evenly.{/snippet}
+	{#snippet finished()}<strong>Your book is ready.</strong> Keep it flat, away from sun and damp.{/snippet}
 </Stepper>

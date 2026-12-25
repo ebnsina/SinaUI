@@ -7,8 +7,8 @@
 <div>
 	<Skeleton {loading} picture lines={3}>
 		<article>
-			<AvatarGroup label="Weaver" people={[{ name: 'Leyla Karimova' }]} />
-			<p><strong>Leyla Karimova</strong><br />Finished the medallion last night.<br />Starts the border on Monday.</p>
+			<AvatarGroup label="Scholar" people={[{ name: 'Ibn al-Haytham' }]} />
+			<p><strong>Ibn al-Haytham</strong><br />Finished the sixth book last night.<br />Starts the seventh on Monday.</p>
 		</article>
 	</Skeleton>
 </div>

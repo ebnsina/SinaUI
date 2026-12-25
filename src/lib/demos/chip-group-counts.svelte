@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { ChipGroup } from '#lib';
 
-	let sizes = $state(['runner']);
+	let languages = $state(['persian']);
 </script>
 
 <ChipGroup
-	label="Rug size"
+	label="Language"
 	options={[
-		{ value: 'runner', label: 'Runner', count: 12 },
-		{ value: 'room', label: 'Room size', count: 48 },
-		{ value: 'palace', label: 'Palace', count: 0, disabled: true }
+		{ value: 'persian', label: 'Persian', count: 12 },
+		{ value: 'arabic', label: 'Arabic', count: 48 },
+		{ value: 'syriac', label: 'Syriac', count: 0, disabled: true }
 	]}
-	bind:value={sizes}
+	bind:value={languages}
 />

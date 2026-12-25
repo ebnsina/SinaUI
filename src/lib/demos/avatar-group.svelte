@@ -2,18 +2,18 @@
 	import { AvatarGroup } from '#lib';
 
 	const people = [
-		{ name: 'Leyla Karimova', src: '/people/leyla.svg' },
-		{ name: 'Amina Rahman', src: '/people/amina.svg' },
-		{ name: 'Yusuf Demir', src: '/people/yusuf.svg' },
-		{ name: 'Zahra Haddad' },
-		{ name: 'Idris Khan' },
-		{ name: 'Farah Aziz' },
-		{ name: 'Omar Said' }
+		{ name: 'Ibn al-Haytham', src: '/photos/valley.jpg' },
+		{ name: 'Al-Ijliyya', src: '/photos/forest.jpg' },
+		{ name: 'Al-Jazari', src: '/photos/tree.jpg' },
+		{ name: 'Jabir ibn Hayyan' },
+		{ name: 'Al-Biruni' },
+		{ name: 'Ibn Sina' },
+		{ name: 'Thabit ibn Qurra' }
 	];
 	let count = $state(6);
 </script>
 
-<AvatarGroup label="Weavers" people={people.slice(0, count)} />
+<AvatarGroup label="Scholars" people={people.slice(0, count)} />
 <div>
 	<button
 		type="button"
@@ -21,7 +21,7 @@
 		disabled={count === people.length}
 		onclick={() => count++}
 	>
-		Add a weaver
+		Add a scholar
 	</button>
 	<button type="button" class="kit-button small" disabled={count === 1} onclick={() => count--}>
 		Remove one

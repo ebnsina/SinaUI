@@ -80,6 +80,8 @@
 		...rest
 	}: Props = $props();
 
+	const uid = $props.id();
+
 	let refused = $state<string>();
 	/** Read out when a file arrives or fails. */
 	let news = $state('');
@@ -172,7 +174,7 @@
 	invalid={error || refused ? true : undefined}
 	{disabled}
 >
-	<FieldLabel class="kit-label">{label}</FieldLabel>
+	<FieldLabel class="kit-label"><span id="{uid}-label">{label}</span></FieldLabel>
 	<FileInput
 		bind:value
 		class="kit-files"
@@ -188,7 +190,10 @@
 				<span class="sheet front">{@render icon('up', 18)}</span>
 			</span>
 			<!-- Its press area is the whole box. -->
-			<FileInputTrigger class="kit-files-choose">{chooseLabel}</FileInputTrigger>
+			<!-- Said with its own words first, so voice control can press what it reads. -->
+			<FileInputTrigger class="kit-files-choose" aria-labelledby="{uid}-choose {uid}-label">
+				<span id="{uid}-choose">{chooseLabel}</span>
+			</FileInputTrigger>
 			<span class="prompt">{prompt}</span>
 			{#if hint}<FieldDescription class="kit-files-hint">{hint}</FieldDescription>{/if}
 		</FileInputDropzone>
@@ -495,7 +500,7 @@
 		&::after {
 			position: absolute;
 			inset: 0;
-			background: var(--kit-ink);
+			background: var(--kit-accent);
 			content: '';
 			scale: var(--part) 1;
 			transform-origin: left;
@@ -553,10 +558,6 @@
 	}
 
 	:global {
-		.kit-files-field {
-			max-width: 28rem;
-		}
-
 		.kit-files {
 			container-type: inline-size;
 			display: grid;
@@ -633,7 +634,7 @@
 		}
 
 		.kit-files-zone[data-dragging] {
-			border-color: var(--kit-ink);
+			border-color: var(--kit-accent);
 			background: var(--kit-fill);
 		}
 

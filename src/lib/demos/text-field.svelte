@@ -5,8 +5,8 @@
 </script>
 
 <TextField
-	label="Pattern name"
-	placeholder="Eight-point star"
-	hint="Weavers see this on the order."
+	label="Chapter name"
+	placeholder="On mirrors"
+	hint="Readers see this in the contents."
 	bind:value={name}
 />

@@ -5,7 +5,7 @@
 </script>
 
 <SegmentedControl
-	label="Rug size"
+	label="Page size"
 	options={[
 		{ value: 'small', label: 'Small' },
 		{ value: 'medium', label: 'Medium' },

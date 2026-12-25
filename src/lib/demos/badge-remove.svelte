@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Badge } from '#lib';
 
-	const all = ['Wool', 'Hand-knotted', 'Under $200'];
+	const all = ['Astronomy', 'Handwritten', 'Before 1100'];
 	let filters = $state(all);
 	let reset: HTMLButtonElement;
 

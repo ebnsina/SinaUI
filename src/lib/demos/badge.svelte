@@ -3,7 +3,7 @@
 
 	const stages = [
 		{ label: 'Draft' },
-		{ label: 'On the loom', dot: 'live' },
+		{ label: 'Being copied', dot: 'live' },
 		{ label: 'Drying', tone: 'info' },
 		{ label: 'Ready', tone: 'success' }
 	] as const;

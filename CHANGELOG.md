@@ -57,3 +57,10 @@
 - The library is now called Sina UI, and its site is ready for GitHub Pages.
 - A shorter footer: guides, the four component groups and the files for coding agents.
 - `llms.txt`, the Markdown pages and the agent skill use full web addresses, so an agent can open them from anywhere.
+- New landing page: a wall of live components, a small library app built from them, tiles to try motion, keys, theme and code, and a list of every component.
+- Fields, selects, progress and file drop fill the space they are in. Before, they stopped at a fixed width.
+- Drawer: a `class` for the look of its button.
+- Every example now comes from the Islamic Golden Age: its books, scholars and instruments.
+- File drop: its button is announced with the words on it, so voice control can press it. A text field without a hint no longer leaves a gap below.
+- Example pictures are nature photos.
+- Colors: seven ready accents (blue, violet, pink, orange, emerald, sky and lime) through `data-accent`, or your own through `--kit-accent`. It reaches everything that is on, current or chosen, from buttons to the open page, avatars and tags. Pick one in the Theme menu. Black is still the default.

@@ -6,8 +6,8 @@
 </script>
 
 <div>
-	<Avatar name="Leyla Karimova" src="/people/leyla.svg" {status} decorative />
-	<p><strong>Leyla Karimova</strong><br />{online ? 'At the loom' : 'Back tomorrow'}</p>
+	<Avatar name="Ibn al-Haytham" src="/photos/valley.jpg" {status} decorative />
+	<p><strong>Ibn al-Haytham</strong><br />{online ? 'Reading now' : 'Back tomorrow'}</p>
 </div>
 <button type="button" class="kit-button small" onclick={() => (online = !online)}>
 	{online ? 'Go offline' : 'Go online'}

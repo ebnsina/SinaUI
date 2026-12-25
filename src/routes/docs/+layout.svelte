@@ -162,11 +162,12 @@
 
 	.here a[aria-current] {
 		background: none;
-		color: var(--kit-ink);
+		color: var(--kit-accent-ink);
 	}
 
 	a[aria-current] {
-		background: var(--kit-fill);
+		background: var(--kit-accent-fill);
+		color: var(--kit-accent-ink);
 		font-weight: 500;
 	}
 

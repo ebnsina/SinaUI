@@ -102,7 +102,7 @@
 			border: 1px solid var(--kit-control);
 			border-radius: var(--kit-radius-mark);
 			background: var(--kit-surface);
-			color: var(--kit-on-ink);
+			color: var(--kit-on-accent);
 			cursor: pointer;
 			transition:
 				background-color var(--kit-press) ease,
@@ -111,8 +111,8 @@
 		}
 
 		.kit-checkbox:is([data-checked], [data-indeterminate]) {
-			border-color: var(--kit-ink);
-			background: var(--kit-ink);
+			border-color: var(--kit-accent);
+			background: var(--kit-accent);
 		}
 
 		.kit-checkbox:active:not([data-disabled]) {

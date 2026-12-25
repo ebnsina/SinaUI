@@ -3,7 +3,7 @@
 </script>
 
 <div>
-	<Alert title="The studio closes on Friday" tone="info">Orders placed after noon ship on Monday.</Alert>
+	<Alert title="The library closes on Friday" tone="info">Orders placed after noon ship on Monday.</Alert>
 </div>
 
 <style>

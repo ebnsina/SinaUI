@@ -3,16 +3,16 @@
 </script>
 
 <p>
-	Woven by
+	Written by
 	<HoverCard href="/docs">
-		Leyla Karimova
+		Ibn al-Haytham
 		{#snippet card()}
-			<strong>Leyla Karimova</strong>
-			<span>Weaves in Bukhara. Known for stars with sixteen points.</span>
-			<small>42 rugs since 2009</small>
+			<strong>Ibn al-Haytham</strong>
+			<span>Studied light in Cairo, and proved his ideas by testing them.</span>
+			<small>Born in Basra, around 965</small>
 		{/snippet}
 	</HoverCard>
-	over nine weeks.
+	over about ten years.
 </p>
 
 <style>

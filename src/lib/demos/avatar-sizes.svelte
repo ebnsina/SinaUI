@@ -2,6 +2,6 @@
 	import { Avatar } from '#lib';
 </script>
 
-<Avatar name="Leyla Karimova" src="/people/leyla.svg" size="small" />
-<Avatar name="Leyla Karimova" src="/people/leyla.svg" size="medium" />
-<Avatar name="Leyla Karimova" src="/people/leyla.svg" size="large" />
+<Avatar name="Ibn al-Haytham" src="/photos/valley.jpg" size="small" />
+<Avatar name="Ibn al-Haytham" src="/photos/valley.jpg" size="medium" />
+<Avatar name="Ibn al-Haytham" src="/photos/valley.jpg" size="large" />

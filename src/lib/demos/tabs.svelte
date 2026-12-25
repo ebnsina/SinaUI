@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { Tabs } from '#lib';
 
-	const threads = [
-		{ value: 'warp', label: 'Warp', text: 'The long threads, held tight on the loom.' },
-		{ value: 'weft', label: 'Weft', text: 'The thread that travels across, over and under. It can change color from row to row, so stripes and checks begin here. Pack it close for a heavy cloth, or leave it loose for a light one.' },
-		{ value: 'selvedge', label: 'Selvedge', text: 'The finished edge that stops cloth fraying.' }
+	const parts = [
+		{ value: 'plate', label: 'Plate', text: 'A flat disc, engraved for one latitude.' },
+		{ value: 'rete', label: 'Rete', text: 'A pierced map of the stars that turns over the plate. Each pointer is one bright star, so you line it up with the sky and read the hour. It is cut away as much as it can be, so the lines underneath stay easy to read.' },
+		{ value: 'alidade', label: 'Alidade', text: 'A ruler on the back, for sighting a star.' }
 	];
 </script>
 
-<Tabs label="Parts of a cloth" tabs={threads}>
+<Tabs label="Parts of an astrolabe" tabs={parts}>
 	{#snippet panel(tab)}{tab.text}{/snippet}
 </Tabs>

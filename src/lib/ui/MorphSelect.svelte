@@ -33,7 +33,7 @@
 		options: Option[];
 		value?: string | null;
 		placeholder?: string;
-		/** Adds a search field that says this, like "Find a weaver". */
+		/** Adds a search field that says this, like "Find an author". */
 		search?: string;
 		emptyLabel?: string;
 		/** As wide as its choice, across from its label. For settings and lists of properties. */
@@ -166,7 +166,6 @@
 		display: grid;
 		gap: 0.5rem;
 		width: 100%;
-		max-width: 18rem;
 	}
 
 	.compact {
@@ -495,6 +494,7 @@
 
 		/* Keeps its place in every row, so the notes beside it line up. */
 		.kit-select-check {
+			color: var(--kit-accent-ink);
 			display: grid;
 			flex: none;
 			width: 1.125rem;

@@ -13,8 +13,8 @@
 	align="center"
 	class="ghost"
 	trigger="Why the wait?"
-	title="Wool dries slowly"
-	description="Dyed yarn needs two days in the shade before anyone can weave with it."
+	title="Ink dries slowly"
+	description="A fresh page needs a few hours in the shade before anyone can turn it."
 >
 	<PopoverClose class="kit-button small">Got it</PopoverClose>
 </Popover>

@@ -5,7 +5,7 @@
 </script>
 
 <TextField
-	label="Notes for the weaver"
+	label="Notes for the scribe"
 	multiline
 	maxlength={200}
 	placeholder="Anything we should know?"

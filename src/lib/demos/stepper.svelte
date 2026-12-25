@@ -13,7 +13,7 @@
 </script>
 
 <Stepper
-	label="Order a rug"
+	label="Order a copy"
 	steps={[
 		{ value: 'size', label: 'Size', note: 'How big' },
 		{
@@ -43,15 +43,15 @@
 		{:else if current.value === 'name'}
 			<TextField
 				label="Your name"
-				hint="We write it on the back."
+				hint="The scribe writes it on the first page."
 				error={missing ? 'Add a name first.' : undefined}
 				bind:value={() => name, (next) => ((name = next), (missing = false))}
 			/>
 		{:else}
-			A {size} rug for {name}.
+			A {size} copy for {name}.
 		{/if}
 	{/snippet}
 	{#snippet finished()}
-		<strong>Order sent.</strong> We start on your {size} rug tomorrow, {name}.
+		<strong>Order sent.</strong> The scribe starts your {size} copy tomorrow, {name}.
 	{/snippet}
 </Stepper>

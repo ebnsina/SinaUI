@@ -370,6 +370,7 @@
 
 		/* Today has a dot, so it never looks picked. */
 		.kit-calendar-day[data-today] {
+			color: var(--kit-accent-ink);
 			font-weight: 600;
 			text-decoration: none;
 		}
@@ -387,9 +388,9 @@
 
 		.kit-calendar-day[data-range-middle] {
 			border-radius: 0;
-			background: var(--kit-fill);
+			background: var(--kit-accent-fill);
 			box-shadow: none;
-			color: var(--kit-ink);
+			color: var(--kit-accent-ink);
 		}
 
 		.kit-calendar-day:is(
@@ -397,8 +398,8 @@
 				[data-range-start],
 				[data-range-end]
 			) {
-			background: var(--kit-ink);
-			color: var(--kit-on-ink);
+			background: var(--kit-accent);
+			color: var(--kit-on-accent);
 		}
 
 		/* The ends of a range are square on the inside, where the days between join them. */

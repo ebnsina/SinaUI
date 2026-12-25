@@ -8,12 +8,12 @@
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { MorphSelect } from '#lib';
 
-	let status = $state<string | null>('weaving');
+	let status = $state<string | null>('copying');
 	let size = $state<string | null>('m');
 </script>
 
 {#snippet planned()}<HugeiconsIcon icon={CircleIcon} size={18} />{/snippet}
-{#snippet weaving()}<HugeiconsIcon icon={PlayCircleIcon} size={18} />{/snippet}
+{#snippet copying()}<HugeiconsIcon icon={PlayCircleIcon} size={18} />{/snippet}
 {#snippet paused()}<HugeiconsIcon icon={PauseCircleIcon} size={18} />{/snippet}
 {#snippet done()}<HugeiconsIcon icon={CheckmarkCircle02Icon} size={18} />{/snippet}
 
@@ -23,7 +23,7 @@
 		label="Status"
 		options={[
 			{ value: 'planned', label: 'Planned', icon: planned },
-			{ value: 'weaving', label: 'Weaving', icon: weaving },
+			{ value: 'copying', label: 'Copying', icon: copying },
 			{ value: 'paused', label: 'Paused', icon: paused },
 			{ value: 'done', label: 'Done', icon: done }
 		]}
@@ -33,9 +33,9 @@
 		compact
 		label="Size"
 		options={[
-			{ value: 's', label: 'Small', note: '60 × 90 cm' },
-			{ value: 'm', label: 'Medium', note: '120 × 180 cm' },
-			{ value: 'l', label: 'Large', note: '200 × 300 cm' }
+			{ value: 's', label: 'Small', note: '12 × 18 cm' },
+			{ value: 'm', label: 'Medium', note: '17 × 25 cm' },
+			{ value: 'l', label: 'Large', note: '25 × 35 cm' }
 		]}
 		bind:value={size}
 	/>

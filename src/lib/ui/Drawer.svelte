@@ -24,6 +24,8 @@
 		/** Names the handle that moves between stops. */
 		resizeLabel?: string;
 		open?: boolean;
+		/** Looks and sizes for the button, like "ghost small". */
+		class?: string;
 		children?: Snippet;
 		/** Buttons at the end. Use `DrawerClose` for ones that close it. */
 		actions?: Snippet;
@@ -37,6 +39,7 @@
 		stops,
 		resizeLabel = 'Resize',
 		open = $bindable(false),
+		class: look,
 		children,
 		actions
 	}: Props = $props();
@@ -47,7 +50,7 @@
 </script>
 
 <Drawer bind:open side={edge} snapPoints={resting}>
-	<DrawerTrigger class="kit-button">{trigger}</DrawerTrigger>
+	<DrawerTrigger class={['kit-button', look]}>{trigger}</DrawerTrigger>
 	<DrawerBackdrop class="kit-drawer-backdrop" />
 	<DrawerContent class="kit-drawer" data-stops={resting ? '' : undefined}>
 		<header>

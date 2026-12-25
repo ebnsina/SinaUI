@@ -6,8 +6,8 @@
 
 <Button variant="outline">
 	<HugeiconsIcon icon={Add01Icon} size={18} />
-	Add a pattern
+	Add a chapter
 </Button>
-<Button variant="outline" square aria-label="Add a pattern">
+<Button variant="outline" square aria-label="Add a chapter">
 	<HugeiconsIcon icon={Add01Icon} size={18} />
 </Button>

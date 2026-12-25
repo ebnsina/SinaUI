@@ -2,5 +2,5 @@
 	import { Avatar } from '#lib';
 </script>
 
-<Avatar name="Yusuf Demir" src="/people/yusuf.svg" status="online" />
-<Avatar name="Amina Rahman" src="/people/amina.svg" status="offline" />
+<Avatar name="Al-Jazari" src="/photos/tree.jpg" status="online" />
+<Avatar name="Al-Ijliyya" src="/photos/forest.jpg" status="offline" />

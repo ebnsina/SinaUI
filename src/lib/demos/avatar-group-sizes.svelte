@@ -2,9 +2,9 @@
 	import { AvatarGroup } from '#lib';
 
 	const people = [
-		{ name: 'Leyla Karimova', src: '/people/leyla.svg' },
-		{ name: 'Yusuf Demir', src: '/people/yusuf.svg' },
-		{ name: 'Zahra Haddad' }
+		{ name: 'Ibn al-Haytham', src: '/photos/valley.jpg' },
+		{ name: 'Al-Jazari', src: '/photos/tree.jpg' },
+		{ name: 'Jabir ibn Hayyan' }
 	];
 </script>
 

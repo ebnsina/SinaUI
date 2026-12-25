@@ -2,20 +2,20 @@
 	import { DrawerClose } from '@ui-sdk/svelte/drawer';
 	import { Drawer, MorphSelect } from '#lib';
 
-	let weaver = $state<string | null>('leyla');
+	let reader = $state<string | null>('haytham');
 	let size = $state<string | null>('m');
 </script>
 
-<Drawer side="auto" trigger="Order details" title="Order 214" description="Star and vine, in madder red.">
+<Drawer side="auto" trigger="Loan details" title="Loan 214" description="Due back on January 8.">
 	<MorphSelect
 		compact
-		label="Weaver"
+		label="Reader"
 		options={[
-			{ value: 'amina', label: 'Amina' },
-			{ value: 'leyla', label: 'Leyla' },
-			{ value: 'yusuf', label: 'Yusuf' }
+			{ value: 'jazari', label: 'Al-Jazari' },
+			{ value: 'haytham', label: 'Ibn al-Haytham' },
+			{ value: 'kindi', label: 'Al-Kindi' }
 		]}
-		bind:value={weaver}
+		bind:value={reader}
 	/>
 	<MorphSelect
 		compact

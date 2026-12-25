@@ -725,7 +725,8 @@ export const components: ComponentDoc[] = [
 			['stops', 'Where a bottom sheet can rest, as shares of the screen, like [0.5, 1].'],
 			['resizeLabel', 'Names the handle. Resize by default.'],
 			['description, actions', 'Optional.'],
-			['open', 'Bindable.']
+			['open', 'Bindable.'],
+			['class', 'Looks and sizes for the button, like ghost or small.']
 		]
 	},
 	{

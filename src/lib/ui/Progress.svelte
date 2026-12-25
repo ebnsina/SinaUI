@@ -60,7 +60,6 @@
 			grid-template-columns: 1fr auto;
 			gap: 0.625rem 1rem;
 			width: 100%;
-			max-width: 22rem;
 			min-width: 0;
 		}
 
@@ -84,7 +83,7 @@
 			width: 100% !important;
 			height: 100%;
 			border-radius: inherit;
-			background: var(--kit-ink);
+			background: var(--kit-accent);
 			translate: calc(var(--progress-value) - 100%);
 			transition: translate var(--kit-slow) var(--kit-ease);
 		}

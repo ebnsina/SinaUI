@@ -10,7 +10,7 @@
 {#snippet remove()}<HugeiconsIcon icon={Delete02Icon} size={18} />{/snippet}
 
 <Menu
-	label="Eight-point star"
+	label="Book of Fixed Stars"
 	items={[
 		{ value: 'Renamed', label: 'Rename', icon: edit },
 		{ value: 'Duplicated', label: 'Duplicate', icon: duplicate },
@@ -20,7 +20,7 @@
 >
 	{#snippet area()}
 		<div class="card">
-			<strong>Eight-point star</strong>
+			<strong>Book of Fixed Stars</strong>
 			<span>Right-click, or press and hold</span>
 		</div>
 	{/snippet}

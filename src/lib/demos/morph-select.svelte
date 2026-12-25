@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { MorphSelect } from '#lib';
 
-	let fiber = $state<string | null>('linen');
+	let script = $state<string | null>('naskh');
 </script>
 
 <MorphSelect
-	label="Fiber"
+	label="Script"
 	options={[
-		{ value: 'silk', label: 'Silk' },
-		{ value: 'linen', label: 'Linen' },
-		{ value: 'cotton', label: 'Cotton' },
-		{ value: 'jute', label: 'Jute', disabled: true },
-		{ value: 'wool', label: 'Wool' }
+		{ value: 'kufic', label: 'Kufic' },
+		{ value: 'naskh', label: 'Naskh' },
+		{ value: 'thuluth', label: 'Thuluth' },
+		{ value: 'muhaqqaq', label: 'Muhaqqaq', disabled: true },
+		{ value: 'maghribi', label: 'Maghribi' }
 	]}
-	bind:value={fiber}
+	bind:value={script}
 />

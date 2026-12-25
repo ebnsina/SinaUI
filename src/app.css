@@ -18,8 +18,8 @@
 }
 
 html {
-	accent-color: var(--kit-ink);
-	caret-color: var(--kit-ink);
+	accent-color: var(--kit-accent);
+	caret-color: var(--kit-accent);
 	scrollbar-color: var(--kit-control) transparent;
 }
 

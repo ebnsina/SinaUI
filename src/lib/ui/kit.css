@@ -8,15 +8,23 @@
 	--kit-ink: light-dark(#111111, #f4f4f4);
 	--kit-ink-muted: light-dark(#5e5e5e, #a6a6a9);
 	--kit-on-ink: light-dark(#ffffff, #111112);
+	/* What people act on: main buttons, checks, sliders, progress and the focus ring.
+	   For a ready color, put data-accent="blue" on the html element. The presets are below. */
+	--kit-accent: var(--kit-ink);
+	--kit-accent-active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
+	--kit-on-accent: var(--kit-on-ink);
+	/* What is current or chosen: the page you are on, a picked chip, a tag, an avatar. */
+	--kit-accent-fill: var(--kit-fill);
+	--kit-accent-ink: var(--kit-ink);
 	--kit-raised: light-dark(#ffffff, #3d3d42);
 	--kit-line: light-dark(#e6e6e6, #2e2e32);
 	/* Only for empty checkboxes and switches, where the edge is all there is to see (3:1). */
 	--kit-control: light-dark(#8f8f8f, #77777c);
 	--kit-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.65));
 	/* Around whatever has keyboard focus, always 2px away from it. */
-	--kit-ring: 2px solid var(--kit-ink);
-	--kit-selection: var(--kit-ink);
-	--kit-on-selection: var(--kit-bg);
+	--kit-ring: 2px solid var(--kit-accent);
+	--kit-selection: var(--kit-accent);
+	--kit-on-selection: var(--kit-on-accent);
 	--kit-shadow: 0 12px 32px -8px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.7));
 
 	/* Set this one. Each size below takes its share of it, up to a limit that keeps its shape. */
@@ -46,10 +54,10 @@
 	--ui-muted-foreground: var(--kit-ink-muted);
 	--ui-border: var(--kit-line);
 	--ui-input: var(--kit-line);
-	--ui-primary: var(--kit-ink);
-	--ui-primary-foreground: var(--kit-on-ink);
-	--ui-ring: var(--kit-ink);
-	--ui-ring-border: var(--kit-ink);
+	--ui-primary: var(--kit-accent);
+	--ui-primary-foreground: var(--kit-on-accent);
+	--ui-ring: var(--kit-accent);
+	--ui-ring-border: var(--kit-accent);
 	--ui-overlay: var(--kit-overlay);
 	--ui-radius: var(--kit-radius-small);
 }
@@ -76,6 +84,49 @@
 		--kit-line: var(--kit-ink);
 		--kit-control: var(--kit-ink);
 	}
+}
+
+/* Each passes 4.5:1 with its text and 3:1 against every background here, in light and dark. */
+[data-accent] {
+	--kit-accent-active: color-mix(in srgb, var(--kit-accent) 88%, #000);
+	--kit-on-accent: #ffffff;
+	--kit-accent-fill: light-dark(
+		color-mix(in srgb, var(--kit-accent) 10%, var(--kit-surface)),
+		color-mix(in srgb, var(--kit-accent) 22%, var(--kit-surface))
+	);
+	--kit-accent-ink: light-dark(
+		color-mix(in srgb, var(--kit-accent) 85%, #000),
+		color-mix(in srgb, var(--kit-accent) 50%, #fff)
+	);
+}
+
+[data-accent='blue'] {
+	--kit-accent: light-dark(#2563eb, #2f6bf0);
+}
+
+[data-accent='violet'] {
+	--kit-accent: light-dark(#6d28d9, #8250eb);
+}
+
+[data-accent='pink'] {
+	--kit-accent: light-dark(#be185d, #d42a70);
+}
+
+[data-accent='orange'] {
+	--kit-accent: light-dark(#c2410c, #c9480f);
+}
+
+[data-accent='emerald'] {
+	--kit-accent: light-dark(#047857, #048060);
+}
+
+[data-accent='sky'] {
+	--kit-accent: light-dark(#0369a1, #0a76b3);
+}
+
+[data-accent='lime'] {
+	--kit-accent: light-dark(#4d7c0f, #a3e635);
+	--kit-on-accent: light-dark(#ffffff, #111111);
 }
 
 [data-theme='light'] {
@@ -147,13 +198,14 @@
 
 .kit-button.solid {
 	border-color: transparent;
-	background: var(--kit-ink);
-	color: var(--kit-on-ink);
+	background: var(--kit-accent);
+	color: var(--kit-on-accent);
 }
 
 .kit-button.soft {
 	border-color: transparent;
-	background: var(--kit-fill);
+	background: var(--kit-accent-fill);
+	color: var(--kit-accent-ink);
 }
 
 .kit-button.ghost,
@@ -164,6 +216,7 @@
 
 .kit-button.link {
 	padding: 0 0.25rem;
+	color: var(--kit-accent-ink);
 	text-decoration: underline;
 	text-decoration-color: var(--kit-control);
 	text-underline-offset: 0.25em;
@@ -211,11 +264,11 @@
 	--active: var(--kit-fill);
 
 	&.solid {
-		--active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
+		--active: var(--kit-accent-active);
 	}
 
 	&.soft {
-		--active: color-mix(in srgb, var(--kit-ink) 8%, var(--kit-fill));
+		--active: color-mix(in srgb, var(--kit-accent-ink) 8%, var(--kit-accent-fill));
 	}
 
 	&.link {
@@ -274,7 +327,6 @@
 	display: grid;
 	gap: 0.5rem;
 	width: 100%;
-	max-width: 22rem;
 	min-width: 0;
 }
 
@@ -337,11 +389,11 @@
 }
 
 .kit-button[aria-pressed='true'] {
-	--active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
+	--active: var(--kit-accent-active);
 
 	border-color: transparent;
-	background: var(--kit-ink);
-	color: var(--kit-on-ink);
+	background: var(--kit-accent);
+	color: var(--kit-on-accent);
 }
 
 /* For anything that scrolls: its edges fade while there is more to see that way.

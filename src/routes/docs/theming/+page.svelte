@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Checkbox, MorphSelect, NumberField, Switch, Tabs } from '#lib';
-	import { themeExample, themeTokens } from '#lib/docs/theming.ts';
+	import { accents, themeExample, themeTokens } from '#lib/docs/theming.ts';
 	import Code from '#lib/site/Code.svelte';
 	import Head from '#lib/site/Head.svelte';
 
-	let rows = $state<number | null>(48);
+	let copies = $state<number | null>(48);
 </script>
 
 <Head
@@ -33,6 +33,17 @@
 </section>
 
 <section>
+	<h2 id="ready-colors">Ready colors</h2>
+	<p>
+		Put <code>data-accent</code> on the <code>html</code> element with one of these:
+		{#each accents as name, i (name)}{i ? ', ' : ''}<code>{name}</code>{/each}. Main buttons and
+		switches take the full color. What is current or chosen, like the open page, tags and avatars, takes
+		a soft tint of it.
+	</p>
+	<Code label="accent example" code={'<html lang="en" data-accent="blue">'} />
+</section>
+
+<section>
 	<h2 id="corners">Corners</h2>
 	<p>
 		Set <code>--kit-radius</code> and every size takes its share. Small parts stop early, so a checkbox
@@ -41,7 +52,7 @@
 	<p>Open <strong>Theme</strong> at the top right to try it on the whole site.</p>
 	<div class="preview">
 		<div class="buttons">
-			<button type="button" class="kit-button solid">Save pattern</button>
+			<button type="button" class="kit-button solid">Save chapter</button>
 			<button type="button" class="kit-button">Cancel</button>
 		</div>
 		<Tabs
@@ -51,19 +62,19 @@
 				{ value: 'back', label: 'Back' }
 			]}
 		>
-			{#snippet panel(tab)}The {tab.label.toLowerCase()} of the cloth.{/snippet}
+			{#snippet panel(tab)}The {tab.label.toLowerCase()} of the page.{/snippet}
 		</Tabs>
 		<MorphSelect
-			label="Thread"
+			label="Pen"
 			value="fine"
 			options={[
 				{ value: 'fine', label: 'Fine' },
 				{ value: 'heavy', label: 'Heavy' }
 			]}
 		/>
-		<NumberField label="Rows" min={1} max={200} bind:value={rows} />
-		<Checkbox label="Hem the edges" checked />
-		<Switch label="Even tension" checked />
+		<NumberField label="Copies" min={1} max={200} bind:value={copies} />
+		<Checkbox label="Rule the margins" checked />
+		<Switch label="Page numbers" checked />
 	</div>
 </section>
 

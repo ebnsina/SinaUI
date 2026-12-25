@@ -163,7 +163,8 @@
 		height: var(--tag);
 		padding-inline: 0.625rem 0.125rem;
 		border-radius: max(0px, var(--kit-radius-control) - 5px);
-		background: var(--kit-fill);
+		background: var(--kit-accent-fill);
+		color: var(--kit-accent-ink);
 		font-size: 0.875rem;
 		white-space: nowrap;
 		transition:
@@ -172,8 +173,8 @@
 	}
 
 	.marked {
-		background: var(--kit-ink);
-		color: var(--kit-on-ink);
+		background: var(--kit-accent);
+		color: var(--kit-on-accent);
 	}
 
 	.repeated {

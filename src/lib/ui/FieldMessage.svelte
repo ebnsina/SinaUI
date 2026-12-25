@@ -23,11 +23,12 @@
 		line-height: 1.25rem;
 	}
 
-	.message:empty {
-		display: none;
-	}
-
 	:global {
+		/* With nothing to say it takes no space, gap included. */
+		.message:not(:has(> :not([hidden]))) {
+			display: none;
+		}
+
 		.message > :is(.kit-field-hint, .kit-field-error) {
 			grid-area: 1 / 1;
 			margin: 0;

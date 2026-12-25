@@ -11,7 +11,7 @@
 <ConfirmDialog
 	trigger="Empty trash"
 	title="Empty the trash?"
-	description="12 patterns will be deleted for good. You can’t undo this."
+	description="12 chapters will be deleted for good. You can’t undo this."
 	confirmLabel="Delete all 12"
 	onconfirm={empty}
 />

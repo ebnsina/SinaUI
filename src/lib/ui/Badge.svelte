@@ -180,8 +180,8 @@
 	}
 
 	.soft {
-		background: var(--kit-fill);
-		color: var(--kit-ink);
+		background: var(--kit-accent-fill);
+		color: var(--kit-accent-ink);
 	}
 
 	.outline {
@@ -190,8 +190,8 @@
 	}
 
 	.solid {
-		background: var(--kit-ink);
-		color: var(--kit-on-ink);
+		background: var(--kit-accent);
+		color: var(--kit-on-accent);
 	}
 
 	/* Hides words that no longer fit. Reaches to the edge, so the pulse of a dot isn't cut. */

@@ -112,7 +112,7 @@
 		}
 
 		.kit-tab[data-selected] {
-			color: var(--kit-ink);
+			color: var(--kit-accent-ink);
 		}
 
 		.kit-tab[data-disabled] {

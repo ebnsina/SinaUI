@@ -266,8 +266,8 @@
 	}
 
 	button.strong {
-		background: var(--kit-ink);
-		color: var(--kit-on-ink);
+		background: var(--kit-accent);
+		color: var(--kit-on-accent);
 	}
 
 	button:active {
@@ -287,7 +287,7 @@
 		width: 14px;
 		height: 14px;
 		border: 2px solid var(--kit-control);
-		border-top-color: var(--kit-ink);
+		border-top-color: var(--kit-accent);
 		border-radius: 50%;
 		animation: spin 700ms linear infinite;
 	}

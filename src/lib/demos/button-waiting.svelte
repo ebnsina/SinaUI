@@ -4,8 +4,8 @@
 
 	async function save() {
 		await new Promise((resolve) => setTimeout(resolve, 1200));
-		toast('Pattern saved');
+		toast('Chapter saved');
 	}
 </script>
 
-<Button onclick={save} pendingAnnouncement="Saving">Save pattern</Button>
+<Button onclick={save} pendingAnnouncement="Saving">Save chapter</Button>

@@ -95,7 +95,7 @@
 	.mark {
 		position: absolute;
 		inset: 0;
-		background: var(--kit-fill);
+		background: var(--kit-accent-fill);
 		opacity: 0;
 		pointer-events: none;
 	}
@@ -161,7 +161,7 @@
 		}
 
 		.kit-page[data-current] {
-			color: var(--kit-ink);
+			color: var(--kit-accent-ink);
 		}
 
 		.kit-page[data-disabled] {
@@ -175,7 +175,7 @@
 		}
 
 		@media (hover: hover) and (pointer: fine) {
-			.kit-page:hover:not([data-disabled]) {
+			.kit-page:hover:not([data-disabled], [data-current]) {
 				color: var(--kit-ink);
 			}
 		}

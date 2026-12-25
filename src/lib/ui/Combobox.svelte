@@ -271,6 +271,7 @@
 		}
 
 		.kit-combobox-check {
+			color: var(--kit-accent-ink);
 			display: grid;
 			flex: none;
 			visibility: visible;
