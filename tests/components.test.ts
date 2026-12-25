@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './settle.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/docs');
@@ -7,25 +8,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Waits for running transitions, so colors and sizes are final. */
-function settle(page: Page) {
-	return page.evaluate(async () => {
-		// Two quiet frames in a row: a layer that just opened starts moving a frame later.
-		for (let quiet = 0; quiet < 2; ) {
-			const running = document
-				.getAnimations()
-				// Edge fades follow scrolling, not time, so they never finish.
-				.filter((a) => a.timeline === document.timeline)
-				// A phone sheet keeps a paused one, moved by the finger.
-				.filter((a) => a.playState !== 'paused')
-				.filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
-			await Promise.all(running.map((a) => a.finished.catch(() => {})));
-			await new Promise(requestAnimationFrame);
-			const waiting = document.querySelector('[data-starting-style], [data-ending-style]');
-			quiet = running.length || waiting ? 0 : quiet + 1;
-		}
-	});
-}
-
 async function expectAccessible(page: Page) {
 	await settle(page);
 	// axe ignores clip-path and sees the mark over every tab; their contrast has its own test.
@@ -48,19 +30,19 @@ async function expectAccessible(page: Page) {
 const states: Record<string, (page: Page) => Promise<void>> = {
 	'at rest': async () => {},
 	'with a list open': async (page) => {
-		await page.getByRole('combobox', { name: 'Fiber' }).click();
+		await page.getByRole('combobox', { name: 'Script' }).click();
 		await expect(page.getByRole('listbox')).toBeVisible();
 	},
 	'while asking to confirm': async (page) => {
-		await page.getByRole('button', { name: 'Delete pattern' }).click();
+		await page.getByRole('button', { name: 'Delete chapter' }).click();
 		await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
 	},
 	'with a message showing': async (page) => {
 		await page.getByRole('button', { name: 'Show a message' }).click();
-		await expect(page.getByText('Pattern saved', { exact: true }).first()).toBeVisible();
+		await expect(page.getByText('Chapter saved', { exact: true }).first()).toBeVisible();
 	},
 	'with a dialog open': async (page) => {
-		await page.getByRole('button', { name: 'Rename pattern' }).click();
+		await page.getByRole('button', { name: 'Rename chapter' }).click();
 		await expect(page.getByRole('dialog')).toBeVisible();
 	}
 };
@@ -142,23 +124,23 @@ test('button group highlight covers the button under the pointer', async ({ page
 
 test('tabs slide for a pointer and jump for the keyboard', async ({ page }) => {
 	const indicator = page.locator('.kit-tabs-indicator');
-	await page.getByRole('tab', { name: 'Weft' }).click();
-	await expect(page.getByRole('tabpanel')).toContainText('travels across');
+	await page.getByRole('tab', { name: 'Rete' }).click();
+	await expect(page.getByRole('tabpanel')).toContainText('turns over the plate');
 	await expect(indicator).toHaveCSS('transition-duration', '0.48s');
 	await page.keyboard.press('ArrowRight');
-	await expect(page.getByRole('tab', { name: 'Selvedge' })).toHaveAttribute(
+	await expect(page.getByRole('tab', { name: 'Alidade' })).toHaveAttribute(
 		'aria-selected',
 		'true'
 	);
 	await expect(indicator).toHaveCSS('transition-property', 'none');
 	await page.keyboard.press('Home');
-	await expect(page.getByRole('tab', { name: 'Warp' })).toBeFocused();
+	await expect(page.getByRole('tab', { name: 'Plate' })).toBeFocused();
 });
 
 test('select opens over its trigger, skips disabled options and returns focus', async ({
 	page
 }) => {
-	const trigger = page.getByRole('combobox', { name: 'Fiber' });
+	const trigger = page.getByRole('combobox', { name: 'Script' });
 	await trigger.scrollIntoViewIfNeeded();
 	const box = (await trigger.boundingBox())!;
 	await trigger.click();
@@ -172,19 +154,19 @@ test('select opens over its trigger, skips disabled options and returns focus', 
 	await expect(trigger).toBeFocused();
 
 	await page.keyboard.press('Enter');
-	await expect(page.getByRole('option', { name: 'Linen' })).toHaveAttribute(
+	await expect(page.getByRole('option', { name: 'Naskh' })).toHaveAttribute(
 		'aria-selected',
 		'true'
 	);
 	await page.keyboard.press('ArrowDown');
 	await page.keyboard.press('ArrowDown');
 	await page.keyboard.press('Enter');
-	await expect(trigger).toContainText('Wool');
+	await expect(trigger).toContainText('Maghribi');
 	await expect(trigger).toBeFocused();
 });
 
 test('confirm starts on Cancel, and Escape goes back to the button', async ({ page }) => {
-	const start = page.getByRole('button', { name: 'Delete pattern' });
+	const start = page.getByRole('button', { name: 'Delete chapter' });
 	await start.focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
@@ -194,32 +176,32 @@ test('confirm starts on Cancel, and Escape goes back to the button', async ({ pa
 });
 
 test('confirm announces each step, offers undo and gives the button back', async ({ page }) => {
-	const morph = page.getByRole('group', { name: 'Delete pattern' });
-	await morph.getByRole('button', { name: 'Delete pattern' }).click();
+	const morph = page.getByRole('group', { name: 'Delete chapter' });
+	await morph.getByRole('button', { name: 'Delete chapter' }).click();
 	await morph.getByRole('button', { name: 'Delete', exact: true }).click();
 	await expect(morph.getByRole('status')).toHaveText('Deleting…');
-	await expect(morph.getByRole('status')).toHaveText('Pattern deleted');
+	await expect(morph.getByRole('status')).toHaveText('Chapter deleted');
 	await expect(morph.getByRole('button', { name: 'Undo' })).toBeFocused();
 	await page.keyboard.press('Enter');
-	await expect(morph.getByRole('button', { name: 'Delete pattern' })).toBeFocused();
+	await expect(morph.getByRole('button', { name: 'Delete chapter' })).toBeFocused();
 });
 
 test('a failed confirm says so and can be tried again', async ({ page }) => {
 	await page.goto('/docs/confirm-morph');
-	const morph = page.getByRole('group', { name: 'Publish pattern' });
-	await morph.getByRole('button', { name: 'Publish pattern' }).click();
+	const morph = page.getByRole('group', { name: 'Publish chapter' });
+	await morph.getByRole('button', { name: 'Publish chapter' }).click();
 	await morph.getByRole('button', { name: 'Publish', exact: true }).click();
 	await expect(morph.getByRole('status')).toHaveText('Couldn’t publish');
 	await expect(morph.getByRole('button', { name: 'Try again' })).toBeFocused();
 	await page.keyboard.press('Enter');
-	await expect(morph.getByRole('status')).toHaveText('Pattern published');
+	await expect(morph.getByRole('status')).toHaveText('Chapter published');
 });
 
 test('dialog is named, keeps focus inside and returns it on Escape', async ({ page }) => {
-	const trigger = page.getByRole('button', { name: 'Rename pattern' });
+	const trigger = page.getByRole('button', { name: 'Rename chapter' });
 	await trigger.click();
-	const dialog = page.getByRole('dialog', { name: 'Rename pattern' });
-	await expect(dialog).toHaveAccessibleDescription('Everyone on the loom sees the new name.');
+	const dialog = page.getByRole('dialog', { name: 'Rename chapter' });
+	await expect(dialog).toHaveAccessibleDescription('Everyone with a copy sees the new name.');
 	for (let i = 0; i < 6; i++) {
 		await page.keyboard.press('Tab');
 		expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
@@ -249,7 +231,7 @@ test('reduced motion drops movement', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await expect(page.locator('.kit-tabs-indicator')).toHaveCSS('transition-property', 'none');
 	await expect(page.locator('.surface')).toHaveCSS('transition-property', 'none');
-	await page.getByRole('combobox', { name: 'Fiber' }).click();
+	await page.getByRole('combobox', { name: 'Script' }).click();
 	await expect(page.locator('.kit-select-content')).toHaveCSS('transition-property', 'opacity');
 });
 
@@ -313,7 +295,7 @@ async function record(
 }
 
 test('a dialog closed while opening turns back from where it is', async ({ page }) => {
-	await page.getByRole('button', { name: 'Rename pattern' }).click();
+	await page.getByRole('button', { name: 'Rename chapter' }).click();
 	const [opening, closing] = await page.locator('.kit-dialog').evaluate(async (el) => {
 		const scale = () => Number(getComputedStyle(el).scale);
 		while (!el.getAnimations().length) await new Promise(requestAnimationFrame);
@@ -340,7 +322,7 @@ test('a dialog closed while opening turns back from where it is', async ({ page 
 });
 
 test('confirm labels never overlap while they swap', async ({ page }) => {
-	await page.getByRole('button', { name: 'Delete pattern' }).click();
+	await page.getByRole('button', { name: 'Delete chapter' }).click();
 	await expect(page.locator('[data-step="idle"]')).toHaveCSS('opacity', '0');
 	await expect(page.locator('[data-step="confirm"]')).toHaveCSS('opacity', '1');
 	const delays = await page.evaluate(() => {
@@ -370,19 +352,19 @@ test('toasts grow to full height smoothly when the stack fans out', async ({ pag
 });
 
 test('accordion opens one answer at a time and reports it', async ({ page }) => {
-	const wash = page.getByRole('button', { name: 'How do I wash linen?' });
-	const dry = page.getByRole('button', { name: 'Can it go in a dryer?' });
+	const wash = page.getByRole('button', { name: 'What is an astrolabe?' });
+	const dry = page.getByRole('button', { name: 'Where does the word algebra come from?' });
 	await wash.focus();
 	await page.keyboard.press('Enter');
 	await expect(wash).toHaveAttribute('aria-expanded', 'true');
-	await expect(page.getByText('no wringing')).toBeVisible();
+	await expect(page.getByText('brass map of the sky')).toBeVisible();
 	await dry.click();
 	await expect(wash).toHaveAttribute('aria-expanded', 'false');
-	await expect(page.getByText('no wringing')).toHaveCount(0);
+	await expect(page.getByText('brass map of the sky')).toHaveCount(0);
 });
 
 test('menu runs an action, skips disabled ones and returns focus', async ({ page }) => {
-	const trigger = page.getByRole('button', { name: 'Pattern options' });
+	const trigger = page.getByRole('button', { name: 'Chapter options' });
 	await trigger.focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
@@ -398,26 +380,26 @@ test('menu runs an action, skips disabled ones and returns focus', async ({ page
 });
 
 test('switch and checkbox answer to Space, and the parent shows a mixed state', async ({ page }) => {
-	const mirror = page.getByRole('switch', { name: 'Mirror edges' });
+	const mirror = page.getByRole('switch', { name: 'Two columns' });
 	await mirror.focus();
 	await page.keyboard.press('Space');
 	await expect(mirror).toBeChecked();
 
-	const all = page.getByRole('checkbox', { name: 'All dyes' });
+	const all = page.getByRole('checkbox', { name: 'All subjects' });
 	await expect(all).toHaveAttribute('aria-checked', 'mixed');
 	await all.focus();
 	await page.keyboard.press('Space');
-	await expect(page.getByRole('checkbox', { name: 'Madder' })).toBeChecked();
-	await page.getByRole('checkbox', { name: 'Indigo' }).click();
+	await expect(page.getByRole('checkbox', { name: 'Algebra' })).toBeChecked();
+	await page.getByRole('checkbox', { name: 'Optics' }).click();
 	await expect(all).toHaveAttribute('aria-checked', 'mixed');
 });
 
 test('number field steps, and stops at its limit', async ({ page }) => {
-	const field = page.getByLabel('Rows', { exact: true });
+	const field = page.getByLabel('Copies', { exact: true });
 	await field.focus();
 	await page.keyboard.press('ArrowUp');
 	await expect(field).toHaveValue('49');
-	await page.getByRole('button', { name: 'Increase Rows' }).click();
+	await page.getByRole('button', { name: 'Increase Copies' }).click();
 	await expect(field).toHaveValue('50');
 	await field.focus();
 	await page.keyboard.press('ArrowUp');
@@ -428,9 +410,9 @@ test('number field steps, and stops at its limit', async ({ page }) => {
 });
 
 test('drawer is named, closes on Escape and returns focus', async ({ page }) => {
-	const trigger = page.getByRole('button', { name: 'Loom settings' });
+	const trigger = page.getByRole('button', { name: 'Reading settings' });
 	await trigger.click();
-	const drawer = page.getByRole('dialog', { name: 'Loom settings' });
+	const drawer = page.getByRole('dialog', { name: 'Reading settings' });
 	await expect(drawer).toBeVisible();
 	await expectAccessible(page);
 	await page.keyboard.press('Escape');
@@ -450,19 +432,19 @@ test('tooltip names its button and shows on keyboard focus', async ({ page }) =>
 
 test('the command palette opens from the keyboard and runs what is chosen', async ({ page }) => {
 	await page.keyboard.press('ControlOrMeta+k');
-	const search = page.getByRole('combobox', { name: 'Search patterns' });
+	const search = page.getByRole('combobox', { name: 'Search the library' });
 	await expect(search).toBeFocused();
 	await search.fill('zzzz');
 	await expect(page.getByText('Nothing matches that.').first()).toBeVisible();
-	await search.fill('rhombus');
+	await search.fill('doctor');
 	await expectAccessible(page);
 	await page.keyboard.press('Enter');
-	await expect(page.getByText('Stepped diamond opened').first()).toBeVisible();
+	await expect(page.getByText('Canon of Medicine opened').first()).toBeVisible();
 	await expect(search).toHaveCount(0);
 });
 
 test('the switch thumb never jumps or squashes, from press to rest', async ({ page }) => {
-	const mirror = page.getByRole('switch', { name: 'Mirror edges' });
+	const mirror = page.getByRole('switch', { name: 'Two columns' });
 	await mirror.scrollIntoViewIfNeeded();
 	const box = (await mirror.boundingBox())!;
 	/** The visible thumb's edges, as space from the inside of the track. */
@@ -517,15 +499,15 @@ test('a click visibly moves each component, and its keyboard twin stays still', 
 	const click = (role: 'button' | 'tab', name: string) =>
 		moved(() => page.locator('main').getByRole(role, { name, exact: true }).click());
 
-	expect(await click('button', 'How do I wash linen?')).toContain('body');
-	expect(await click('tab', 'Weft')).toContain('kit-tabs-panel');
-	expect(await click('button', 'Increase Rows')).toContain('wheel');
-	expect(await click('button', 'Find a pattern')).toContain('kit-command-dialog');
+	expect(await click('button', 'What is an astrolabe?')).toContain('body');
+	expect(await click('tab', 'Rete')).toContain('kit-tabs-panel');
+	expect(await click('button', 'Increase Copies')).toContain('wheel');
+	expect(await click('button', 'Find a book')).toContain('kit-command-dialog');
 	await page.keyboard.press('Escape');
 
-	await page.getByRole('tab', { name: 'Weft' }).focus();
+	await page.getByRole('tab', { name: 'Rete' }).focus();
 	expect(await moved(() => page.keyboard.press('ArrowRight'))).toEqual([]);
-	await page.getByLabel('Rows', { exact: true }).focus();
+	await page.getByLabel('Copies', { exact: true }).focus();
 	expect(await moved(() => page.keyboard.press('ArrowUp'))).toEqual([]);
 	expect(await moved(() => page.keyboard.press('ControlOrMeta+k'))).toEqual([]);
 });
@@ -547,7 +529,7 @@ test('the accordion has lines only between its items', async ({ page }) => {
 });
 
 test('number wheels turn only the digits that change, the short way round', async ({ page }) => {
-	const field = page.getByLabel('Rows', { exact: true });
+	const field = page.getByLabel('Copies', { exact: true });
 	const rows = () =>
 		page
 			.locator('.wheel')
@@ -560,14 +542,14 @@ test('number wheels turn only the digits that change, the short way round', asyn
 
 	await set('18');
 	const [tens, ones] = await rows();
-	await page.getByRole('button', { name: 'Increase Rows' }).click();
+	await page.getByRole('button', { name: 'Increase Copies' }).click();
 	await expect(field).toHaveValue('19');
 	expect(await rows()).toEqual([tens, ones + 1]);
 	// 19 to 20: the 9 goes on to 0 in one row instead of winding back.
-	await page.getByRole('button', { name: 'Increase Rows' }).click();
+	await page.getByRole('button', { name: 'Increase Copies' }).click();
 	await expect(field).toHaveValue('20');
 	expect(await rows()).toEqual([tens + 1, ones + 2]);
-	await page.getByRole('button', { name: 'Decrease Rows' }).click();
+	await page.getByRole('button', { name: 'Decrease Copies' }).click();
 	await expect(field).toHaveValue('19');
 	expect(await rows()).toEqual([tens, ones + 1]);
 });
@@ -622,7 +604,7 @@ test('the space around every marker and row is the same on all sides', async ({ 
 	expect(await space('.kit-checkbox', '.kit-checkbox-mark')).toEqual([2, 2, 2, 2]);
 	const [top, right, bottom] = await space('.kit-switch[data-checked]', '.kit-switch-thumb');
 	expect([top, right, bottom]).toEqual([4, 4, 4]);
-	await page.getByRole('button', { name: 'Pattern options' }).click();
+	await page.getByRole('button', { name: 'Chapter options' }).click();
 	await settle(page);
 	expect(await space('.kit-menu', '.kit-menu-item')).toEqual([5, 5, 5, 5]);
 });
@@ -662,7 +644,7 @@ test('swapping accordion answers never makes the list jump', async ({ page }) =>
 test('the space under tabs glides to the new height, and at once from the keyboard', async ({
 	page
 }) => {
-	const list = page.getByRole('tablist', { name: 'Parts of a cloth' });
+	const list = page.getByRole('tablist', { name: 'Parts of an astrolabe' });
 	const views = page.locator('.kit-tabs', { has: list }).locator('.views');
 	/** Every height the space passes through while a real press changes the tab. */
 	const heights = async (press: () => Promise<void>) => {
@@ -685,7 +667,7 @@ test('the space under tabs glides to the new height, and at once from the keyboa
 		}));
 	};
 
-	const grown = await heights(() => list.getByRole('tab', { name: 'Weft' }).click());
+	const grown = await heights(() => list.getByRole('tab', { name: 'Rete' }).click());
 	expect(grown.to).toBeGreaterThan(grown.from);
 	expect(grown.steps).toBeGreaterThan(4);
 
@@ -700,7 +682,7 @@ test('button waits for slow work, keeps its width and focus, and runs it once', 
 	await page.goto('/docs/button');
 	const save = page
 		.locator('section', { has: page.getByRole('heading', { name: 'Waiting' }) })
-		.getByRole('button', { name: 'Save pattern' });
+		.getByRole('button', { name: 'Save chapter' });
 	const width = (await save.boundingBox())!.width;
 	await save.focus();
 	await page.keyboard.press('Enter');
@@ -711,7 +693,7 @@ test('button waits for slow work, keeps its width and focus, and runs it once', 
 	await expect(save).toBeFocused();
 	await expect(page.locator('.kit-toast')).toHaveCount(1);
 	await expect(save).not.toHaveAttribute('aria-busy', 'true');
-	await expect(page.locator('.stage').getByRole('link', { name: 'All patterns' })).toHaveAttribute(
+	await expect(page.locator('.stage').getByRole('link', { name: 'All books' })).toHaveAttribute(
 		'href',
 		'/docs'
 	);
@@ -721,7 +703,7 @@ test('checkbox draws its mark in, fades it out, and lines up with the first line
 	page
 }) => {
 	await page.goto('/docs/checkbox');
-	const box = page.getByRole('checkbox', { name: 'Indigo' });
+	const box = page.getByRole('checkbox', { name: 'Optics' });
 	const check = box.locator('svg').first();
 	await expect(check).toHaveCSS('opacity', '1');
 	const seen = check.evaluate(
@@ -756,7 +738,7 @@ test('split button: the action, the menu, and the arrow all work from the keyboa
 	await page.goto('/docs/split-button');
 	const split = page.getByRole('group', { name: 'Publish' }).first();
 	await split.getByRole('button', { name: 'Publish' }).click();
-	await expect(page.getByText('Pattern published').first()).toBeVisible();
+	await expect(page.getByText('Chapter published').first()).toBeVisible();
 	const arrow = split.getByRole('button', { name: 'More options' });
 	await arrow.focus();
 	await page.keyboard.press('Enter');
@@ -777,7 +759,7 @@ test('copy button copies, says so, keeps its width, and admits when it fails', a
 	const width = (await copy.boundingBox())!.width;
 	await copy.click();
 	await expect(status).toHaveText('Copied');
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://example.com/patterns/star');
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://example.com/books/algebra');
 	expect((await copy.boundingBox())!.width).toBe(width);
 	await expect(status).toHaveText('');
 	await page.evaluate(() => {
@@ -815,11 +797,11 @@ test('split button and its menu keep their corners when the menu opens', async (
 
 test('menu opens at a right-click, from Shift+F10 and at a long press', async ({ page, browser }) => {
 	await page.goto('/docs/menu');
-	const card = page.getByRole('group', { name: 'Eight-point star' });
+	const card = page.getByRole('group', { name: 'Book of Fixed Stars' });
 	await card.scrollIntoViewIfNeeded();
 	const box = (await card.boundingBox())!;
 	await card.click({ button: 'right', position: { x: 40, y: 30 } });
-	const menu = page.getByRole('menu', { name: 'Eight-point star' });
+	const menu = page.getByRole('menu', { name: 'Book of Fixed Stars' });
 	await expect(menu).toBeVisible();
 	await expect.poll(async () => Math.abs((await menu.boundingBox())!.x - box.x - 40)).toBeLessThan(8);
 	await page.keyboard.press('Escape');
@@ -841,7 +823,7 @@ test('menu opens at a right-click, from Shift+F10 and at a long press', async ({
 	const touch = await phone.newPage();
 	await touch.goto(new URL('/docs/menu', page.url()).href);
 	await touch.waitForFunction(() => 'ready' in document.documentElement.dataset);
-	const held = touch.getByRole('group', { name: 'Eight-point star' });
+	const held = touch.getByRole('group', { name: 'Book of Fixed Stars' });
 	await held.scrollIntoViewIfNeeded();
 	const spot = (await held.boundingBox())!;
 	const session = await phone.newCDPSession(touch);
@@ -849,9 +831,9 @@ test('menu opens at a right-click, from Shift+F10 and at a long press', async ({
 		type: 'touchStart',
 		touchPoints: [{ x: spot.x + 40, y: spot.y + 30 }]
 	});
-	await expect(touch.getByRole('menu', { name: 'Eight-point star' })).toBeVisible();
+	await expect(touch.getByRole('menu', { name: 'Book of Fixed Stars' })).toBeVisible();
 	await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-	await expect(touch.getByRole('menu', { name: 'Eight-point star' })).toBeVisible();
+	await expect(touch.getByRole('menu', { name: 'Book of Fixed Stars' })).toBeVisible();
 	await phone.close();
 });
 
@@ -882,24 +864,24 @@ test('a button that is on stays readable under the pointer', async ({ page }) =>
 
 test('dialog starts in its field, and Enter saves', async ({ page }) => {
 	await page.goto('/docs/dialog');
-	await page.getByRole('button', { name: 'Rename pattern' }).click();
+	await page.getByRole('button', { name: 'Rename chapter' }).click();
 	const field = page.getByRole('textbox', { name: 'Name' });
 	await expect(field).toBeFocused();
 	await field.fill('');
 	await page.keyboard.press('Enter');
-	await expect(page.getByRole('dialog', { name: 'Rename pattern' })).toBeVisible();
-	await field.fill('Lattice');
+	await expect(page.getByRole('dialog', { name: 'Rename chapter' })).toBeVisible();
+	await field.fill('Rainbows');
 	await page.keyboard.press('Enter');
-	await expect(page.getByRole('dialog', { name: 'Rename pattern' })).toHaveCount(0);
-	await expect(page.getByText('Renamed to Lattice').first()).toBeVisible();
-	await expect(page.getByRole('button', { name: 'Rename pattern' })).toBeFocused();
+	await expect(page.getByRole('dialog', { name: 'Rename chapter' })).toHaveCount(0);
+	await expect(page.getByText('Renamed to Rainbows').first()).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Rename chapter' })).toBeFocused();
 });
 
 test('a long dialog keeps its title and buttons in view and scrolls from the keyboard', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 500 });
 	await page.goto('/docs/dialog');
-	await page.getByRole('button', { name: 'Read the dye notes' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Dyeing with madder' });
+	await page.getByRole('button', { name: 'Read the ink recipe' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Making gall ink' });
 	await expect(dialog.getByRole('heading')).toBeInViewport({ ratio: 1 });
 	await expect(dialog.getByRole('button', { name: 'Done' })).toBeInViewport({ ratio: 1 });
 	const content = dialog.locator('.content');
@@ -912,8 +894,8 @@ test('a long dialog keeps its title and buttons in view and scrolls from the key
 
 test('confirm dialog waits, refuses to close meanwhile, and can try again', async ({ page }) => {
 	await page.goto('/docs/confirm-dialog');
-	await page.getByRole('button', { name: 'Leave workshop' }).click();
-	const dialog = page.getByRole('alertdialog', { name: 'Leave this workshop?' });
+	await page.getByRole('button', { name: 'Leave library' }).click();
+	const dialog = page.getByRole('alertdialog', { name: 'Leave this library?' });
 	await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
 	await page.mouse.click(5, 5);
 	await expect(dialog).toBeVisible();
@@ -925,13 +907,13 @@ test('confirm dialog waits, refuses to close meanwhile, and can try again', asyn
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeVisible();
 	expect((await leave.boundingBox())!.width).toBeCloseTo(width, 0);
-	await expect(dialog.getByRole('alert')).toHaveText('We couldn’t reach the workshop. Please try again.');
+	await expect(dialog.getByRole('alert')).toHaveText('We couldn’t reach the library. Please try again.');
 	await expectAccessible(page);
 	await leave.click();
 	await expect(dialog).toHaveCount(0);
-	await expect(page.getByRole('button', { name: 'Leave workshop' })).toBeFocused();
+	await expect(page.getByRole('button', { name: 'Leave library' })).toBeFocused();
 
-	await page.getByRole('button', { name: 'Leave workshop' }).click();
+	await page.getByRole('button', { name: 'Leave library' }).click();
 	await expect(dialog.getByRole('alert')).toHaveText('');
 	await page.keyboard.press('Escape');
 	await expect(dialog).toHaveCount(0);
@@ -939,14 +921,14 @@ test('confirm dialog waits, refuses to close meanwhile, and can try again', asyn
 
 test('the dialog cross sits top right, level with the title, however styles load', async ({ page }) => {
 	await page.goto('/docs/dialog');
-	await page.getByRole('button', { name: 'Rename pattern' }).click();
+	await page.getByRole('button', { name: 'Rename chapter' }).click();
 	// The shared styles again, last: the order that once dropped the cross to the bottom left.
 	await page.addStyleTag({ content: '.kit-touch { position: relative }' });
 	await settle(page);
 	const [dialog, title, cross] = await Promise.all(
 		[
 			page.getByRole('dialog'),
-			page.getByRole('heading', { name: 'Rename pattern' }),
+			page.getByRole('heading', { name: 'Rename chapter' }),
 			page.getByRole('button', { name: 'Close' })
 		].map(async (locator) => (await locator.boundingBox())!)
 	);
@@ -981,8 +963,8 @@ test('an info tooltip keeps its button’s name and opens with a tap', async ({ 
 	const page = await context.newPage();
 	await page.goto('/docs/tooltip');
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
-	const info = page.getByRole('button', { name: 'About thread count' });
-	await expect(info).toHaveAccessibleDescription(/^How many threads/);
+	const info = page.getByRole('button', { name: 'About folios' });
+	await expect(info).toHaveAccessibleDescription(/^One sheet/);
 	await info.tap();
 	await expect(page.getByRole('tooltip')).toBeInViewport({ ratio: 1 });
 	await expectAccessible(page);
@@ -994,32 +976,32 @@ test('an info tooltip keeps its button’s name and opens with a tap', async ({ 
 test('a blocked button says why, does nothing, then works', async ({ page }) => {
 	await page.goto('/docs/tooltip');
 	const publish = page.getByRole('button', { name: 'Publish', exact: true });
-	await expect(publish).toHaveAccessibleDescription('Name the pattern first');
-	const field = page.getByRole('textbox', { name: 'Pattern name' });
+	await expect(publish).toHaveAccessibleDescription('Name the chapter first');
+	const field = page.getByRole('textbox', { name: 'Chapter name' });
 	await field.focus();
 	await page.keyboard.press('Tab');
 	await expect(publish).toBeFocused();
-	await expect(page.getByRole('tooltip')).toHaveText('Name the pattern first');
+	await expect(page.getByRole('tooltip')).toHaveText('Name the chapter first');
 	await page.keyboard.press('Enter');
 	await expect(page.getByText(/published$/)).toHaveCount(0);
-	await field.fill('Lattice');
+	await field.fill('Rainbows');
 	await expect(publish).not.toHaveAttribute('aria-disabled');
 	await expect(publish).toHaveAccessibleDescription('');
 	await publish.click();
-	await expect(page.getByText('Lattice published').first()).toBeVisible();
+	await expect(page.getByText('Rainbows published').first()).toBeVisible();
 	await expect(page.getByRole('tooltip')).toHaveCount(0);
 });
 
 test('a loading toast turns into its result, and a failed one can try again', async ({ page }) => {
 	await page.goto('/docs/toast-stack');
-	const upload = page.getByRole('button', { name: 'Upload a pattern' });
+	const upload = page.getByRole('button', { name: 'Upload a chapter' });
 	const toasts = page.locator('.kit-toast');
 	await upload.click();
 	await expect(toasts).toHaveAttribute('data-type', 'loading');
 	await expect(toasts.locator('.ring')).toHaveCSS('opacity', '1');
 	await expect(toasts).toHaveAttribute('data-type', 'success');
 	await expect(toasts).toHaveCount(1);
-	await expect(toasts.getByText('lattice.svg uploaded')).toBeVisible();
+	await expect(toasts.getByText('optics.pdf uploaded')).toBeVisible();
 	await expect(toasts.locator('.ring')).toHaveCSS('opacity', '0');
 	await expect(toasts.locator('.tick')).toHaveCSS('stroke-dashoffset', '0px');
 	await toasts.getByRole('button', { name: 'Dismiss' }).click();
@@ -1029,23 +1011,23 @@ test('a loading toast turns into its result, and a failed one can try again', as
 	await expect(toasts).toHaveAttribute('data-type', 'error');
 	await expectAccessible(page);
 	await toasts.getByRole('button', { name: 'Try again' }).click();
-	await expect(page.getByText('lattice.svg uploaded').first()).toBeVisible();
+	await expect(page.getByText('optics.pdf uploaded').first()).toBeVisible();
 });
 
 test('a toast waits for its action', async ({ page }) => {
 	await page.goto('/docs/toast-stack');
-	await page.getByRole('button', { name: 'Delete a pattern' }).click();
+	await page.getByRole('button', { name: 'Delete a chapter' }).click();
 	const undo = page.getByRole('button', { name: 'Undo' });
 	await undo.click();
 	await expect(undo).toHaveAttribute('data-pending', '');
-	await expect(page.getByText('Pattern deleted', { exact: true }).first()).toBeVisible();
-	await expect(page.getByText('Pattern restored').first()).toBeVisible();
+	await expect(page.getByText('Chapter deleted', { exact: true }).first()).toBeVisible();
+	await expect(page.getByText('Chapter restored').first()).toBeVisible();
 	await expect(undo).toHaveCount(0);
 });
 
 test('a swiped toast leaves the way it was going', async ({ page }) => {
 	await page.goto('/docs/toast-stack');
-	await page.getByRole('button', { name: 'Delete a pattern' }).click();
+	await page.getByRole('button', { name: 'Delete a chapter' }).click();
 	const toast = page.locator('.kit-toast');
 	await settle(page);
 	const box = (await toast.boundingBox())!;
@@ -1063,7 +1045,7 @@ test('a swiped toast leaves the way it was going', async ({ page }) => {
 test('toasts keep the same space on both sides of a phone', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 780 });
 	await page.goto('/docs/toast-stack');
-	await page.getByRole('button', { name: 'Upload a pattern' }).click();
+	await page.getByRole('button', { name: 'Upload a chapter' }).click();
 	await settle(page);
 	const box = (await page.locator('.kit-toast').boundingBox())!;
 	expect(box.x).toBeCloseTo(390 - box.x - box.width, 0);
@@ -1075,7 +1057,7 @@ test('an action never makes its toast taller, by mouse or by touch', async ({ br
 		const page = await context.newPage();
 		await page.goto('/docs/toast-stack');
 		await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
-		await page.getByRole('button', { name: 'Delete a pattern' }).click();
+		await page.getByRole('button', { name: 'Delete a chapter' }).click();
 		await settle(page);
 		expect((await page.locator('.kit-toast').boundingBox())!.height).toBeCloseTo(50, 0);
 		await context.close();
@@ -1084,28 +1066,28 @@ test('an action never makes its toast taller, by mouse or by touch', async ({ br
 
 test('select finds options by typing and hides empty headings', async ({ page }) => {
 	await page.goto('/docs/morph-select');
-	const field = page.getByRole('combobox', { name: 'Weaver' });
+	const field = page.getByRole('combobox', { name: 'Author' });
 	await field.click();
-	const search = page.getByRole('combobox', { name: 'Find a weaver' });
+	const search = page.getByRole('combobox', { name: 'Find an author' });
 	await expect(search).toBeFocused();
 	await expectAccessible(page);
-	await search.fill('far');
-	await expect(page.getByRole('option')).toHaveText([/Farah/]);
-	await expect(page.getByText('Evening', { exact: true })).toBeVisible();
-	await expect(page.getByText('Morning', { exact: true })).toBeHidden();
+	await search.fill('bat');
+	await expect(page.getByRole('option')).toHaveText([/Al-Battani/]);
+	await expect(page.getByText('Astronomy', { exact: true })).toBeVisible();
+	await expect(page.getByText('Medicine', { exact: true })).toBeHidden();
 	await search.fill('zz');
 	await expect(page.getByRole('option')).toHaveCount(0);
-	await expect(page.getByText('Evening', { exact: true })).toBeHidden();
-	await expect(page.getByRole('status').filter({ hasText: 'No weaver by that name' })).toBeVisible();
-	await search.fill('zah');
+	await expect(page.getByText('Astronomy', { exact: true })).toBeHidden();
+	await expect(page.getByRole('status').filter({ hasText: 'No author by that name' })).toBeVisible();
+	await search.fill('bir');
 	await page.keyboard.press('Enter');
-	await expect(field).toHaveText('Zahra');
+	await expect(field).toHaveText('Al-Biruni');
 	await expect(field).toBeFocused();
 });
 
 test('notes in a select line up, whichever row is chosen', async ({ page }) => {
 	await page.goto('/docs/morph-select');
-	await page.getByRole('combobox', { name: 'Weaver' }).click();
+	await page.getByRole('combobox', { name: 'Author' }).click();
 	const rights = await page
 		.locator('.kit-select-item .note')
 		.evaluateAll((notes) => notes.map((note) => Math.round(note.getBoundingClientRect().right)));
@@ -1144,9 +1126,9 @@ test('a compact select opens from its own corner, on screen, with its arrow in p
 test('a sheet opens halfway, grows from its handle, and drags closed', async ({ page }) => {
 	await page.setViewportSize({ width: 900, height: 700 });
 	await page.goto('/docs/drawer');
-	const trigger = page.getByRole('button', { name: 'See the whole pattern' });
+	const trigger = page.getByRole('button', { name: 'See all seven books' });
 	await trigger.click();
-	const sheet = page.getByRole('dialog', { name: 'Star and vine' });
+	const sheet = page.getByRole('dialog', { name: 'The Book of Optics' });
 	const top = async () => Math.round((await sheet.boundingBox())!.y);
 	await expect.poll(top).toBe(350);
 	await expectAccessible(page);
@@ -1168,14 +1150,14 @@ test('a sheet opens halfway, grows from its handle, and drags closed', async ({ 
 });
 
 test('an auto drawer comes from the side, or from the bottom on phones', async ({ page }) => {
-	const sheet = page.getByRole('dialog', { name: 'Order 214' });
+	const sheet = page.getByRole('dialog', { name: 'Loan 214' });
 	for (const [width, side] of [
 		[1000, 'right'],
 		[375, 'bottom']
 	] as const) {
 		await page.setViewportSize({ width, height: 700 });
 		await page.goto('/docs/drawer');
-		await page.getByRole('button', { name: 'Order details' }).click();
+		await page.getByRole('button', { name: 'Loan details' }).click();
 		await expect(sheet).toHaveAttribute('data-side', side);
 		// The cross stays level with the title on both.
 		const level = async () => {
@@ -1213,18 +1195,18 @@ test('every helper a component needs is on the install page', async ({ page }) =
 
 test('the palette marks what matched, shows its keys and runs them', async ({ page }) => {
 	await page.goto('/docs/command-palette');
-	await page.getByRole('button', { name: 'Find a pattern' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Search patterns' });
+	await page.getByRole('button', { name: 'Find a book' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Search the library' });
 	const row = dialog.getByRole('option', { name: /Duplicate/ });
 	await expect(row).toHaveAttribute('aria-keyshortcuts', /D$/i);
 	await expect(row.locator('.kit-command-keys')).not.toBeEmpty();
 	const search = dialog.getByRole('combobox');
 	await settle(page);
 	const top = (await search.boundingBox())!.y;
-	await search.fill('sta');
+	await search.fill('bo');
 	await expect(dialog.getByRole('option')).toHaveCount(2);
 	expect((await search.boundingBox())!.y).toBe(top);
-	await expect(dialog.locator('[data-highlighted]')).toHaveText(/Eight-point star/);
+	await expect(dialog.locator('[data-highlighted]')).toHaveText(/New book/);
 	await search.fill('dup');
 	await expect(row.locator('mark').first()).toHaveText(/dup/i);
 	await expectAccessible(page);
@@ -1263,7 +1245,7 @@ test('text field shows the browser error, then yours, tied to the field', async 
 
 test('a long text field grows with its text and counts it', async ({ page }) => {
 	await page.goto('/docs/text-field');
-	const notes = page.getByLabel('Notes for the weaver');
+	const notes = page.getByLabel('Notes for the scribe');
 	const before = (await notes.boundingBox())!.height;
 	await notes.fill('One\nTwo\nThree\nFour\nFive\nSix');
 	expect((await notes.boundingBox())!.height).toBeGreaterThan(before);
@@ -1280,7 +1262,7 @@ test('password shows and hides, warns about Caps Lock and ticks its rules', asyn
 	await page.getByRole('button', { name: 'Show password' }).first().click();
 	await expect(field).toHaveAttribute('type', 'text');
 	await expect(fresh).toHaveAttribute('autocomplete', 'new-password');
-	await fresh.fill('madder 1');
+	await fresh.fill('algebra 1');
 	await expect(page.getByRole('listitem').filter({ hasText: 'A number, done' })).toBeVisible();
 	await expect(page.getByRole('listitem').filter({ hasText: /12 characters$/ })).toBeVisible();
 	await expectAccessible(page);
@@ -1306,25 +1288,25 @@ test('a pasted code fills every box, and a wrong one says so', async ({ page }) 
 
 test('tags are added, never twice, and Backspace asks before it removes', async ({ page }) => {
 	await page.goto('/docs/tag-field');
-	const field = page.getByLabel('Dyes', { exact: true });
+	const field = page.getByLabel('Subjects', { exact: true });
 	const status = page.locator('.kit-field [role="status"]');
 	await field.focus();
-	await page.keyboard.type('Walnut');
+	await page.keyboard.type('Medicine');
 	await page.keyboard.press('Enter');
-	await expect(status).toHaveText('Walnut added');
-	await page.keyboard.type('indigo,');
-	await expect(status).toHaveText('Indigo is already there');
+	await expect(status).toHaveText('Medicine added');
+	await page.keyboard.type('optics,');
+	await expect(status).toHaveText('Optics is already there');
 	await expect(page.getByRole('button', { name: /^Remove / })).toHaveCount(3);
 	await page.keyboard.press('Backspace');
-	await expect(page.getByRole('button', { name: 'Remove Walnut' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Remove Medicine' })).toBeVisible();
 	await page.keyboard.press('Backspace');
-	await expect(page.getByRole('button', { name: 'Remove Walnut' })).toHaveCount(0);
-	await page.getByRole('button', { name: 'Remove Madder' }).click();
+	await expect(page.getByRole('button', { name: 'Remove Medicine' })).toHaveCount(0);
+	await page.getByRole('button', { name: 'Remove Algebra' }).click();
 	await expect(field).toBeFocused();
 	// What was typed is kept when people move on without Enter.
-	await page.keyboard.type('Saffron');
+	await page.keyboard.type('Astronomy');
 	await page.keyboard.press('Tab');
-	await expect(page.getByRole('button', { name: 'Remove Saffron' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Remove Astronomy' })).toBeVisible();
 	await expectAccessible(page);
 });
 
@@ -1361,7 +1343,7 @@ test('segments choose with a press and arrow keys, and the mark lands on the cho
 
 test('slider answers to keys and says its value in words', async ({ page }) => {
 	await page.goto('/docs/slider');
-	const slider = page.getByRole('slider', { name: 'Thread tension' });
+	const slider = page.getByRole('slider', { name: 'Lamp brightness' });
 	await slider.focus();
 	await page.keyboard.press('ArrowRight');
 	await expect(slider).toHaveAttribute('aria-valuetext', '65%');
@@ -1381,12 +1363,12 @@ test('combobox filters, says when nothing matches, keeps the choice and clears i
 	await page.goto('/docs/combobox');
 	const city = page.getByRole('combobox', { name: 'City' });
 	await city.click();
-	await city.fill('dh');
+	await city.fill('dam');
 	await expect(page.getByRole('option')).toHaveCount(1);
 	await expectAccessible(page);
 	// The best match is ready to choose.
 	await page.keyboard.press('Enter');
-	await expect(city).toHaveValue('Dhaka');
+	await expect(city).toHaveValue('Damascus');
 	await city.fill('zzz');
 	await expect(page.getByText('Nothing matches that.').first()).toBeVisible();
 	await page.keyboard.press('Escape');
@@ -1453,18 +1435,18 @@ test('file drop uploads each file, retries a failed one and says why one was lef
 	await page.goto('/docs/file-drop');
 	const demo = page.locator('.kit-files-field').first();
 	const row = (name: string) => demo.getByRole('listitem').filter({ hasText: name });
-	await expect(row('star.svg')).toContainText('Uploaded');
-	await expect(row('fringe.mov')).toContainText('Upload failed');
+	await expect(row('lake.jpg')).toContainText('Uploaded');
+	await expect(row('lecture.mov')).toContainText('Upload failed');
 	await expectAccessible(page);
 
-	const heights = () => row('fringe.mov').evaluate((item) => item.getBoundingClientRect().height);
+	const heights = () => row('lecture.mov').evaluate((item) => item.getBoundingClientRect().height);
 	const before = await heights();
-	await row('fringe.mov').getByRole('button', { name: 'Retry fringe.mov' }).press('Enter');
-	await expect(row('fringe.mov').getByRole('progressbar', { name: 'fringe.mov' })).toBeVisible();
+	await row('lecture.mov').getByRole('button', { name: 'Retry lecture.mov' }).press('Enter');
+	await expect(row('lecture.mov').getByRole('progressbar', { name: 'lecture.mov' })).toBeVisible();
 	expect(await heights()).toBe(before);
-	await expect(row('fringe.mov').getByRole('button')).toBeFocused();
-	await expect(row('fringe.mov')).toContainText('Uploaded');
-	await expect(demo.getByRole('status').filter({ hasText: 'fringe.mov: Uploaded' })).toHaveCount(1);
+	await expect(row('lecture.mov').getByRole('button')).toBeFocused();
+	await expect(row('lecture.mov')).toContainText('Uploaded');
+	await expect(demo.getByRole('status').filter({ hasText: 'lecture.mov: Uploaded' })).toHaveCount(1);
 
 	const input = demo.locator('input[type="file"]');
 	const picture = { name: 'corner.png', mimeType: 'image/png', buffer: Buffer.from('x') };
@@ -1475,8 +1457,26 @@ test('file drop uploads each file, retries a failed one and says why one was lef
 
 	await input.setInputFiles([{ ...picture, name: 'notes.txt', mimeType: 'text/plain' }]);
 	await expect(page.getByText('notes.txt is a kind of file we can’t take.')).toBeVisible();
-	await expect(row('star.svg')).toBeVisible();
+	await expect(row('lake.jpg')).toBeVisible();
 	await expectAccessible(page);
+});
+
+test('an upload fills its whole row from the left, then clears', async ({ page }) => {
+	await page.goto('/docs/file-drop');
+	const card = page.locator('.kit-files-field .card').first();
+	const fill = () =>
+		card.evaluate((row) => {
+			const bar = row.querySelector('.bar')!;
+			const [a, b] = [row, bar].map((element) => element.getBoundingClientRect().height);
+			const shift = parseFloat(getComputedStyle(bar, '::after').translate) || 0;
+			return { short: a - b, shift, opacity: +getComputedStyle(bar).opacity };
+		});
+	await expect(card).toContainText('Uploading');
+	expect((await fill()).short).toBeLessThanOrEqual(2);
+	const start = (await fill()).shift;
+	await expect.poll(async () => (await fill()).shift).toBeGreaterThan(start);
+	await expect(card).toContainText('Uploaded');
+	await expect.poll(async () => (await fill()).opacity).toBe(0);
 });
 
 test('on a phone a failed upload still says so in full', async ({ page }) => {
@@ -1486,7 +1486,7 @@ test('on a phone a failed upload still says so in full', async ({ page }) => {
 	await expect(words.first()).toBeVisible();
 	await settle(page);
 	expect(await words.first().evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-	await expect(page.getByRole('button', { name: 'Retry fringe.mov' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Retry lecture.mov' })).toBeVisible();
 });
 
 test('the whole file drop box opens the picker', async ({ page }) => {
@@ -1499,7 +1499,7 @@ test('the whole file drop box opens the picker', async ({ page }) => {
 
 test('hover card opens after a wait, from the pointer and the keyboard', async ({ page }) => {
 	await page.goto('/docs/hover-card');
-	const link = page.getByRole('link', { name: 'Leyla Karimova' });
+	const link = page.getByRole('link', { name: 'Ibn al-Haytham' });
 	await link.hover();
 	await expect(page.locator('.kit-hover-card')).toBeVisible();
 	await expectAccessible(page);
@@ -1509,7 +1509,7 @@ test('hover card opens after a wait, from the pointer and the keyboard', async (
 
 test('stepper marks a step that is not right, and takes you to its field', async ({ page }) => {
 	await page.goto('/docs/stepper');
-	const order = page.getByRole('group', { name: 'Order a rug' });
+	const order = page.getByRole('group', { name: 'Order a copy' });
 	const name = order.getByLabel('Your name');
 	await order.getByRole('button', { name: 'Next' }).click();
 	await expect(name).toBeFocused();
@@ -1519,18 +1519,18 @@ test('stepper marks a step that is not right, and takes you to its field', async
 	);
 	await expect(order.locator('.kit-step.failed')).toHaveCount(1);
 	await expectAccessible(page);
-	await name.fill('Zahra');
+	await name.fill('Hunayn');
 	await expect(order.locator('.kit-step.failed')).toHaveCount(0);
 	await order.getByRole('button', { name: 'Next' }).click();
-	await expect(order.getByText('A medium rug for Zahra.')).toBeVisible();
+	await expect(order.getByText('A medium copy for Hunayn.')).toBeVisible();
 	await order.getByRole('button', { name: '1 Size done' }).click();
 	await expect(order.getByRole('radio', { name: 'Medium' })).toBeChecked();
 });
 
 test('stepper finishes, goes back from the end, and starts over', async ({ page }) => {
 	await page.goto('/docs/stepper');
-	const order = page.getByRole('group', { name: 'Order a rug' });
-	await order.getByLabel('Your name').fill('Zahra');
+	const order = page.getByRole('group', { name: 'Order a copy' });
+	await order.getByLabel('Your name').fill('Hunayn');
 	await order.getByRole('button', { name: 'Next' }).click();
 	// A double click on the last button must not send and then wipe everything.
 	await order.getByRole('button', { name: 'Send order' }).dblclick();
@@ -1539,7 +1539,7 @@ test('stepper finishes, goes back from the end, and starts over', async ({ page 
 	await expect(order.getByRole('button', { name: 'Start over' })).toBeFocused();
 	await expectAccessible(page);
 	await order.getByRole('button', { name: 'Back' }).click();
-	await expect(order.getByText('A medium rug for Zahra.')).toBeVisible();
+	await expect(order.getByText('A medium copy for Hunayn.')).toBeVisible();
 	await order.getByRole('button', { name: 'Send order' }).click();
 	await order.getByRole('button', { name: 'Start over' }).click();
 	await expect(order.getByRole('radio', { name: 'Medium' })).toBeVisible();
@@ -1548,24 +1548,24 @@ test('stepper finishes, goes back from the end, and starts over', async ({ page 
 
 test('stepper waits for a slow check', async ({ page }) => {
 	await page.goto('/docs/stepper');
-	const pay = page.getByRole('group', { name: 'Pay for the rug' });
+	const pay = page.getByRole('group', { name: 'Pay for the copy' });
 	const next = pay.getByRole('button', { name: 'Next' });
 	await next.click();
 	await expect(next).toHaveAttribute('data-pending');
 	await expect(pay.getByLabel('Discount code')).toBeFocused();
 	await expect(next).not.toHaveAttribute('data-pending');
-	await pay.getByLabel('Discount code').fill('WOOL-20');
+	await pay.getByLabel('Discount code').fill('INK-20');
 	await next.click();
 	await expect(pay.getByText('You pay $192 instead of $240.')).toBeVisible();
 });
 
 test('a vertical stepper follows the up and down keys, and lies flat on a phone', async ({ page }) => {
 	await page.goto('/docs/stepper');
-	const rug = page.getByRole('group', { name: 'Make a rug' });
-	const weave = rug.getByRole('button', { name: '2 Weave' });
-	const cut = rug.getByRole('button', { name: '3 Cut' });
+	const book = page.getByRole('group', { name: 'Make a book' });
+	const write = book.getByRole('button', { name: '2 Write' });
+	const sew = book.getByRole('button', { name: '3 Sew' });
 	// Every name is level with its mark, and the line after a finished step is filled.
-	const [offsets, fills] = await rug.evaluate((el) => {
+	const [offsets, fills] = await book.evaluate((el) => {
 		const middle = (part: Element) => {
 			const box = part.getBoundingClientRect();
 			return box.top + box.height / 2;
@@ -1581,12 +1581,12 @@ test('a vertical stepper follows the up and down keys, and lies flat on a phone'
 	});
 	expect(Math.max(...offsets)).toBeLessThan(1);
 	expect(fills).toEqual(['1', '1 0', '1 0']);
-	await weave.focus();
+	await write.focus();
 	await page.keyboard.press('ArrowDown');
-	await expect(cut).toBeFocused();
+	await expect(sew).toBeFocused();
 	await page.setViewportSize({ width: 375, height: 800 });
-	await expect(rug).toHaveAttribute('data-orientation', 'horizontal');
-	const [a, b] = [await weave.boundingBox(), await cut.boundingBox()];
+	await expect(book).toHaveAttribute('data-orientation', 'horizontal');
+	const [a, b] = [await write.boundingBox(), await sew.boundingBox()];
 	expect(a!.y).toBe(b!.y);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 	await expectAccessible(page);
@@ -1594,7 +1594,7 @@ test('a vertical stepper follows the up and down keys, and lies flat on a phone'
 
 test('progress reports its value, and stays silent about one it lacks', async ({ page }) => {
 	await page.goto('/docs/progress');
-	const upload = page.getByRole('progressbar', { name: 'Uploading photos' });
+	const upload = page.getByRole('progressbar', { name: 'Uploading pages' });
 	await page.getByRole('button', { name: 'Move it along' }).click();
 	await expect(upload).toHaveAttribute('aria-valuenow', '48');
 	await settle(page);
@@ -1605,7 +1605,7 @@ test('progress reports its value, and stays silent about one it lacks', async ({
 	);
 	expect(fill).toBeLessThan(track);
 	await expect(
-		page.getByRole('progressbar', { name: 'Looking for the loom' })
+		page.getByRole('progressbar', { name: 'Looking for the book' })
 	).not.toHaveAttribute('aria-valuenow');
 	await expectAccessible(page);
 });
@@ -1631,8 +1631,8 @@ test('hold button needs the whole hold, and a second press from a screen reader'
 	page
 }) => {
 	await page.goto('/docs/hold-button');
-	const button = page.getByRole('button', { name: /loom|confirm/i }).first();
-	const done = page.locator('.kit-toast').getByText('The loom is empty');
+	const button = page.getByRole('button', { name: /shelf|confirm/i }).first();
+	const done = page.locator('.kit-toast').getByText('The shelf is empty');
 	const status = page.locator('.hold + [role="status"]').first();
 	await button.hover();
 	await page.mouse.down();
@@ -1659,11 +1659,11 @@ test('hold button needs the whole hold, and a second press from a screen reader'
 test('a long path unfolds and focus lands on what was hidden', async ({ page }) => {
 	await page.goto('/docs/breadcrumb');
 	const path = page.getByRole('navigation', { name: 'Long path' });
-	await expect(path.getByRole('link')).toHaveText(['Workshop', 'December', 'Order 214']);
+	await expect(path.getByRole('link')).toHaveText(['Library', 'December', 'Loan 214']);
 	await expect(path.getByRole('link').last()).toHaveAttribute('aria-current', 'page');
 	await path.getByRole('button', { name: 'Show the whole path' }).click();
 	await expect(path.getByRole('link')).toHaveCount(5);
-	await expect(path.getByRole('link', { name: 'Bukhara' })).toBeFocused();
+	await expect(path.getByRole('link', { name: 'Baghdad' })).toBeFocused();
 	await expectAccessible(page);
 });
 
@@ -1701,12 +1701,12 @@ test('an avatar shows its picture, or initials when there is none', async ({ pag
 	await page.goto('/docs/avatar');
 	const stage = (demo: string) => page.locator(`section:has(#${demo})`);
 	const letters = stage('avatar-initials').locator('.kit-avatar-letters');
-	await expect(letters).toHaveText(['ZH', 'I', 'OS']);
+	await expect(letters).toHaveText(['JH', 'A', 'TQ']);
 	// The last one's picture is missing.
 	for (const letter of await letters.all()) await expect(letter).toHaveCSS('opacity', '1');
 	await expect(stage('avatar-sizes').locator('.kit-avatar-letters').first()).toHaveCSS('opacity', '0');
-	await expect(stage('avatar-status')).toContainText('Yusuf Demir, online');
-	await expect(stage('avatar-status')).toContainText('Amina Rahman, offline');
+	await expect(stage('avatar-status')).toContainText('Al-Jazari, online');
+	await expect(stage('avatar-status')).toContainText('Al-Ijliyya, offline');
 	await page.getByRole('button', { name: 'Go offline' }).click();
 	await expect(page.locator('.stage').first().locator('.status')).toHaveClass(/offline/);
 	await expectAccessible(page);
@@ -1714,10 +1714,10 @@ test('an avatar shows its picture, or initials when there is none', async ({ pag
 
 test('avatars turn into a number only when more than one is left over', async ({ page }) => {
 	await page.goto('/docs/avatar-group');
-	const group = page.getByRole('list', { name: 'Weavers' });
+	const group = page.getByRole('list', { name: 'Scholars' });
 	await expect(group.getByRole('listitem')).toHaveCount(5);
-	await expect(group.getByText('And Idris Khan, Farah Aziz')).toHaveCount(1);
-	await page.getByRole('button', { name: 'Add a weaver' }).click();
+	await expect(group.getByText('And Al-Biruni, Ibn Sina')).toHaveCount(1);
+	await page.getByRole('button', { name: 'Add a scholar' }).click();
 	await expect(group.getByText('+3')).toBeVisible();
 	await expectAccessible(page);
 	const remove = page.getByRole('button', { name: 'Remove one' });
@@ -1727,7 +1727,7 @@ test('avatars turn into a number only when more than one is left over', async ({
 
 test('an alert folds away, comes back and is read out', async ({ page }) => {
 	await page.goto('/docs/alert');
-	const alert = page.getByRole('alert').filter({ hasText: 'Two threads are loose' });
+	const alert = page.getByRole('alert').filter({ hasText: 'Two pages are loose' });
 	await expect(alert).toBeVisible();
 	await expectAccessible(page);
 	await page.getByRole('button', { name: 'Dismiss' }).click();
@@ -1739,7 +1739,7 @@ test('an alert folds away, comes back and is read out', async ({ page }) => {
 test('an alert changes its tone in place', async ({ page }) => {
 	await page.goto('/docs/alert');
 	await page.getByRole('button', { name: 'Reconnect' }).click();
-	await expect(page.getByRole('status').filter({ hasText: 'All rows saved' })).toBeVisible();
+	await expect(page.getByRole('status').filter({ hasText: 'All pages saved' })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Go offline' })).toBeFocused();
 	await expectAccessible(page);
 });
@@ -1748,9 +1748,9 @@ test('breadcrumb steps come and go', async ({ page }) => {
 	await page.goto('/docs/breadcrumb');
 	const path = page.getByRole('navigation', { name: 'Breadcrumb', exact: true });
 	await page.getByRole('button', { name: 'Back to the top' }).click();
-	await expect(path.getByRole('link')).toHaveText(['Patterns']);
-	await page.getByRole('button', { name: 'Open stars' }).click();
-	await expect(path.getByRole('link')).toHaveText(['Patterns', 'Stars']);
+	await expect(path.getByRole('link')).toHaveText(['Library']);
+	await page.getByRole('button', { name: 'Open astronomy' }).click();
+	await expect(path.getByRole('link')).toHaveText(['Library', 'Astronomy']);
 	await expect(path.getByRole('link').last()).toHaveAttribute('aria-current', 'page');
 });
 
@@ -1775,7 +1775,7 @@ test('a skeleton is announced, and its content lands in the same space', async (
 	await expect(holder.getByRole('status')).toHaveText('Loading');
 	const before = (await holder.boundingBox())!.height;
 	await page.getByRole('button', { name: 'Finish loading' }).click();
-	await expect(holder.getByText('Starts the border on Monday.')).toBeVisible();
+	await expect(holder.getByText('Starts the seventh on Monday.')).toBeVisible();
 	await settle(page);
 	expect(Math.abs((await holder.boundingBox())!.height - before)).toBeLessThan(2);
 	await expectAccessible(page);
@@ -1801,7 +1801,7 @@ test('long text opens and closes smoothly and keeps focus on its button', async 
 
 test('multi-select keeps its list open, says every choice and clears', async ({ page }) => {
 	await page.goto('/docs/multi-select');
-	const field = page.getByRole('combobox', { name: 'Weaving days' });
+	const field = page.getByRole('combobox', { name: 'Lecture days' });
 	await field.focus();
 	await page.keyboard.press('Enter');
 	const all = page.getByRole('option', { name: 'Every day' });
@@ -1826,15 +1826,15 @@ test('multi-select keeps its list open, says every choice and clears', async ({ 
 	await expect(field.locator('.spoken')).toHaveText(/Tuesday.*Friday|Friday.*Tuesday/);
 	await page.keyboard.press('Escape');
 	await expect(field).toBeFocused();
-	await page.getByRole('button', { name: 'Clear Weaving days' }).click();
+	await page.getByRole('button', { name: 'Clear Lecture days' }).click();
 	await expect(field).toBeFocused();
 	await expect(field).toContainText('Choose any');
-	await expect(page.getByRole('button', { name: 'Clear Weaving days' })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Clear Lecture days' })).toHaveCount(0);
 });
 
 test('multi-select shows as many choices as fit, and counts the rest', async ({ page }) => {
 	await page.goto('/docs/multi-select');
-	const field = page.getByRole('combobox', { name: 'Dyes' });
+	const field = page.getByRole('combobox', { name: 'Subjects' });
 	const inside = () =>
 		field.evaluate((trigger) => {
 			const room = trigger.querySelector('.chips')!.getBoundingClientRect().right;
@@ -1858,34 +1858,81 @@ test('multi-select shows as many choices as fit, and counts the rest', async ({ 
 
 test('multi-select finds one after another', async ({ page }) => {
 	await page.goto('/docs/multi-select');
-	const field = page.getByRole('combobox', { name: 'Weavers' });
+	const field = page.getByRole('combobox', { name: 'Authors' });
 	await field.click();
-	const search = page.getByRole('combobox', { name: 'Find a weaver' });
+	const search = page.getByRole('combobox', { name: 'Find an author' });
 	await expect(search).toBeFocused();
-	await search.fill('zah');
+	await search.fill('bir');
 	await page.keyboard.press('Enter');
-	await expect(field.locator('.spoken')).toHaveText('Leyla and Zahra');
+	await expect(field.locator('.spoken')).toHaveText('Ibn Sina and Al-Biruni');
 	await expect(search).toBeFocused();
 	await search.fill('zz');
-	await expect(page.getByText('Morning', { exact: true })).toBeHidden();
-	await expect(page.getByRole('status').filter({ hasText: 'No weaver by that name' })).toBeVisible();
+	await expect(page.locator('.kit-multi').getByText('Medicine', { exact: true })).toBeHidden();
+	await expect(page.getByRole('status').filter({ hasText: 'No author by that name' })).toBeVisible();
 	await expectAccessible(page);
+});
+
+test('a text field without a hint leaves no gap under its box', async ({ page }) => {
+	await page.goto('/docs/text-field');
+	const gap = await page
+		.locator('.kit-field', { has: page.getByLabel('Find a book') })
+		.evaluate((field) => {
+			const box = field.querySelector('.kit-box')!;
+			return field.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+		});
+	expect(gap).toBe(0);
+});
+
+test('a field with an error is red all over: message, border and focus ring', async ({ page }) => {
+	const red = 'rgb(200, 30, 30)';
+	await page.goto('/docs/stepper');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.evaluate(() => (document.documentElement.dataset.accent = 'lime'));
+	const stage = page.locator('.stage').first();
+	await stage.getByRole('button', { name: 'Next' }).click();
+	await expect(stage.getByRole('textbox')).toBeFocused();
+	const box = stage.locator('.kit-box');
+	await expect(box).toHaveCSS('border-top-color', red);
+	await expect(box).toHaveCSS('outline', `2px solid ${red}`);
+	await expect(stage.getByText('Add a name first.').first()).toHaveCSS('color', red);
+	await stage.getByRole('textbox').fill('Hunayn');
+	await expect(box).toHaveCSS('outline-color', 'rgb(77, 124, 15)');
+
+	await page.goto('/docs/code-field');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const code = page.locator('.stage').first();
+	await code.getByRole('textbox').first().click();
+	await page.keyboard.type('111111');
+	await expect(code.locator('.kit-code-slot').first()).toHaveCSS('border-top-color', red);
+	await expect(code.locator('.kit-field-error')).toHaveCSS('color', red);
+});
+
+test('a field fills what it is put in, like a step or a form', async ({ page }) => {
+	await page.goto('/docs/stepper');
+	const width = (selector: string) =>
+		page.locator(selector).first().evaluate((element) => element.getBoundingClientRect().width);
+	expect(await width('.kit-step-panel .kit-field')).toBeCloseTo(await width('.kit-step-panel'), 0);
+});
+
+test('the file button is announced with the words on it', async ({ page }) => {
+	await page.goto('/docs/file-drop');
+	await expect(page.locator('.kit-files-choose').first()).toHaveAccessibleName('Add files Files for the librarian');
 });
 
 test('chips turn on without moving their neighbors', async ({ page }) => {
 	await page.goto('/docs/chip-group');
-	const group = page.getByRole('group', { name: 'Filter rugs' });
+	const group = page.getByRole('group', { name: 'Filter books' });
 	const boxes = () =>
 		group.locator('.kit-chip').evaluateAll((all) => all.map((chip) => chip.getBoundingClientRect().left));
 	await settle(page);
 	const before = await boxes();
-	const flat = group.getByRole('button', { name: 'Flat' });
-	await group.getByRole('button', { name: 'Wool' }).focus();
+	const flat = group.getByRole('button', { name: 'Astronomy' });
+	await group.getByRole('button', { name: 'Science' }).focus();
 	for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
 	await expect(flat).toBeFocused();
 	await page.keyboard.press('Space');
 	await expect(flat).toHaveAttribute('aria-pressed', 'true');
-	await expect(page.getByText('Kilim, Jajim')).toBeVisible();
+	await expect(page.getByText('Book of Fixed Stars, Masudic Canon')).toBeVisible();
 	await settle(page);
 	expect(await boxes()).toEqual(before);
 	// The check and the words sit the same distance from both edges.
@@ -1902,17 +1949,17 @@ test('chips turn on without moving their neighbors', async ({ page }) => {
 
 test('more chips fold out, and those that are on stay when they fold back', async ({ page }) => {
 	await page.goto('/docs/chip-group');
-	const group = page.getByRole('group', { name: 'Filter rugs' });
+	const group = page.getByRole('group', { name: 'Filter books' });
 	const more = group.locator('[aria-expanded]');
 	await expect(group.getByRole('button')).toHaveCount(6);
 	await more.click();
 	await expect(more).toHaveText('Show less');
 	await expect(more).toBeFocused();
 	await expect(group.getByRole('button')).toHaveCount(9);
-	await group.getByRole('button', { name: 'Large' }).click();
+	await group.getByRole('button', { name: 'Long' }).click();
 	await more.click();
 	await expect(more).toHaveText('+2 more');
-	const large = group.getByRole('button', { name: 'Large' });
+	const large = group.getByRole('button', { name: 'Long' });
 	await expect(large).toHaveAttribute('aria-pressed', 'true');
 	// Turning it off leaves it where it is.
 	await large.click();
@@ -1957,12 +2004,12 @@ test('a badge moves only when its words change', async ({ page }) => {
 test('a removed badge shrinks away and hands its focus on', async ({ page }) => {
 	await page.goto('/docs/badge');
 	const cross = (name: string) => page.getByRole('button', { name: `Remove ${name}` });
-	await cross('Wool').focus();
+	await cross('Astronomy').focus();
 	await page.keyboard.press('Enter');
-	await expect(cross('Hand-knotted')).toBeFocused();
-	await expect(cross('Wool')).toHaveCount(0);
-	await cross('Under $200').click();
-	await expect(cross('Hand-knotted')).toBeFocused();
+	await expect(cross('Handwritten')).toBeFocused();
+	await expect(cross('Astronomy')).toHaveCount(0);
+	await cross('Before 1100').click();
+	await expect(cross('Handwritten')).toBeFocused();
 	await page.keyboard.press('Enter');
 	const reset = page.getByRole('button', { name: 'Show all filters' });
 	await expect(reset).toBeFocused();
@@ -1974,17 +2021,19 @@ test('the badge after a removed one never jumps', async ({ page }) => {
 	await page.goto('/docs/badge');
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
 	const jumps = await page.evaluate(async () => {
-		const last = document.querySelector('[aria-label="Remove Under $200"]')!;
+		const last = document.querySelector('[aria-label="Remove Before 1100"]')!;
 		const seen = [last.getBoundingClientRect().left];
-		document.querySelector<HTMLElement>('[aria-label="Remove Hand-knotted"]')!.click();
+		const late: number[] = [];
+		document.querySelector<HTMLElement>('[aria-label="Remove Handwritten"]')!.click();
 		const start = performance.now();
 		while (performance.now() - start < 600) {
 			await new Promise(requestAnimationFrame);
 			seen.push(last.getBoundingClientRect().left);
+			if (performance.now() - start > 240) late.push(seen.at(-1)!);
 		}
-		// The last 60% of the way is slow, so a missing gap at the end would stand out.
-		const steps = seen.slice(1).map((x, i) => Math.abs(x - seen[i]));
-		return { moved: Math.abs(seen.at(-1)! - seen[0]), end: Math.max(...steps.slice(-25)) };
+		// It has almost arrived by then, so a missing gap at the end would stand out.
+		const steps = late.slice(1).map((x, i) => Math.abs(x - late[i]));
+		return { moved: Math.abs(seen.at(-1)! - seen[0]), end: Math.max(...steps) };
 	});
 	expect(jumps.moved).toBeGreaterThan(20);
 	expect(jumps.end).toBeLessThan(4);
@@ -2041,7 +2090,7 @@ test('the hold button works with a finger', async ({ browser }) => {
 test('a failed upload stays until someone answers it', async ({ page }) => {
 	await page.clock.install();
 	await page.goto('/docs/toast-stack');
-	const upload = page.getByRole('button', { name: 'Upload a pattern' });
+	const upload = page.getByRole('button', { name: 'Upload a chapter' });
 	const toasts = page.locator('.kit-toast');
 	for (const result of ['success', 'error']) {
 		await upload.click();

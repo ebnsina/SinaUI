@@ -10,8 +10,8 @@
 </script>
 
 <div>
-	<Alert title={saved ? 'All rows saved' : 'You are offline'} tone={saved ? 'success' : 'warning'}>
-		{saved ? 'The loom has your latest pattern.' : 'Three rows are waiting on this device.'}
+	<Alert title={saved ? 'All pages saved' : 'You are offline'} tone={saved ? 'success' : 'warning'}>
+		{saved ? 'The library has your latest copy.' : 'Three pages are waiting on this device.'}
 	</Alert>
 	<Button variant="outline" size="small" onclick={reconnect}>
 		{saved ? 'Go offline' : 'Reconnect'}

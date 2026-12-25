@@ -8,8 +8,8 @@
 {#snippet bin()}<HugeiconsIcon icon={Delete02Icon} size={18} />{/snippet}
 
 <HoldButton
-	label="Hold to clear the loom"
+	label="Hold to clear the shelf"
 	icon={bin}
-	doneLabel="Loom cleared"
-	onheld={() => void toast('The loom is empty')}
+	doneLabel="Shelf cleared"
+	onheld={() => void toast('The shelf is empty')}
 />

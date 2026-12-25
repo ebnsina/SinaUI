@@ -2,23 +2,22 @@
 	import { Drawer } from '#lib';
 
 	const rows = [
-		['Border', '1 to 12', 'Plain indigo'],
-		['First star', '13 to 40', 'Eight points, madder on cream'],
-		['Vine', '41 to 58', 'Runs left to right'],
-		['Medallion', '59 to 130', 'Mirrors at row 94'],
-		['Vine', '131 to 148', 'Runs right to left'],
-		['Second star', '149 to 176', 'Same as the first, turned'],
-		['Border', '177 to 188', 'Plain indigo'],
-		['Fringe', 'By hand', 'Knot every fourth thread']
+		['How we see', 'Book 1', 'Light travels from things to the eye'],
+		['What the eye notices', 'Book 2', 'Color, distance, size and shape'],
+		['When sight is wrong', 'Book 3', 'Why far things look small'],
+		['Mirrors', 'Book 4', 'Flat ones, curved ones, and how light bounces'],
+		['Finding the reflection', 'Book 5', 'The puzzle now called Alhazen’s problem'],
+		['When mirrors mislead', 'Book 6', 'Why a curved mirror bends a face'],
+		['Light through glass and water', 'Book 7', 'How light bends as it passes through']
 	];
 </script>
 
 <Drawer
 	side="bottom"
 	stops={[0.5, 1]}
-	trigger="See the whole pattern"
-	title="Star and vine"
-	description="188 rows, about six days."
+	trigger="See all seven books"
+	title="The Book of Optics"
+	description="By Ibn al-Haytham, finished around 1021."
 >
 	<ul>
 		{#each rows as [name, range, note] (range)}

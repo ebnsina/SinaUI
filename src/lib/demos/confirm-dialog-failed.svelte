@@ -11,10 +11,10 @@
 </script>
 
 <ConfirmDialog
-	trigger="Leave workshop"
-	title="Leave this workshop?"
-	description="You’ll lose access to its patterns until someone invites you back."
+	trigger="Leave library"
+	title="Leave this library?"
+	description="You’ll lose access to its books until someone invites you back."
 	confirmLabel="Leave"
-	failedLabel="We couldn’t reach the workshop. Please try again."
+	failedLabel="We couldn’t reach the library. Please try again."
 	onconfirm={leave}
 />

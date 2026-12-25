@@ -3,17 +3,17 @@
 	import { Dialog } from '#lib';
 
 	const steps = [
-		['Wash the wool', 'Warm water and a little soap. Any grease left in keeps the dye out.'],
-		['Prepare the bath', 'Simmer the madder root for an hour, then strain it. Boiling turns the red brown.'],
-		['Add the wool', 'Lower it in slowly and keep it under the surface, so it takes the color evenly.'],
-		['Wait', 'Two hours for a soft red. Overnight for a deep one.'],
-		['Rinse', 'Cold water, until it runs clear. Never wring it.'],
-		['Dry', 'In the shade, laid flat. Direct sun fades the color before it has set.'],
-		['Rest', 'Give it a day before weaving. The last of the dye settles as it dries.']
+		['Crush the galls', 'Break oak galls into small pieces. Finer pieces give a darker ink.'],
+		['Soak them', 'Cover them with rain water and leave them overnight.'],
+		['Heat it slowly', 'Keep it below a boil until a third of the water is gone.'],
+		['Strain it', 'Pour it through cloth twice, so nothing blocks the pen.'],
+		['Add the iron salt', 'Stir in a little at a time. The ink turns dark as you watch.'],
+		['Thicken it', 'Gum arabic keeps it on the pen and gives it a shine on the page.'],
+		['Rest', 'Give it a day before writing. It darkens as it meets the air.']
 	];
 </script>
 
-<Dialog trigger="Read the dye notes" title="Dyeing with madder" description="Seven steps, about a day.">
+<Dialog trigger="Read the ink recipe" title="Making gall ink" description="Seven steps, about two days.">
 	<ol>
 		{#each steps as [title, text] (title)}
 			<li><strong>{title}</strong>{text}</li>

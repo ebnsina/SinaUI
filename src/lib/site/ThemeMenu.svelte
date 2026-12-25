@@ -9,6 +9,7 @@
 		PopoverTrigger
 	} from '@ui-sdk/svelte/popover';
 	import { onMount } from 'svelte';
+	import { theme } from './theme.svelte.ts';
 
 	const modes = [
 		{ value: 'system', label: 'System', icon: ComputerIcon },
@@ -23,43 +24,20 @@
 		{ label: 'Full', radius: '20' }
 	];
 
-	/** The page colors, for the browser's own bar on phones. */
-	const bars = { light: '#ffffff', dark: '#111112' };
+	const accents = [
+		{ value: '', label: 'Plain' },
+		{ value: 'blue', label: 'Blue' },
+		{ value: 'violet', label: 'Violet' },
+		{ value: 'pink', label: 'Pink' },
+		{ value: 'orange', label: 'Orange' },
+		{ value: 'emerald', label: 'Emerald' },
+		{ value: 'sky', label: 'Sky' },
+		{ value: 'lime', label: 'Lime' }
+	];
 
 	let open = $state(false);
-	let mode = $state('system');
-	let radius = $state('0');
 
-	// app.html has already applied these before the first paint. This only shows which are picked.
-	onMount(() => {
-		mode = localStorage.getItem('theme') ?? 'system';
-		radius = localStorage.getItem('radius') ?? '0';
-		tintBar();
-	});
-
-	function tintBar() {
-		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-			const system = meta.media.includes('dark') ? 'dark' : 'light';
-			meta.content = bars[mode === 'system' ? system : (mode as keyof typeof bars)];
-		}
-	}
-
-	function saveMode() {
-		tintBar();
-		const root = document.documentElement;
-		if (mode === 'system') {
-			delete root.dataset.theme;
-			localStorage.removeItem('theme');
-		} else {
-			root.dataset.theme = mode;
-			localStorage.setItem('theme', mode);
-		}
-	}
-
-	function saveRadius() {
-		document.documentElement.style.setProperty('--kit-radius', `${radius}px`);
-		localStorage.setItem('radius', radius);
-	}
+	onMount(() => theme.restore());
 </script>
 
 <Popover bind:open>
@@ -70,24 +48,36 @@
 	<PopoverContent class="site-theme" side="bottom" align="end" sideOffset={8}>
 		<div class="settings kit-fade">
 			<PopoverTitle class="site-theme-title">Theme</PopoverTitle>
-			<fieldset onchange={saveMode}>
+			<fieldset onchange={() => theme.saveMode()}>
 				<legend>Appearance</legend>
 				<div class="modes">
 					{#each modes as item (item.value)}
 						<label>
-							<input type="radio" name="theme-mode" value={item.value} bind:group={mode} />
+							<input type="radio" name="theme-mode" value={item.value} bind:group={theme.mode} />
 							<HugeiconsIcon icon={item.icon} size={18} />
 							{item.label}
 						</label>
 					{/each}
 				</div>
 			</fieldset>
-			<fieldset onchange={saveRadius}>
+			<fieldset onchange={() => theme.saveAccent()}>
+				<legend>Color</legend>
+				<div class="colors">
+					{#each accents as { value, label } (value)}
+						<label>
+							<input type="radio" name="theme-accent" {value} bind:group={theme.accent} />
+							<span class={['dot', { black: !value }]} data-accent={value || undefined} aria-hidden="true"></span>
+							{label}
+						</label>
+					{/each}
+				</div>
+			</fieldset>
+			<fieldset onchange={() => theme.saveRadius()}>
 				<legend>Corners</legend>
 				<div class="corners">
 					{#each corners as corner (corner.radius)}
 						<label>
-							<input type="radio" name="theme-radius" value={corner.radius} bind:group={radius} />
+							<input type="radio" name="theme-radius" value={corner.radius} bind:group={theme.radius} />
 							<span class="swatch" aria-hidden="true">
 								<span style:border-top-left-radius="{corner.radius}px"></span>
 							</span>
@@ -122,6 +112,7 @@
 	}
 
 	.modes,
+	.colors,
 	.corners {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -147,7 +138,7 @@
 	}
 
 	label:has(:checked) {
-		box-shadow: inset 0 0 0 2px var(--kit-ink);
+		box-shadow: inset 0 0 0 2px var(--kit-accent);
 	}
 
 	label:has(:focus-visible) {
@@ -165,6 +156,21 @@
 		margin: 0;
 		opacity: 0;
 		cursor: pointer;
+	}
+
+	.colors {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.dot {
+		width: 1.125rem;
+		height: 1.125rem;
+		border-radius: var(--kit-radius-mark);
+		background: var(--kit-accent);
+	}
+
+	.black {
+		background: var(--kit-ink);
 	}
 
 	/* Shows one corner up close. The other edges fade away. */

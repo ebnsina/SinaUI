@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { MultiSelect } from '#lib';
 
-	let dyes = $state(['indigo', 'madder', 'walnut', 'saffron', 'henna']);
+	let subjects = $state(['optics', 'algebra', 'medicine', 'astronomy', 'poetry']);
 </script>
 
 <MultiSelect
-	label="Dyes"
+	label="Subjects"
 	options={[
-		{ value: 'indigo', label: 'Indigo' },
-		{ value: 'madder', label: 'Madder' },
-		{ value: 'walnut', label: 'Walnut' },
-		{ value: 'saffron', label: 'Saffron' },
-		{ value: 'henna', label: 'Henna' },
-		{ value: 'sumac', label: 'Sumac', note: 'Sold out', disabled: true }
+		{ value: 'optics', label: 'Optics' },
+		{ value: 'algebra', label: 'Algebra' },
+		{ value: 'medicine', label: 'Medicine' },
+		{ value: 'astronomy', label: 'Astronomy' },
+		{ value: 'poetry', label: 'Poetry' },
+		{ value: 'geography', label: 'Geography', note: 'Coming soon', disabled: true }
 	]}
-	bind:value={dyes}
+	bind:value={subjects}
 />

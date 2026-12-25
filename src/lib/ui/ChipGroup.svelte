@@ -216,8 +216,9 @@
 		}
 
 		.kit-chip[data-pressed] {
-			border-color: var(--kit-ink);
-			background: var(--kit-fill);
+			border-color: var(--kit-accent);
+			background: var(--kit-accent-fill);
+			color: var(--kit-accent-ink);
 
 			.words {
 				translate: var(--shift);

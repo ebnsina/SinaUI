@@ -99,8 +99,8 @@
 
 	:global {
 		.kit-avatar.count {
-			background: var(--kit-ink);
-			color: var(--kit-on-ink);
+			background: var(--kit-accent);
+			color: var(--kit-on-accent);
 			font-variant-numeric: tabular-nums;
 		}
 	}

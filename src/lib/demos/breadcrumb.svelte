@@ -2,9 +2,9 @@
 	import { Breadcrumb } from '#lib';
 
 	const path = [
-		{ label: 'Patterns', href: '/docs' },
-		{ label: 'Stars', href: '/docs/install' },
-		{ label: 'Eight-point star', href: '/docs/breadcrumb' }
+		{ label: 'Library', href: '/docs' },
+		{ label: 'Astronomy', href: '/docs/install' },
+		{ label: 'Book of Fixed Stars', href: '/docs/breadcrumb' }
 	];
 	let depth = $state(3);
 </script>

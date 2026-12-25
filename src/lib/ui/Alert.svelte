@@ -46,6 +46,7 @@
 			<div class="alert">
 				{#key tone}
 					<svg
+						class={tone}
 						viewBox="0 0 24 24"
 						width="20"
 						height="20"
@@ -99,6 +100,10 @@
 		color: var(--kit-ink);
 		font-size: 0.875rem;
 		line-height: 1.25rem;
+	}
+
+	.error {
+		color: var(--kit-danger);
 	}
 
 	svg {

@@ -5,7 +5,7 @@
 </script>
 
 <MultiSelect
-	label="Weaving days"
+	label="Lecture days"
 	allLabel="Every day"
 	options={[
 		{ value: 'mon', label: 'Monday' },

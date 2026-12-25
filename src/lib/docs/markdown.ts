@@ -10,7 +10,7 @@ import {
 	tokens,
 	type ComponentDoc
 } from './components';
-import { themeExample, themeTokens } from './theming';
+import { accents, themeExample, themeTokens } from './theming';
 
 const fence = (language: string, code: string) => '```' + language + '\n' + code + '\n```';
 const list = (rows: [string, string][]) => rows.map(([a, b]) => `- **${a}**: ${b}`).join('\n');
@@ -47,6 +47,10 @@ Every component reads its look from \`kit.css\`. Override only the tokens you wa
 ${fence('css', themeExample)}
 
 The theme follows the system. To force one, put \`data-theme="light"\` or \`data-theme="dark"\` on the \`html\` element.
+
+## Ready colors
+
+Put \`data-accent\` on the \`html\` element: ${accents.map((name) => `\`${name}\``).join(', ')}. Without it, the accent is black in light and white in dark.
 
 ${themeTokens.map(({ title, tokens }) => `## ${title}\n\n${list(tokens)}`).join('\n\n')}
 `;

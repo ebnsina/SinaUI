@@ -94,14 +94,14 @@
 		.kit-slider-fill {
 			height: 100%;
 			border-radius: inherit;
-			background: var(--kit-ink);
+			background: var(--kit-accent);
 		}
 
 		.kit-slider-thumb {
 			box-sizing: border-box;
 			width: 1.25rem;
 			height: 1.25rem;
-			border: 2px solid var(--kit-ink);
+			border: 2px solid var(--kit-accent);
 			border-radius: var(--kit-radius-small);
 			background: var(--kit-surface);
 			box-shadow: none;
@@ -116,6 +116,11 @@
 		.kit-slider-thumb:is(:focus-visible, :has(:focus-visible)) {
 			outline: var(--kit-ring);
 			outline-offset: 2px;
+		}
+
+		/* The thumb around it draws the ring. */
+		.kit-slider-thumb input {
+			outline: none;
 		}
 
 		.kit-slider[data-disabled] {

@@ -2,4 +2,4 @@
 	import { Button } from '#lib';
 </script>
 
-<Button>Save pattern</Button>
+<Button>Save chapter</Button>

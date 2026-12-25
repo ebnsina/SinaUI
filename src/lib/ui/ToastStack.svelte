@@ -137,6 +137,10 @@
 			scale var(--kit-settle) var(--kit-spring);
 	}
 
+	[data-for='error'] {
+		color: var(--kit-danger);
+	}
+
 	:global([data-type='loading']) [data-for='loading'],
 	:global([data-type='success']) [data-for='success'],
 	:global([data-type='error']) [data-for='error'],

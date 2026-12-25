@@ -71,7 +71,7 @@
 	}
 
 	nav a[aria-current] {
-		color: var(--kit-ink);
+		color: var(--kit-accent-ink);
 	}
 
 	.tools {

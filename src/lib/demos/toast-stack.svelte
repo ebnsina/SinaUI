@@ -4,11 +4,11 @@
 
 	const messages = [
 		() =>
-			toast.success('Pattern saved', {
+			toast.success('Chapter saved', {
 				action: { label: 'Undo', onAction: () => void toast('Undone') }
 			}),
-		() => toast.info('Order sent', { description: '12 meters of linen, arriving Friday.' }),
-		() => toast.warning('Red wool is running low', { description: 'Enough for about 40 rows.' })
+		() => toast.info('Order sent', { description: 'Two books, arriving Friday.' }),
+		() => toast.warning('Ink is running low', { description: 'Enough for about 40 pages.' })
 	];
 	let sent = 0;
 </script>

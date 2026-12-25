@@ -5,10 +5,10 @@
 </script>
 
 <div>
-	Thread count
+	Folios
 	<Tooltip
-		label="About thread count"
-		text="How many threads cross one centimeter. More makes a finer, heavier cloth."
+		label="About folios"
+		text="One sheet, written on both sides. Scribes counted sheets, not pages."
 		class="ghost small square"
 	>
 		<HugeiconsIcon icon={InformationCircleIcon} size={18} />

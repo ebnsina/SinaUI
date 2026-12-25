@@ -8,4 +8,4 @@
 
 {#snippet glass()}<HugeiconsIcon icon={Search01Icon} size={18} />{/snippet}
 
-<TextField label="Find an order" type="search" icon={glass} placeholder="Name or number" bind:value={query} />
+<TextField label="Find a book" type="search" icon={glass} placeholder="Title or author" bind:value={query} />

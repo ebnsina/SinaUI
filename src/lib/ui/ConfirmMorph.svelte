@@ -131,7 +131,7 @@
 			{/if}
 		{/snippet}
 		{#snippet failed()}
-			<span class="text">{failedLabel}</span>
+			<span class="text wrong">{failedLabel}</span>
 			<button type="button" onclick={() => show('idle')}>{cancelLabel}</button>
 			<button type="button" class="strong" data-autofocus onclick={() => retry()}
 				>{retryLabel}</button
@@ -265,9 +265,13 @@
 		padding: 0 1rem;
 	}
 
+	.wrong {
+		color: var(--kit-danger);
+	}
+
 	button.strong {
-		background: var(--kit-ink);
-		color: var(--kit-on-ink);
+		background: var(--kit-accent);
+		color: var(--kit-on-accent);
 	}
 
 	button:active {
@@ -287,7 +291,7 @@
 		width: 14px;
 		height: 14px;
 		border: 2px solid var(--kit-control);
-		border-top-color: var(--kit-ink);
+		border-top-color: var(--kit-accent);
 		border-radius: 50%;
 		animation: spin 700ms linear infinite;
 	}

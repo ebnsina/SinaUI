@@ -560,7 +560,7 @@ export const components: ComponentDoc[] = [
 		name: 'File drop',
 		group: 'Inputs',
 		summary: 'Drop files, paste them or choose them.',
-		motion: 'The papers fan out as you come near. Each file slides in, its bar runs along the edge, and a check draws itself at the end.',
+		motion: 'The papers fan out as you come near. Each file slides in, its row fills as it uploads, and a check draws itself at the end.',
 		examples: [
 			{
 				demo: 'file-drop-form',
@@ -725,7 +725,8 @@ export const components: ComponentDoc[] = [
 			['stops', 'Where a bottom sheet can rest, as shares of the screen, like [0.5, 1].'],
 			['resizeLabel', 'Names the handle. Resize by default.'],
 			['description, actions', 'Optional.'],
-			['open', 'Bindable.']
+			['open', 'Bindable.'],
+			['class', 'Looks and sizes for the button, like ghost or small.']
 		]
 	},
 	{

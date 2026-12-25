@@ -321,7 +321,7 @@
 		}
 
 		.kit-command-text[data-matched] mark {
-			color: var(--kit-ink);
+			color: var(--kit-accent-ink);
 		}
 
 		.kit-command-keys {

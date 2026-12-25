@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { RadioGroup } from '#lib';
 
-	let knot = $state<string | null>('single');
+	let cover = $state<string | null>('leather');
 </script>
 
 <RadioGroup
-	label="Knot"
+	label="Cover"
 	options={[
-		{ value: 'single', label: 'Single' },
-		{ value: 'double', label: 'Double' },
-		{ value: 'flat', label: 'Flat weave' }
+		{ value: 'leather', label: 'Leather' },
+		{ value: 'cloth', label: 'Cloth' },
+		{ value: 'paper', label: 'Paper' }
 	]}
-	bind:value={knot}
+	bind:value={cover}
 />

@@ -15,9 +15,11 @@
 			crossorigin="anonymous"
 		/>
 		<script>
-			// Runs before paint, so a saved theme never flashes. ThemeMenu.svelte saves both.
+			// Runs before paint, so a saved theme never flashes. ThemeMenu.svelte saves them.
 			const theme = localStorage.getItem('theme');
 			if (theme) document.documentElement.dataset.theme = theme;
+			const accent = localStorage.getItem('accent');
+			if (accent) document.documentElement.dataset.accent = accent;
 			const radius = localStorage.getItem('radius');
 			if (radius) document.documentElement.style.setProperty('--kit-radius', `${radius}px`);
 		</script>

@@ -11,7 +11,7 @@ Early preview: 43 components, installed by copying their source. There is no ins
 - Actions, inputs, layers and content: from a button group to a command palette
 - A docs site with live examples, plus Markdown pages, `llms.txt` and an agent skill for AI tools
 - Keyboard and screen reader behavior based on WAI-ARIA patterns, through [ui-sdk](https://github.com/vercel-labs/ui)
-- Light and dark themes, with colors, corners and speed set in one stylesheet
+- Light and dark themes and seven ready accent colors, with corners and speed set in one stylesheet
 - Reduced motion respected throughout; no motion library
 
 ## Getting started
@@ -29,16 +29,16 @@ pnpm dev
 <script lang="ts">
 	import { MorphSelect } from '#lib';
 
-	let fiber = $state<string | null>('linen');
+	let script = $state<string | null>('naskh');
 </script>
 
 <MorphSelect
-	label="Fiber"
+	label="Script"
 	options={[
-		{ value: 'linen', label: 'Linen' },
-		{ value: 'silk', label: 'Silk' }
+		{ value: 'naskh', label: 'Naskh' },
+		{ value: 'kufic', label: 'Kufic' }
 	]}
-	bind:value={fiber}
+	bind:value={script}
 />
 ```
 

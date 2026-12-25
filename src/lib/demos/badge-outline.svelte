@@ -2,5 +2,5 @@
 	import { Badge } from '#lib';
 </script>
 
-<Badge label="Hand-knotted" variant="outline" />
-<Badge label="Wool" variant="outline" />
+<Badge label="Handwritten" variant="outline" />
+<Badge label="On paper" variant="outline" />

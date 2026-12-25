@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { FileDrop } from '#lib';
+	import lake from '#lib/assets/lake.jpg?inline';
 
-	const star =
-		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#7d2b25" d="M0 0h40v40H0z"/><path fill="#e8d9b8" d="M12 12h16v16H12zM20 8.7 31.3 20 20 31.3 8.7 20z"/><path fill="#1f3a5f" d="M20 14l6 6-6 6-6-6z"/></svg>';
+	const photo = Uint8Array.from(atob(lake.split(',')[1]), (letter) => letter.charCodeAt(0));
 
 	let files = $state([
-		new File([star], 'star.svg', { type: 'image/svg+xml' }),
-		new File([new Uint8Array(240_000)], 'measurements.pdf', { type: 'application/pdf' }),
-		new File([new Uint8Array(1_600_000)], 'fringe.mov', { type: 'video/quicktime' })
+		new File([photo], 'lake.jpg', { type: 'image/jpeg' }),
+		new File([new Uint8Array(240_000)], 'star-tables.pdf', { type: 'application/pdf' }),
+		new File([new Uint8Array(1_600_000)], 'lecture.mov', { type: 'video/quicktime' })
 	]);
 	let dropped = false;
 
@@ -20,7 +20,7 @@
 			signal.throwIfAborted();
 			progress(part);
 			await new Promise((next) => setTimeout(next, 160));
-			if (file.name === 'fringe.mov' && !dropped && part > 0.5) {
+			if (file.name === 'lecture.mov' && !dropped && part > 0.5) {
 				dropped = true;
 				throw new Error('Connection lost');
 			}
@@ -29,7 +29,7 @@
 </script>
 
 <FileDrop
-	label="Files for the weaver"
+	label="Files for the librarian"
 	hint="Pictures, PDFs or videos, up to 10 MB"
 	multiple
 	accept={['image/*', 'video/*', '.pdf']}

@@ -4,13 +4,13 @@
 
 	async function restore() {
 		await new Promise((resolve) => setTimeout(resolve, 1200));
-		toast.success('Pattern restored');
+		toast.success('Chapter restored');
 	}
 </script>
 
 <Button
 	variant="outline"
-	onclick={() => void toast('Pattern deleted', { action: { label: 'Undo', onAction: restore } })}
+	onclick={() => void toast('Chapter deleted', { action: { label: 'Undo', onAction: restore } })}
 >
-	Delete a pattern
+	Delete a chapter
 </Button>

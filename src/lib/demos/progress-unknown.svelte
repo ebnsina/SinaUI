@@ -2,4 +2,4 @@
 	import { Progress } from '#lib';
 </script>
 
-<Progress label="Looking for the loom" />
+<Progress label="Looking for the book" />

@@ -112,7 +112,7 @@
 		border: 0;
 		border-radius: var(--kit-radius-mark);
 		background: transparent;
-		color: var(--kit-ink);
+		color: var(--kit-accent-ink);
 		font: inherit;
 		font-size: 0.875rem;
 		font-weight: 500;

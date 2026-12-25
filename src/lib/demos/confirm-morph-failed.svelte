@@ -10,11 +10,11 @@
 </script>
 
 <ConfirmMorph
-	label="Publish pattern"
+	label="Publish chapter"
 	question="Show it to everyone?"
 	confirmLabel="Publish"
 	pendingLabel="Publishing…"
-	doneLabel="Pattern published"
+	doneLabel="Chapter published"
 	failedLabel="Couldn’t publish"
 	onconfirm={publish}
 />

@@ -45,8 +45,8 @@
 		}
 
 		.kit-switch[data-checked] {
-			border-color: var(--kit-ink);
-			background: var(--kit-ink);
+			border-color: var(--kit-accent);
+			background: var(--kit-accent);
 		}
 
 		.kit-switch:focus-visible {
@@ -93,7 +93,7 @@
 		}
 
 		.kit-switch-thumb[data-checked] {
-			background: var(--kit-on-ink);
+			background: var(--kit-on-accent);
 		}
 
 		/* Reaches toward where it's about to go. */

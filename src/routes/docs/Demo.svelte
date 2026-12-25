@@ -17,4 +17,13 @@
 		max-width: 34rem;
 		min-width: 0;
 	}
+
+	/* Fields fill whatever holds them, so an example on its own needs a width. */
+	.demo > :global(:is(.field, .kit-field, .kit-progress)) {
+		max-width: 22rem;
+	}
+
+	.demo > :global(.kit-files-field) {
+		max-width: 28rem;
+	}
 </style>

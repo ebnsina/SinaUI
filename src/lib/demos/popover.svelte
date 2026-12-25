@@ -3,6 +3,6 @@
 </script>
 
 <Popover trigger="Display" title="Display" description="Only you see these changes.">
-	<Switch label="Show the grid" checked />
-	<Switch label="Number the rows" />
+	<Switch label="Show the margins" checked />
+	<Switch label="Number the lines" />
 </Popover>

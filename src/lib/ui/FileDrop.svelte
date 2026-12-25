@@ -80,6 +80,8 @@
 		...rest
 	}: Props = $props();
 
+	const uid = $props.id();
+
 	let refused = $state<string>();
 	/** Read out when a file arrives or fails. */
 	let news = $state('');
@@ -172,7 +174,7 @@
 	invalid={error || refused ? true : undefined}
 	{disabled}
 >
-	<FieldLabel class="kit-label">{label}</FieldLabel>
+	<FieldLabel class="kit-label"><span id="{uid}-label">{label}</span></FieldLabel>
 	<FileInput
 		bind:value
 		class="kit-files"
@@ -188,7 +190,10 @@
 				<span class="sheet front">{@render icon('up', 18)}</span>
 			</span>
 			<!-- Its press area is the whole box. -->
-			<FileInputTrigger class="kit-files-choose">{chooseLabel}</FileInputTrigger>
+			<!-- Said with its own words first, so voice control can press what it reads. -->
+			<FileInputTrigger class="kit-files-choose" aria-labelledby="{uid}-choose {uid}-label">
+				<span id="{uid}-choose">{chooseLabel}</span>
+			</FileInputTrigger>
 			<span class="prompt">{prompt}</span>
 			{#if hint}<FieldDescription class="kit-files-hint">{hint}</FieldDescription>{/if}
 		</FileInputDropzone>
@@ -369,6 +374,7 @@
 
 	.card {
 		position: relative;
+		isolation: isolate;
 		box-sizing: border-box;
 		display: flex;
 		align-items: center;
@@ -383,7 +389,7 @@
 	}
 
 	.failed {
-		border-color: var(--kit-control);
+		border-color: var(--kit-danger);
 	}
 
 	.picture {
@@ -395,7 +401,8 @@
 		height: 2.5rem;
 		overflow: hidden;
 		border-radius: max(0px, var(--kit-radius-control) - 0.5rem);
-		background: var(--kit-fill);
+		/* See-through, so it still shows on the tint. */
+		background: color-mix(in srgb, var(--kit-ink) 7%, transparent);
 		color: var(--kit-ink-muted);
 	}
 
@@ -449,7 +456,7 @@
 	}
 
 	.failed .state {
-		color: var(--kit-ink);
+		color: var(--kit-danger);
 		font-weight: 500;
 	}
 
@@ -483,32 +490,43 @@
 		gap: 0.375rem;
 	}
 
-	/* Along the row's own edge, so the rows below never move. */
+	/* Behind the whole row, pushed across as the file goes up. It fades once there is a result. */
 	.bar {
 		position: absolute;
-		inset: auto 0 0;
-		height: 3px;
-		background: var(--kit-fill);
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		border-radius: inherit;
 		opacity: 0;
-		transition: opacity var(--kit-base) var(--kit-ease) var(--kit-fast);
+		transition: opacity var(--kit-slow) var(--kit-ease) var(--kit-fast);
 
 		&::after {
 			position: absolute;
 			inset: 0;
-			background: var(--kit-ink);
+			border-inline-end: 2px solid var(--kit-accent);
+			background: var(--kit-accent-fill);
 			content: '';
-			scale: var(--part) 1;
-			transform-origin: left;
-			transition: scale var(--kit-base) linear;
+			translate: calc((var(--part) - 1) * 100%);
+			transition: translate var(--kit-base) linear;
 		}
 	}
 
 	:global([dir='rtl']) .bar::after {
-		transform-origin: right;
+		translate: calc((1 - var(--part)) * 100%);
 	}
 
 	.sending .bar {
 		opacity: 1;
+		transition-delay: 0s;
+	}
+
+	/* Gray is too faint on the tint. */
+	.sending .facts {
+		color: var(--kit-ink);
+	}
+
+	.failed .bar {
+		transition-duration: var(--kit-fast);
 		transition-delay: 0s;
 	}
 
@@ -553,10 +571,6 @@
 	}
 
 	:global {
-		.kit-files-field {
-			max-width: 28rem;
-		}
-
 		.kit-files {
 			container-type: inline-size;
 			display: grid;
@@ -633,7 +647,7 @@
 		}
 
 		.kit-files-zone[data-dragging] {
-			border-color: var(--kit-ink);
+			border-color: var(--kit-accent);
 			background: var(--kit-fill);
 		}
 

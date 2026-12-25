@@ -8,11 +8,11 @@
 
 <div>
 	<label class="kit-label">
-		Pattern name
+		Chapter name
 		<input class="kit-input" bind:value={name} />
 	</label>
 	<Tooltip
-		text={missing ? 'Name the pattern first' : ''}
+		text={missing ? 'Name the chapter first' : ''}
 		blocked={missing}
 		class="solid"
 		onclick={() => void toast(`${name} published`)}

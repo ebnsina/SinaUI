@@ -23,11 +23,12 @@
 		line-height: 1.25rem;
 	}
 
-	.message:empty {
-		display: none;
-	}
-
 	:global {
+		/* With nothing to say it takes no space, gap included. */
+		.message:not(:has(> :not([hidden]))) {
+			display: none;
+		}
+
 		.message > :is(.kit-field-hint, .kit-field-error) {
 			grid-area: 1 / 1;
 			margin: 0;
@@ -52,7 +53,7 @@
 		.message > .kit-field-error {
 			position: relative;
 			padding-inline-start: 1.5rem;
-			color: var(--kit-ink);
+			color: var(--kit-danger);
 			font-weight: 500;
 			transition:
 				translate var(--kit-settle) var(--kit-spring),

@@ -13,7 +13,7 @@
 <SplitButton
 	label="Publish"
 	icon={send}
-	onclick={() => void toast('Pattern published')}
+	onclick={() => void toast('Chapter published')}
 	items={[
 		{ value: 'Published, and followers told', label: 'Publish and notify', icon: notify },
 		{ value: 'Saved as a draft', label: 'Save as draft', icon: draft },

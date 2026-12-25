@@ -1,21 +1,21 @@
 <script lang="ts">
 	import { MorphSelect } from '#lib';
 
-	let weaver = $state<string | null>('leyla');
+	let author = $state<string | null>('ibn-sina');
 </script>
 
 <MorphSelect
-	label="Weaver"
-	search="Find a weaver"
-	emptyLabel="No weaver by that name"
+	label="Author"
+	search="Find an author"
+	emptyLabel="No author by that name"
 	options={[
 		{ value: 'none', label: 'Nobody yet' },
-		{ value: 'amina', label: 'Amina', group: 'Morning', note: '2 rugs' },
-		{ value: 'leyla', label: 'Leyla', group: 'Morning', note: '4 rugs' },
-		{ value: 'yusuf', label: 'Yusuf', group: 'Morning', note: '1 rug' },
-		{ value: 'farah', label: 'Farah', group: 'Evening', note: '3 rugs' },
-		{ value: 'idris', label: 'Idris', group: 'Evening', note: 'Away', disabled: true },
-		{ value: 'zahra', label: 'Zahra', group: 'Evening', note: '5 rugs' }
+		{ value: 'razi', label: 'Al-Razi', group: 'Medicine', note: 'Rayy' },
+		{ value: 'ibn-sina', label: 'Ibn Sina', group: 'Medicine', note: 'Bukhara' },
+		{ value: 'zahrawi', label: 'Al-Zahrawi', group: 'Medicine', note: 'Córdoba' },
+		{ value: 'battani', label: 'Al-Battani', group: 'Astronomy', note: 'Raqqa' },
+		{ value: 'farghani', label: 'Al-Farghani', group: 'Astronomy', note: 'On loan', disabled: true },
+		{ value: 'biruni', label: 'Al-Biruni', group: 'Astronomy', note: 'Ghazni' }
 	]}
-	bind:value={weaver}
+	bind:value={author}
 />

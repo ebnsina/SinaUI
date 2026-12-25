@@ -66,10 +66,10 @@
 		box-sizing: border-box;
 		width: var(--dot);
 		height: var(--dot);
-		border: 2px solid var(--kit-ink);
+		border: 2px solid var(--kit-accent);
 		border-radius: 50%;
-		outline: 2px solid var(--kit-bg);
-		background: var(--kit-ink);
+		box-shadow: 0 0 0 2px var(--kit-bg);
+		background: var(--kit-accent);
 		transition:
 			background-color var(--kit-base) var(--kit-ease),
 			border-color var(--kit-base) var(--kit-ease);
@@ -116,8 +116,8 @@
 			overflow: hidden;
 			border: 0;
 			border-radius: var(--kit-radius-control);
-			background: var(--kit-fill);
-			color: var(--kit-ink);
+			background: var(--kit-accent-fill);
+			color: var(--kit-accent-ink);
 			font-size: calc(var(--size) * 0.32);
 			font-weight: 500;
 			letter-spacing: 0.01em;

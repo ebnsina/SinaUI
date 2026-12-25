@@ -97,7 +97,7 @@
 	}
 
 	:global(.cards) label:has(:global([data-checked])) {
-		border-color: var(--kit-ink);
+		border-color: var(--kit-accent);
 	}
 
 	/* The card is what is chosen, so the ring goes around it. */
@@ -143,8 +143,8 @@
 		}
 
 		.kit-radio[data-checked] {
-			border-color: var(--kit-ink);
-			background: var(--kit-ink);
+			border-color: var(--kit-accent);
+			background: var(--kit-accent);
 		}
 
 		label:active > .kit-radio:not([data-disabled]) {
@@ -166,7 +166,7 @@
 			width: 0.5rem;
 			height: 0.5rem;
 			border-radius: 50%;
-			background: var(--kit-on-ink);
+			background: var(--kit-on-accent);
 			opacity: 1;
 			transition: scale var(--kit-settle) var(--kit-spring);
 		}

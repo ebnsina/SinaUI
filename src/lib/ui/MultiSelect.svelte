@@ -37,7 +37,7 @@
 		/** Everything chosen, in the order it was chosen. */
 		value?: string[];
 		placeholder?: string;
-		/** Adds a search field that says this, like "Find a dye". */
+		/** Adds a search field that says this, like "Find an author". */
 		search?: string;
 		emptyLabel?: string;
 		/** Adds a first row that says this and chooses everything. */
@@ -233,7 +233,6 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.5rem;
 		width: 100%;
-		max-width: 22rem;
 		min-width: 0;
 	}
 
@@ -259,7 +258,8 @@
 		height: 1.5rem;
 		padding: 0 0.5rem;
 		border-radius: max(0px, var(--kit-radius-control) - 7px);
-		background: var(--kit-fill);
+		background: var(--kit-accent-fill);
+		color: var(--kit-accent-ink);
 		font-size: 0.8125rem;
 		font-weight: 500;
 		line-height: 1.5rem;
@@ -432,15 +432,15 @@
 		border: 1px solid var(--kit-control);
 		border-radius: var(--kit-radius-mark);
 		background: var(--kit-surface);
-		color: var(--kit-on-ink);
+		color: var(--kit-on-accent);
 		transition:
 			background-color var(--kit-press) ease,
 			border-color var(--kit-press) ease;
 	}
 
 	.mark:is(.on, .partly) {
-		border-color: var(--kit-ink);
-		background: var(--kit-ink);
+		border-color: var(--kit-accent);
+		background: var(--kit-accent);
 	}
 
 	.mark svg {

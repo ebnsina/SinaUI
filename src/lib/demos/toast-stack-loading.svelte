@@ -12,8 +12,8 @@
 
 	function start() {
 		toast.promise(upload, {
-			loading: { title: 'Uploading lattice.svg', description: '3 files, 24.6 MB' },
-			success: { title: 'lattice.svg uploaded', description: 'Saved to Spring patterns.' },
+			loading: { title: 'Uploading optics.pdf', description: '3 files, 24.6 MB' },
+			success: { title: 'optics.pdf uploaded', description: 'Saved to The Book of Optics.' },
 			error: {
 				title: 'Upload failed',
 				description: 'Check your connection.',
@@ -25,4 +25,4 @@
 	}
 </script>
 
-<Button variant="outline" onclick={start}>Upload a pattern</Button>
+<Button variant="outline" onclick={start}>Upload a chapter</Button>

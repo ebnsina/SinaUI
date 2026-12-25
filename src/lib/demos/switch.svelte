@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Switch } from '#lib';
 
-	let snap = $state(true);
+	let numbers = $state(true);
 </script>
 
-<Switch label="Snap to grid" bind:checked={snap} />
-<Switch label="Mirror edges" />
+<Switch label="Page numbers" bind:checked={numbers} />
+<Switch label="Two columns" />

@@ -4,13 +4,13 @@
 	import { Dialog } from '#lib';
 
 	const form = $props.id();
-	let name = $state('Eight-point star');
+	let name = $state('On mirrors');
 </script>
 
 <Dialog
-	trigger="Rename pattern"
-	title="Rename pattern"
-	description="Everyone on the loom sees the new name."
+	trigger="Rename chapter"
+	title="Rename chapter"
+	description="Everyone with a copy sees the new name."
 >
 	<form id={form} method="dialog" onsubmit={() => void toast(`Renamed to ${name}`)}>
 		<label class="kit-label">

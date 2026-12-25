@@ -7,10 +7,16 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 			['--kit-bg', 'The page.'],
 			['--kit-surface', 'Fields, menus, dialogs and drawers.'],
 			['--kit-fill', 'Highlights, tab lists and quiet buttons.'],
+			['--kit-danger', 'Something is wrong: the message, the field around it and its focus ring. Red in every theme.'],
 			['--kit-raised', 'The marker behind the open tab.'],
-			['--kit-ink', 'Text, solid buttons and focus rings.'],
+			['--kit-ink', 'Text, icons and tooltips.'],
+			['--kit-accent', 'What people act on: main buttons, checks, sliders, progress and the focus ring. The same as the ink by default.'],
+			['--kit-accent-active', 'The accent while it is pointed at or pressed.'],
+			['--kit-accent-fill', 'A soft tint behind what is current or chosen: the open page, a picked chip, tags, avatars and badges.'],
+			['--kit-accent-ink', 'Text on that tint, and check marks and links.'],
+			['--kit-on-accent', 'Text on the accent. Keep it at 4.5:1.'],
 			['--kit-ink-muted', 'Secondary text.'],
-			['--kit-on-ink', 'Text on solid buttons.'],
+			['--kit-on-ink', 'Text on the ink.'],
 			['--kit-line', 'Borders and dividers.'],
 			['--kit-control', 'Empty checkboxes and switches. Keep it at 3:1 against the surface.'],
 			['--kit-overlay', 'The shade behind dialogs and drawers.'],
@@ -52,8 +58,15 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 	}
 ];
 
+/** The colors kit.css has ready. */
+export const accents = ['blue', 'violet', 'pink', 'orange', 'emerald', 'sky', 'lime'];
+
 export const themeExample = `/* After the kit.css import */
 :root {
-	--kit-ink: light-dark(#1b2a4a, #dfe7f7);
 	--kit-radius: 8px;
+}
+
+/* Your own color: <html data-accent="brand"> */
+[data-accent='brand'] {
+	--kit-accent: light-dark(#0f766e, #0d7f76);
 }`;

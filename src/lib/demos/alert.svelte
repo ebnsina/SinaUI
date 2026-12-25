@@ -5,8 +5,8 @@
 </script>
 
 <div>
-	<Alert title="Two threads are loose" tone="warning" dismissLabel="Dismiss" bind:open>
-		Rows 41 and 58 need a second look before anyone cuts the fringe.
+	<Alert title="Two pages are loose" tone="warning" dismissLabel="Dismiss" bind:open>
+		Pages 41 and 58 need a stitch before anyone opens the book again.
 	</Alert>
 	{#if !open}
 		<button type="button" class="kit-button small" onclick={() => (open = true)}>

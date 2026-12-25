@@ -129,8 +129,8 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		background: var(--kit-ink);
-		color: var(--kit-on-ink);
+		background: var(--kit-accent);
+		color: var(--kit-on-accent);
 		clip-path: inset(0 100% 0 0);
 		/* Lets go faster than it fills. */
 		transition: clip-path var(--kit-slow) var(--kit-ease);

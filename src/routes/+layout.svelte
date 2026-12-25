@@ -35,8 +35,8 @@
 		left: 0.5rem;
 		z-index: 10;
 		padding: 0.5rem 1rem;
-		background: var(--kit-ink);
-		color: var(--kit-on-ink);
+		background: var(--kit-accent);
+		color: var(--kit-on-accent);
 	}
 
 	.skip:focus-visible {

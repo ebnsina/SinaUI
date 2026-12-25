@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { TagField } from '#lib';
 
-	let dyes = $state(['Madder', 'Indigo']);
+	let subjects = $state(['Algebra', 'Optics']);
 </script>
 
 <TagField
-	label="Dyes"
+	label="Subjects"
 	hint="Press Enter after each one, or paste a list."
-	placeholder="Add a dye"
-	bind:value={dyes}
+	placeholder="Add a subject"
+	bind:value={subjects}
 />

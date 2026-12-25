@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { brand } from '../src/lib/brand.ts';
-import { themeTokens } from '../src/lib/docs/theming.ts';
+import { settle } from './settle.ts';
+import { accents, themeTokens } from '../src/lib/docs/theming.ts';
 
 const files = (dir: string): string[] =>
 	readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -52,8 +53,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		test(`${colorScheme}: ${path} passes axe and fits a phone`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme });
 			await page.goto(path);
-			// Tab contrast is measured in components.test.ts: axe can't see clip-path.
-			const { violations } = await new AxeBuilder({ page }).exclude('.kit-tabs-list').analyze();
+			await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+			await settle(page);
+			// Their contrast is measured in components.test.ts: axe can't see clip-path.
+			const { violations } = await new AxeBuilder({ page }).exclude('.kit-tabs-list').exclude('.kit-segments').analyze();
 			expect(
 				violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)
 			).toEqual([]);
@@ -68,6 +71,93 @@ test('every token in kit.css is explained on the theming page', () => {
 	const defined = new Set([...css.matchAll(/^\t(--kit-[\w-]+):/gm)].map((match) => match[1]));
 	const explained = themeTokens.flatMap((group) => group.tokens.map(([name]) => name));
 	expect(explained.sort()).toEqual([...defined].sort());
+});
+
+for (const colorScheme of ['light', 'dark'] as const)
+	test(`every ready color is easy to read in ${colorScheme}, hovered too`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme });
+		await page.goto('/docs/theming');
+		await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+		for (const accent of accents) {
+			const ratios = await page.evaluate(async (name) => {
+				const root = document.documentElement;
+				root.dataset.accent = name;
+				const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+				const light = (token: string) => {
+					const probe = document.body.appendChild(document.createElement('i'));
+					probe.style.color = `var(${token})`;
+					canvas.fillStyle = getComputedStyle(probe).color;
+					probe.remove();
+					canvas.fillRect(0, 0, 1, 1);
+					const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((part) =>
+						part / 255 <= 0.03928 ? part / 255 / 12.92 : ((part / 255 + 0.055) / 1.055) ** 2.4
+					);
+					return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+				};
+				const contrast = (a: string, b: string) => {
+					const [x, y] = [light(a), light(b)].sort((x, y) => y - x);
+					return (x + 0.05) / (y + 0.05);
+				};
+				return {
+					text: [
+						...['--kit-accent', '--kit-accent-active'].map((fill) => contrast('--kit-on-accent', fill)),
+						...['--kit-accent-fill', '--kit-raised', '--kit-surface', '--kit-bg'].map((back) =>
+							contrast('--kit-accent-ink', back)
+						),
+						...['--kit-surface', '--kit-bg', '--kit-fill'].map((back) => contrast('--kit-danger', back))
+					],
+					edge: ['--kit-bg', '--kit-surface', '--kit-fill'].map((back) => contrast('--kit-accent', back))
+				};
+			}, accent);
+			expect(Math.min(...ratios.text), `${accent} text`).toBeGreaterThanOrEqual(4.5);
+			expect(Math.min(...ratios.edge), `${accent} edge`).toBeGreaterThanOrEqual(3);
+		}
+	});
+
+test('the color reaches what is current or chosen, not only buttons', async ({ page }) => {
+	await page.addInitScript(() => localStorage.setItem('accent', 'blue'));
+	// Blue at 85% with black, on a 10% tint of white.
+	const ink = 'color(srgb 0.123333 0.33 0.783333)';
+	const tint = 'color(srgb 0.914510 0.938824 0.992157)';
+	const seen = async (slug: string, selector: string, property: string) => {
+		await page.goto(`/docs/${slug}`);
+		await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+		await settle(page);
+		const value = await page
+			.locator(`.stage ${selector}`)
+			.first()
+			.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
+		return value.replace(/\d+\.\d+/g, (number) => (+number).toFixed(2));
+	};
+	const near = (color: string) => color.replace(/\d+\.\d+/g, (number) => (+number).toFixed(2));
+	expect(await seen('pagination', '.kit-page[data-current]', 'color')).toBe(near(ink));
+	expect(await seen('pagination', '.mark', 'background-color')).toBe(near(tint));
+	expect(await seen('tabs', '.kit-tab[data-selected]', 'color')).toBe(near(ink));
+	expect(await seen('segmented-control', '.kit-segment[data-checked]', 'color')).toBe(near(ink));
+	expect(await seen('chip-group', '.kit-chip[data-pressed]', 'background-color')).toBe(near(tint));
+	expect(await seen('avatar', '.kit-avatar', 'background-color')).toBe(near(tint));
+	expect(await seen('avatar', '.status', 'background-color')).toBe('rgb(37, 99, 235)');
+	expect(await seen('avatar-group', '.count', 'background-color')).toBe('rgb(37, 99, 235)');
+	expect(await seen('badge', '.badge', 'background-color')).toBe(near(tint));
+	expect(await seen('tag-field', '.kit-tag, .tag', 'background-color')).toBe(near(tint));
+	expect(await seen('multi-select', '.chip', 'background-color')).toBe(near(tint));
+});
+
+test('a color picked in the theme dropdown reaches buttons and is remembered', async ({ page }) => {
+	await page.goto('/docs/theming');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.getByRole('button', { name: 'Theme', exact: true }).click();
+	const menu = page.getByRole('dialog', { name: 'Theme' });
+	await expect(menu.getByRole('radio', { name: 'Plain' })).toBeChecked();
+	await menu.getByRole('radio', { name: 'Emerald' }).check();
+	const button = page.locator('.preview .kit-button.solid');
+	await expect(button).toHaveCSS('background-color', 'rgb(4, 120, 87)');
+	await page.goto('/docs/button');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await expect(page.locator('.stage .kit-button.solid').first()).toHaveCSS('background-color', 'rgb(4, 120, 87)');
+	await page.getByRole('button', { name: 'Theme', exact: true }).click();
+	await menu.getByRole('radio', { name: 'Plain' }).check();
+	await expect(page.locator('html')).not.toHaveAttribute('data-accent');
 });
 
 test('the theme dropdown changes the whole site and is remembered', async ({ page }) => {
@@ -91,7 +181,7 @@ test('the theme dropdown changes the whole site and is remembered', async ({ pag
 	await expect(page.getByRole('button', { name: 'Theme', exact: true })).toBeFocused();
 
 	// Layers that open outside the page's own markup follow too.
-	await page.getByRole('combobox', { name: 'Thread' }).click();
+	await page.getByRole('combobox', { name: 'Pen' }).click();
 	await expect(page.locator('.kit-select-content')).toHaveCSS('border-top-left-radius', '14px');
 
 	// Another page, loaded fresh, keeps both choices.
@@ -178,7 +268,7 @@ test('the footer stays short, and each link works', async ({ page, request }) =>
 		await expect(page.locator(`#${group}`)).toHaveCount(1);
 });
 
-test('landing page: centered titles, tinted sections, one left edge, even space in the demo card', async ({
+test('landing page: centered titles, tinted sections, one left edge, columns that end on one line', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -186,19 +276,74 @@ test('landing page: centered titles, tinted sections, one left edge, even space 
 	const look = await page.evaluate(() => {
 		const box = (query: string) => document.querySelector(query)!.getBoundingClientRect();
 		const bands = [...document.querySelectorAll('main section, footer')];
-		const bench = box('.bench');
 		return {
 			titles: [...document.querySelectorAll('main section > h2')].map((h) => getComputedStyle(h).textAlign),
 			colors: bands.map((band) => getComputedStyle(band).backgroundColor),
-			lefts: [box('.reasons').left, box('.steps').left, box('footer a').left],
-			top: box('.bench .kit-tabs-list').top - bench.top,
-			bottom: bench.bottom - box('.bench .kit-number').bottom
+			lefts: ['.wall', '.app', '.reasons', '.index', 'footer a'].map((query) => box(query).left),
+			ends: [...document.querySelectorAll('.wall .column')].map((column) =>
+				Math.round(column.lastElementChild!.getBoundingClientRect().bottom)
+			)
 		};
 	});
 	expect(new Set(look.titles)).toEqual(new Set(['center']));
 	look.colors.slice(1).forEach((color, i) => expect(color).not.toBe(look.colors[i]));
 	expect(new Set(look.lefts).size).toBe(1);
-	expect(Math.abs(look.top - look.bottom)).toBeLessThan(2);
+	expect(new Set(look.ends).size).toBe(1);
+});
+
+test('on a phone every book title in the loans desk starts on one line with its author', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 700 });
+	await page.goto('/');
+	const lefts = await page.getByRole('list', { name: 'Books' }).evaluate((list) =>
+		[...list.querySelectorAll('.book')].flatMap((book) =>
+			[...book.querySelectorAll('.kit-button, .author')].map((part) => {
+				const text = document.createRange();
+				text.selectNodeContents(part);
+				return Math.round(text.getBoundingClientRect().left);
+			})
+		)
+	);
+	expect(lefts).toHaveLength(10);
+	expect(new Set(lefts).size).toBe(1);
+});
+
+test('the loans desk on the landing page filters, saves and takes a change back', async ({ page }) => {
+	await page.goto('/');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const books = page.getByRole('list', { name: 'Books' }).getByRole('listitem');
+	const status = page.getByRole('group', { name: 'Status' });
+	await expect(books).toHaveCount(5);
+	await status.getByRole('button', { name: /^Late/ }).click();
+	await expect(books).toHaveText([/Canon of Medicine/]);
+	await page.getByRole('searchbox', { name: 'Find a book' }).fill('zzz');
+	await expect(books).toHaveCount(0);
+	await page.getByRole('button', { name: 'Show all books' }).click();
+	await expect(books).toHaveCount(5);
+
+	const canon = books.filter({ hasText: 'Canon of Medicine' });
+	await canon.getByRole('button', { name: 'The Canon of Medicine' }).click();
+	const sheet = page.getByRole('dialog', { name: 'The Canon of Medicine' });
+	const reader = sheet.getByRole('textbox', { name: 'Reader' });
+	await reader.fill('Hunayn');
+	await sheet.getByRole('button', { name: 'Cancel' }).click();
+	await expect(canon).toContainText('Idris');
+	await canon.getByRole('button', { name: 'The Canon of Medicine' }).click();
+	await expect(reader).toHaveValue('Idris');
+	await reader.fill('Hunayn');
+	await sheet.getByRole('button', { name: 'Save' }).click();
+	await expect(canon).toContainText('Hunayn');
+	await page.getByRole('button', { name: 'Undo' }).click();
+	await expect(canon).toContainText('Idris');
+});
+
+test('the corners tile on the landing page and the header menu are one setting', async ({ page }) => {
+	await page.goto('/');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const tile = page.getByRole('radiogroup', { name: 'Corners' });
+	await tile.getByRole('radio', { name: 'Soft' }).check({ force: true });
+	await expect(page.locator('.closing .kit-button').first()).toHaveCSS('border-top-left-radius', '8px');
+	await page.getByRole('button', { name: 'Theme', exact: true }).click();
+	await expect(page.getByRole('dialog', { name: 'Theme' }).getByRole('radio', { name: 'Soft' })).toBeChecked();
 });
 
 test('GitHub sits left of the theme button, and the credit line is centered last in the footer', async ({
@@ -230,7 +375,8 @@ for (const path of ['/', '/docs/tabs', '/docs/button-group', '/docs/confirm-morp
 					.map((style) => `${style.outlineWidth} ${style.outlineColor} ${style.outlineOffset}`)
 			}));
 			if (name.startsWith('<body')) break;
-			expect(rings, name).toEqual(['2px rgb(17, 17, 17) 2px']);
+			// A button inside a field keeps its ring close, so it stays within the box.
+			expect(rings, name).toEqual([`2px rgb(17, 17, 17) ${name.includes('kit-date-button') ? '0px' : '2px'}`]);
 		}
 	});
 

@@ -152,7 +152,7 @@
 		}
 
 		.kit-segment[data-checked] {
-			color: var(--kit-ink);
+			color: var(--kit-accent-ink);
 		}
 
 		.kit-segment[data-disabled] {
@@ -170,7 +170,7 @@
 		}
 
 		@media (hover: hover) and (pointer: fine) {
-			.kit-segment:hover:not([data-disabled]) {
+			.kit-segment:hover:not([data-disabled], [data-checked]) {
 				color: var(--kit-ink);
 			}
 		}
