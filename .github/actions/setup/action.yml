@@ -18,10 +18,11 @@ runs:
       shell: bash
     # The font's license keeps it out of a public repository.
     - name: Unpack the font
+      if: inputs.font != ''
       shell: bash
-      env:
-        FONT: ${{ inputs.font }}
+      # Written into the script, not passed as a variable: Linux caps one variable at 128 KB.
       run: |
-        if [ -z "$FONT" ]; then echo "::warning::No font secrets, using the system font"; exit 0; fi
         mkdir -p static/fonts/timeless
-        printf %s "$FONT" | base64 -d > static/fonts/timeless/TimelessSansVF.woff2
+        base64 -d > static/fonts/timeless/TimelessSansVF.woff2 <<'FONT'
+        ${{ inputs.font }}
+        FONT
