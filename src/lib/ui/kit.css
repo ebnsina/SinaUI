@@ -1,0 +1,399 @@
+/* Tokens. Everything visual is set here. */
+:root {
+	color-scheme: light dark;
+
+	--kit-bg: light-dark(#ffffff, #111112);
+	--kit-surface: light-dark(#ffffff, #19191b);
+	--kit-fill: light-dark(#f0f0f0, #27272a);
+	--kit-ink: light-dark(#111111, #f4f4f4);
+	--kit-ink-muted: light-dark(#5e5e5e, #a6a6a9);
+	--kit-on-ink: light-dark(#ffffff, #111112);
+	--kit-raised: light-dark(#ffffff, #3d3d42);
+	--kit-line: light-dark(#e6e6e6, #2e2e32);
+	/* Only for empty checkboxes and switches, where the edge is all there is to see (3:1). */
+	--kit-control: light-dark(#8f8f8f, #77777c);
+	--kit-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.65));
+	/* Around whatever has keyboard focus, always 2px away from it. */
+	--kit-ring: 2px solid var(--kit-ink);
+	--kit-selection: var(--kit-ink);
+	--kit-on-selection: var(--kit-bg);
+	--kit-shadow: 0 12px 32px -8px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.7));
+
+	/* Set this one. Each size below takes its share of it, up to a limit that keeps its shape. */
+	--kit-radius: 0px;
+	--kit-radius-mark: min(var(--kit-radius) * 0.4, 5px);
+	--kit-radius-small: min(var(--kit-radius) * 0.8, 10px);
+	--kit-radius-control: min(var(--kit-radius), 20px);
+	--kit-radius-layer: min(var(--kit-radius), 14px);
+	--kit-radius-panel: min(var(--kit-radius) * 1.25, 20px);
+
+	/* Buttons, fields and rows. Both grow for fingers, below. */
+	--kit-height: 2.5rem;
+	--kit-row: 2.25rem;
+
+	--kit-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	/* Passes its target by a hair, then settles. Used for anything that moves. */
+	--kit-spring: cubic-bezier(0.25, 1.15, 0.4, 1);
+	--kit-settle: 480ms;
+	--kit-press: 120ms;
+	--kit-fast: 160ms;
+	--kit-base: 240ms;
+	--kit-slow: 400ms;
+
+	--ui-background: var(--kit-surface);
+	--ui-foreground: var(--kit-ink);
+	--ui-muted: var(--kit-fill);
+	--ui-muted-foreground: var(--kit-ink-muted);
+	--ui-border: var(--kit-line);
+	--ui-input: var(--kit-line);
+	--ui-primary: var(--kit-ink);
+	--ui-primary-foreground: var(--kit-on-ink);
+	--ui-ring: var(--kit-ink);
+	--ui-ring-border: var(--kit-ink);
+	--ui-overlay: var(--kit-overlay);
+	--ui-radius: var(--kit-radius-small);
+}
+
+/* The true spring. Browsers from before 2024 keep the curve above, or they'd drop the animation. */
+@supports (transition-timing-function: linear(0, 1)) {
+	:root {
+		--kit-spring: linear(
+			0, 0.044, 0.15, 0.287, 0.431, 0.569, 0.691, 0.793, 0.874, 0.936, 0.98, 1.009, 1.027, 1.036,
+			1.038, 1.037, 1.033, 1.028, 1.022, 1.017, 1.012, 1.008, 1.005, 1.003, 1.001, 1
+		);
+	}
+}
+
+@media (pointer: coarse) {
+	:root {
+		--kit-height: 2.75rem;
+		--kit-row: 2.75rem;
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--kit-line: var(--kit-ink);
+		--kit-control: var(--kit-ink);
+	}
+}
+
+[data-theme='light'] {
+	color-scheme: light;
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+::selection {
+	background: var(--kit-selection);
+	color: var(--kit-on-selection);
+}
+
+.kit-button,
+.kit-tab,
+.kit-group-item,
+.kit-number-step,
+.kit-touch {
+	/* Quick taps never zoom the page, and phones don't flash a gray box over the press effect. */
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	/* Dragging across a page selects its text, not its controls. */
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* For a small button: looks the same, but a finger gets 44px to hit. */
+.kit-touch {
+	position: relative;
+}
+
+@media (pointer: coarse) {
+	.kit-touch::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 100%;
+		min-width: 2.75rem;
+		height: 2.75rem;
+		translate: -50% -50%;
+	}
+}
+
+.kit-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	height: var(--kit-height);
+	padding: 0 1rem;
+	border: 1px solid var(--kit-line);
+	border-radius: var(--kit-radius-control);
+	background: var(--kit-surface);
+	color: var(--kit-ink);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		scale var(--kit-press) var(--kit-ease),
+		background-color var(--kit-press) ease;
+}
+
+.kit-button.solid {
+	border-color: transparent;
+	background: var(--kit-ink);
+	color: var(--kit-on-ink);
+}
+
+.kit-button.soft {
+	border-color: transparent;
+	background: var(--kit-fill);
+}
+
+.kit-button.ghost,
+.kit-button.link {
+	border-color: transparent;
+	background: transparent;
+}
+
+.kit-button.link {
+	padding: 0 0.25rem;
+	text-decoration: underline;
+	text-decoration-color: var(--kit-control);
+	text-underline-offset: 0.25em;
+}
+
+.kit-button.small {
+	height: calc(var(--kit-height) - 0.5rem);
+	padding: 0 0.75rem;
+	font-size: 0.8125rem;
+}
+
+.kit-button.large {
+	height: calc(var(--kit-height) + 0.5rem);
+	padding: 0 1.25rem;
+	font-size: 1rem;
+}
+
+/* For a single icon. */
+.kit-button.square {
+	flex: none;
+	aspect-ratio: 1;
+	padding: 0;
+}
+
+.kit-button:is(:disabled, [data-disabled]) {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.kit-button:active:not(:disabled, [data-disabled], [data-pending]) {
+	scale: 0.97;
+}
+
+.kit-button:focus-visible {
+	outline: var(--kit-ring);
+	outline-offset: 2px;
+}
+
+/* The same shade for a button under the pointer and one whose menu is open. */
+.kit-button[aria-haspopup][aria-expanded='true'] {
+	background: var(--active);
+}
+
+.kit-button {
+	--active: var(--kit-fill);
+
+	&.solid {
+		--active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
+	}
+
+	&.soft {
+		--active: color-mix(in srgb, var(--kit-ink) 8%, var(--kit-fill));
+	}
+
+	&.link {
+		--active: transparent;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.kit-button:hover:not(:disabled, [data-disabled], [data-pending]) {
+		background: var(--active);
+
+		&.link {
+			text-decoration-color: currentColor;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kit-button:active:not(:disabled, [data-disabled], [data-pending]) {
+		scale: 1;
+	}
+}
+
+.kit-label {
+	color: var(--kit-ink);
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.kit-input {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	height: var(--kit-height);
+	padding: 0 0.75rem;
+	border: 1px solid var(--kit-line);
+	border-radius: var(--kit-radius-control);
+	background: var(--kit-surface);
+	color: var(--kit-ink);
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 400;
+}
+
+.kit-label > .kit-input {
+	margin-top: 0.5rem;
+}
+
+.kit-input:focus-visible {
+	outline: var(--kit-ring);
+	outline-offset: 2px;
+}
+
+/* A label, its control and the line under it. */
+.kit-field {
+	display: grid;
+	gap: 0.5rem;
+	width: 100%;
+	max-width: 22rem;
+	min-width: 0;
+}
+
+/* The frame of a text field, with room for icons and buttons beside the text. */
+.kit-box {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	min-height: var(--kit-height);
+	padding: 0 0.75rem;
+	border: 1px solid var(--kit-line);
+	border-radius: var(--kit-radius-control);
+	background: var(--kit-surface);
+	color: var(--kit-ink);
+	cursor: text;
+	transition: border-color var(--kit-press) ease;
+
+	&:has(.kit-bare:focus-visible) {
+		outline: var(--kit-ring);
+		outline-offset: 2px;
+	}
+
+	&:has(.kit-bare[data-invalid]) {
+		border-color: var(--kit-ink);
+	}
+
+	&:has(.kit-bare:disabled) {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+}
+
+.kit-bare {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	height: calc(var(--kit-height) - 2px);
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	/* Smaller than this and iPhones zoom in. */
+	font-size: 1rem;
+	text-overflow: ellipsis;
+
+	&::placeholder {
+		color: var(--kit-ink-muted);
+		opacity: 1;
+	}
+
+	&:disabled {
+		cursor: inherit;
+	}
+}
+
+.kit-button[aria-pressed='true'] {
+	--active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
+
+	border-color: transparent;
+	background: var(--kit-ink);
+	color: var(--kit-on-ink);
+}
+
+/* For anything that scrolls: its edges fade while there is more to see that way.
+   Older browsers, iOS before 26 among them, show plain edges. */
+@property --fade-top {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --fade-bottom {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+/* Done after 3rem of a range too long to finish: Chrome keeps a finished fade on
+   even once the area has grown and no longer scrolls. */
+@keyframes kit-fade-top {
+	0.1%,
+	to {
+		--fade-top: 2.5rem;
+	}
+}
+
+@keyframes kit-fade-bottom {
+	from {
+		--fade-bottom: 2.5rem;
+	}
+}
+
+.kit-fade {
+	overflow-y: auto;
+	/* Keeps the row you move to clear of the fade. */
+	scroll-padding-block: 2.5rem;
+}
+
+@supports (animation-timeline: scroll()) {
+	.kit-fade {
+		mask-image: linear-gradient(
+			transparent,
+			#000 var(--fade-top),
+			#000 calc(100% - var(--fade-bottom)),
+			transparent
+		);
+		/* Scrolling drives it, but builds turn a missing duration into 0s, which breaks it. */
+		animation:
+			kit-fade-top 1s linear both,
+			kit-fade-bottom 1s linear both;
+		animation-timeline: scroll(self);
+		animation-range:
+			0 3000rem,
+			calc(100% - 3rem) 100%;
+	}
+}

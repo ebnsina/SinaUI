@@ -1,0 +1,342 @@
+<script lang="ts">
+	import { tick, untrack, type Snippet } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import { cubicOut } from 'svelte/easing';
+
+	type Props = {
+		label: string;
+		variant?: 'soft' | 'outline' | 'solid';
+		size?: 'medium' | 'small';
+		/** Adds the icon for a status. */
+		tone?: 'info' | 'success' | 'warning' | 'error';
+		/** A dot before the label. A live one pulses. */
+		dot?: 'still' | 'live';
+		/** Your own icon or a small picture before the label. */
+		icon?: Snippet;
+		/** Adds a cross. Runs once the badge has shrunk away: take it out of your list here. */
+		onremove?: () => void;
+		/** Said before the label on the cross. */
+		removeLabel?: string;
+	};
+
+	let {
+		label,
+		variant = 'soft',
+		size = 'medium',
+		tone,
+		dot,
+		icon,
+		onremove,
+		removeLabel = 'Remove'
+	}: Props = $props();
+
+	// Shapes from Hugeicons, written out so the component needs no icon package.
+	const icons = {
+		info: ['M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z', 'M12 16V12', 'M12 8.25V8.24'],
+		success: ['M5 14L8.5 17.5L19 6.5'],
+		warning: [
+			'M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z',
+			'M12 9V13',
+			'M12 16.75V16.74'
+		],
+		error: ['M18.9991 19L5 5.00098M19 5L5.00092 18.999']
+	};
+
+	let badge = $state<HTMLElement>();
+	let open = $state(true);
+	/** Only a change moves, never the first showing. */
+	let changed = $state(false);
+	/** A smaller number comes down from above. Everything else rises. */
+	let from = $state(1);
+	let before = untrack(() => label);
+	let resize: Animation | undefined;
+
+	/** Glides from the old width to the new one, so what sits beside it glides too. */
+	$effect.pre(() => {
+		void [label, tone];
+		untrack(async () => {
+			if (!badge) return;
+			changed = true;
+			from = Number(label) < Number(before) ? -1 : 1;
+			before = label;
+			if (prefersReducedMotion.current) return;
+			const start = badge.getBoundingClientRect().width;
+			await tick();
+			if (!badge) return;
+			resize?.cancel();
+			const end = badge.getBoundingClientRect().width;
+			const style = getComputedStyle(badge);
+			const settle = style.getPropertyValue('--kit-settle').trim();
+			resize = badge.animate([{ width: `${start}px` }, { width: `${end}px` }], {
+				duration: parseFloat(settle) * (settle.endsWith('ms') ? 1 : 1000),
+				easing: style.getPropertyValue('--kit-spring').trim()
+			});
+		});
+	});
+
+	/** Takes its gap along, so the next badge never jumps at the end. */
+	function shrink(node: HTMLElement) {
+		const width = node.getBoundingClientRect().width;
+		const gap = parseFloat(getComputedStyle(node.parentElement!).columnGap) || 0;
+		return {
+			duration: prefersReducedMotion.current ? 0 : 240,
+			easing: cubicOut,
+			css: (t: number) =>
+				`min-width: 0; width: ${t * width}px; margin-inline-end: ${(t - 1) * gap}px; opacity: ${t}; padding-inline: ${t * 0.5}rem`
+		};
+	}
+
+	/** Moves focus to a neighbor's cross, so the keyboard keeps its place. */
+	function remove(event: MouseEvent) {
+		const cross = event.currentTarget as HTMLElement;
+		const crosses = [...badge!.parentElement!.querySelectorAll<HTMLElement>('[data-badge-remove]')];
+		const place = crosses.indexOf(cross);
+		(crosses[place + 1] ?? crosses[place - 1])?.focus();
+		open = false;
+	}
+</script>
+
+{#if open}
+	<span
+		bind:this={badge}
+		class={['badge', variant, size, { changed, single: label.length === 1 && !tone && !dot && !icon && !onremove }]}
+		style:--from={from}
+		out:shrink
+		onoutroend={() => {
+			onremove?.();
+			// Still here means the list kept it, or gave this place to the next one.
+			open = true;
+		}}
+	>
+		<span class="clip">
+			{#key `${tone} ${label}`}
+				<span class="content">
+					{#if dot}<span class={['dot', dot]}></span>{/if}
+					{#if tone}
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							{#each icons[tone] as path (path)}<path d={path} />{/each}
+						</svg>
+					{/if}
+					{@render icon?.()}
+					{label}
+				</span>
+			{/key}
+		</span>
+		{#if onremove}
+			<button
+				type="button"
+				class="kit-touch"
+				data-badge-remove
+				aria-label="{removeLabel} {label}"
+				onclick={remove}
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.error[0]} /></svg>
+			</button>
+		{/if}
+	</span>
+{/if}
+
+<style>
+	.badge {
+		--pad: 0.5rem;
+		--corner: min(var(--kit-radius-small), 0.75rem);
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 1.5rem;
+		min-width: 1.5rem;
+		max-width: 100%;
+		padding: 0 var(--pad);
+		border: 1px solid transparent;
+		border-radius: var(--corner);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		white-space: nowrap;
+		vertical-align: middle;
+		transition:
+			background-color var(--kit-fast) ease,
+			border-color var(--kit-fast) ease,
+			color var(--kit-fast) ease;
+	}
+
+	.small {
+		height: 1.25rem;
+		min-width: 1.25rem;
+		--pad: 0.375rem;
+		font-size: 0.75rem;
+	}
+
+	/* One digit sits in a square. */
+	.single {
+		--pad: 0px;
+	}
+
+	.badge:has(button:focus-visible) {
+		outline: var(--kit-ring);
+		outline-offset: 2px;
+	}
+
+	.soft {
+		background: var(--kit-fill);
+		color: var(--kit-ink);
+	}
+
+	.outline {
+		border-color: var(--kit-line);
+		color: var(--kit-ink);
+	}
+
+	.solid {
+		background: var(--kit-ink);
+		color: var(--kit-on-ink);
+	}
+
+	/* Hides words that no longer fit. Reaches to the edge, so the pulse of a dot isn't cut. */
+	.clip {
+		margin-inline-start: calc(var(--pad) * -1);
+		padding-inline-start: var(--pad);
+		display: flex;
+		align-items: center;
+		align-self: stretch;
+		min-width: 0;
+		overflow: clip;
+	}
+
+	.content {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	svg,
+	.content :global(:is(svg, img)) {
+		flex: none;
+		width: 14px;
+		height: 14px;
+	}
+
+	.content :global(img) {
+		border-radius: min(var(--kit-radius-mark), 7px);
+		object-fit: cover;
+	}
+
+	.small svg,
+	.small .content :global(:is(svg, img)) {
+		width: 12px;
+		height: 12px;
+	}
+
+	svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.dot {
+		position: relative;
+		flex: none;
+		width: 6px;
+		height: 6px;
+		margin-inline: 2px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.live::after {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: currentColor;
+		animation: pulse 2s var(--kit-ease) infinite;
+		content: '';
+	}
+
+	@keyframes pulse {
+		from {
+			scale: 1;
+			opacity: 0.5;
+		}
+
+		to {
+			scale: 2.75;
+			opacity: 0;
+		}
+	}
+
+	button {
+		display: grid;
+		flex: none;
+		place-items: center;
+		align-self: stretch;
+		width: 1.5rem;
+		margin: 0;
+		margin-inline-end: calc(var(--pad) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: max(0px, var(--corner) - 1px);
+		background: transparent;
+		color: inherit;
+		opacity: 0.7;
+		cursor: pointer;
+		transition:
+			opacity var(--kit-press) ease,
+			scale var(--kit-press) var(--kit-ease);
+	}
+
+	.small button {
+		width: 1.25rem;
+	}
+
+	button svg {
+		width: 12px;
+		height: 12px;
+	}
+
+	/* The ring goes around the badge. Around the cross it would cover the last letters. */
+	button:focus-visible {
+		outline: none;
+		opacity: 1;
+	}
+
+	button:active {
+		scale: 0.9;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		button:hover {
+			opacity: 1;
+		}
+	}
+
+	.changed .content {
+		transition:
+			translate var(--kit-settle) var(--kit-spring),
+			filter var(--kit-base) var(--kit-ease),
+			opacity var(--kit-base) var(--kit-ease);
+
+		@starting-style {
+			translate: 0 calc(var(--from) * 0.5rem);
+			filter: blur(3px);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.changed .content {
+			transition: none;
+		}
+
+		.live::after {
+			animation: none;
+		}
+
+		button:active {
+			scale: 1;
+		}
+	}
+</style>

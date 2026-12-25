@@ -1,0 +1,134 @@
+<script lang="ts">
+	import { Checkbox, MorphSelect, NumberField, Switch, Tabs } from '#lib';
+	import { themeExample, themeTokens } from '#lib/docs/theming.ts';
+	import Code from '#lib/site/Code.svelte';
+	import Head from '#lib/site/Head.svelte';
+
+	let rows = $state<number | null>(48);
+</script>
+
+<Head
+	title="Theming"
+	description="Change the colors, corners and speed of every component from one stylesheet."
+/>
+
+<section>
+	<h1>Theming</h1>
+	<p class="lede">
+		Every component reads its look from <code>kit.css</code>. Change a token once and they all follow.
+	</p>
+</section>
+
+<section>
+	<h2 id="override">Override a token</h2>
+	<p>
+		Set only what you want to change. <code>light-dark()</code> takes the light color first, then the dark
+		one.
+	</p>
+	<Code label="theme example" code={themeExample} />
+	<p>
+		The theme follows the system. To force one, put <code>data-theme="light"</code> or
+		<code>data-theme="dark"</code> on the <code>html</code> element.
+	</p>
+</section>
+
+<section>
+	<h2 id="corners">Corners</h2>
+	<p>
+		Set <code>--kit-radius</code> and every size takes its share. Small parts stop early, so a checkbox
+		never turns into a circle.
+	</p>
+	<p>Open <strong>Theme</strong> at the top right to try it on the whole site.</p>
+	<div class="preview">
+		<div class="buttons">
+			<button type="button" class="kit-button solid">Save pattern</button>
+			<button type="button" class="kit-button">Cancel</button>
+		</div>
+		<Tabs
+			label="Side"
+			tabs={[
+				{ value: 'front', label: 'Front' },
+				{ value: 'back', label: 'Back' }
+			]}
+		>
+			{#snippet panel(tab)}The {tab.label.toLowerCase()} of the cloth.{/snippet}
+		</Tabs>
+		<MorphSelect
+			label="Thread"
+			value="fine"
+			options={[
+				{ value: 'fine', label: 'Fine' },
+				{ value: 'heavy', label: 'Heavy' }
+			]}
+		/>
+		<NumberField label="Rows" min={1} max={200} bind:value={rows} />
+		<Checkbox label="Hem the edges" checked />
+		<Switch label="Even tension" checked />
+	</div>
+</section>
+
+{#each themeTokens as group (group.title)}
+	<section>
+		<h2 id="{group.title.toLowerCase()}-tokens">{group.title} tokens</h2>
+		<dl>
+			{#each group.tokens as [name, meaning] (name)}
+				<div>
+					<dt><code>{name}</code></dt>
+					<dd>{meaning}</dd>
+				</div>
+			{/each}
+		</dl>
+	</section>
+{/each}
+
+<style>
+	.preview {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 2rem;
+		align-items: start;
+		justify-items: start;
+		padding: 2rem;
+		border: 1px solid var(--kit-line);
+		border-radius: var(--kit-radius-panel);
+	}
+
+	.buttons {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	@media (max-width: 40rem) {
+		.preview {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 1.5rem;
+		}
+	}
+
+	dl {
+		margin: 0;
+	}
+
+	dl div {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: 0.25rem 2rem;
+		padding: 0.75rem 0;
+		border-top: 1px solid var(--kit-line);
+	}
+
+	dt code {
+		font-size: 0.875rem;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--kit-ink-muted);
+	}
+
+	@media (max-width: 40rem) {
+		dl div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

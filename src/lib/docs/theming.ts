@@ -1,0 +1,59 @@
+type Token = [name: string, meaning: string];
+
+export const themeTokens: { title: string; tokens: Token[] }[] = [
+	{
+		title: 'Color',
+		tokens: [
+			['--kit-bg', 'The page.'],
+			['--kit-surface', 'Fields, menus, dialogs and drawers.'],
+			['--kit-fill', 'Highlights, tab lists and quiet buttons.'],
+			['--kit-raised', 'The marker behind the open tab.'],
+			['--kit-ink', 'Text, solid buttons and focus rings.'],
+			['--kit-ink-muted', 'Secondary text.'],
+			['--kit-on-ink', 'Text on solid buttons.'],
+			['--kit-line', 'Borders and dividers.'],
+			['--kit-control', 'Empty checkboxes and switches. Keep it at 3:1 against the surface.'],
+			['--kit-overlay', 'The shade behind dialogs and drawers.'],
+			['--kit-ring', 'Keyboard focus. Drawn 2px away from the control.'],
+			['--kit-selection', 'Behind selected text.'],
+			['--kit-on-selection', 'Selected text.'],
+			['--kit-shadow', 'The shadow under floating layers.']
+		]
+	},
+	{
+		title: 'Corners',
+		tokens: [
+			['--kit-radius', 'The one to set. 0px by default. The rest follow it, each up to its own limit.'],
+			['--kit-radius-mark', 'Checkboxes. Up to 5px, so one never looks like a radio button.'],
+			['--kit-radius-small', 'Icon buttons and tooltips. Up to 10px.'],
+			['--kit-radius-control', 'Buttons, fields and tabs. Up to 20px, which is fully round.'],
+			['--kit-radius-layer', 'Menus, lists and toasts. Up to 14px.'],
+			['--kit-radius-panel', 'Dialogs, drawers and the command palette. Up to 20px.']
+		]
+	},
+	{
+		title: 'Size',
+		tokens: [
+			['--kit-height', 'Buttons, fields and tabs. 40px with a mouse, 44px for fingers.'],
+			['--kit-row', 'Rows in menus and lists. 36px with a mouse, 44px for fingers.']
+		]
+	},
+	{
+		title: 'Speed',
+		tokens: [
+			['--kit-ease', 'The curve for fades and for things leaving.'],
+			['--kit-spring', 'The curve for anything that moves. It settles like a spring.'],
+			['--kit-settle', 'How long a spring takes to come to rest.'],
+			['--kit-press', 'Pressing a button.'],
+			['--kit-fast', 'Small changes, and layers closing.'],
+			['--kit-base', 'Layers fading in. The drawer keeps its own speed, matched to swiping.'],
+			['--kit-slow', 'Progress moving on, and messages changing height.']
+		]
+	}
+];
+
+export const themeExample = `/* After the kit.css import */
+:root {
+	--kit-ink: light-dark(#1b2a4a, #dfe7f7);
+	--kit-radius: 8px;
+}`;

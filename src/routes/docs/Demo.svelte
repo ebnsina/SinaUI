@@ -1,0 +1,20 @@
+<script lang="ts">
+	import { demoOf } from '#lib/docs/demos.ts';
+
+	let { slug }: { slug: string } = $props();
+	const Demo = $derived(demoOf(slug));
+</script>
+
+<div class="demo"><Demo /></div>
+
+<style>
+	.demo {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		gap: 0.75rem 1.25rem;
+		width: 100%;
+		max-width: 34rem;
+		min-width: 0;
+	}
+</style>

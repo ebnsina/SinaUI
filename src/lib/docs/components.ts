@@ -1,0 +1,1177 @@
+type Row = [name: string, meaning: string];
+
+export type ComponentDoc = {
+	slug: string;
+	/** The file in src/lib/ui, without .svelte. */
+	file: string;
+	name: string;
+	group: 'Actions' | 'Inputs' | 'Layers' | 'Content';
+	summary: string;
+	motion: string;
+	/** WAI-ARIA Authoring Practices pattern this follows. */
+	pattern?: string;
+	/** More examples, each in its own section. The file is src/lib/demos/<demo>.svelte. */
+	examples?: { demo: string; title: string; text: string }[];
+	keys: Row[];
+	props: Row[];
+};
+
+const apg = (path: string) => `https://www.w3.org/WAI/ARIA/apg/patterns/${path}/`;
+
+/** Every docs page, Markdown file, llms.txt and the site search are made from this list. */
+export const components: ComponentDoc[] = [
+	{
+		slug: 'button',
+		file: 'Button',
+		name: 'Button',
+		group: 'Actions',
+		summary: 'Five looks and three sizes, and it waits for slow work by itself.',
+		motion:
+			'Gives a little when pressed. While it works, a spinner takes the label’s place and the width holds.',
+		pattern: apg('button'),
+		examples: [
+			{ demo: 'button-outline', title: 'Outline', text: 'For the choice next to the main one.' },
+			{ demo: 'button-soft', title: 'Soft', text: 'For actions that sit among other content.' },
+			{ demo: 'button-ghost', title: 'Ghost', text: 'For the quietest choice, like Cancel.' },
+			{
+				demo: 'button-link',
+				title: 'Link',
+				text: 'For going somewhere. With an href it is a real link, in any variant.'
+			},
+			{
+				demo: 'button-icon',
+				title: 'With an icon',
+				text: 'Beside the label, or alone with square and an aria-label.'
+			},
+			{ demo: 'button-sizes', title: 'Sizes', text: 'All three grow a little for fingers.' },
+			{
+				demo: 'button-waiting',
+				title: 'Waiting',
+				text: 'Return a promise from onclick. The button spins, keeps its width and ignores more presses.'
+			},
+			{
+				demo: 'button-disabled',
+				title: 'Disabled',
+				text: 'Can’t be pressed. Say nearby what is missing.'
+			}
+		],
+		keys: [['Enter, Space', 'Press the button. A link answers to Enter only']],
+		props: [
+			['variant', 'solid, outline, soft, ghost or link. Solid by default.'],
+			['size', 'small, medium or large. Medium by default.'],
+			['square', 'For a single icon. Add an aria-label to name it.'],
+			['href', 'Renders a real link that looks the same.'],
+			['onclick', 'Return a promise to show the spinner and ignore presses until it settles.'],
+			['pendingAnnouncement', 'What screen readers hear after a second of waiting.'],
+			['disabled', 'Stops presses. Add focusableWhenDisabled to keep it reachable.']
+		]
+	},
+	{
+		slug: 'split-button',
+		file: 'SplitButton',
+		name: 'Split button',
+		group: 'Actions',
+		summary: 'The usual action one press away, with its alternatives beside it.',
+		motion: 'Both halves give as one piece, and the arrow turns over while the menu is open.',
+		pattern: apg('menu-button'),
+		examples: [
+			{ demo: 'split-button-outline', title: 'Outline', text: 'One border around both, for a quieter main action.' },
+			{ demo: 'split-button-soft', title: 'Soft', text: 'For toolbars and quieter places.' }
+		],
+		keys: [
+			['Tab', 'Moves between the action and the arrow'],
+			['Enter, Space', 'Press the action, or open the menu from the arrow'],
+			['Up, Down', 'Move between the alternatives'],
+			['Escape', 'Closes the menu and returns to the arrow']
+		],
+		props: [
+			['label, onclick', 'The main action. Return a promise to make it wait.'],
+			['icon', 'A snippet, shown before the label.'],
+			['items', 'A list of { value, label, icon?, disabled?, separated? }.'],
+			['onaction', 'Gets the value of the alternative that was chosen.'],
+			['moreLabel', 'Names the arrow for screen readers. More options by default.'],
+			['variant, size', 'solid, outline or soft, in small, medium or large.']
+		]
+	},
+	{
+		slug: 'copy-button',
+		file: 'CopyButton',
+		name: 'Copy button',
+		group: 'Actions',
+		summary: 'Copies text and says so in place, without changing size.',
+		motion: 'The label blurs into a check, then comes back two seconds later.',
+		pattern: apg('button'),
+		examples: [
+			{ demo: 'copy-button-icon', title: 'Icon only', text: 'The label still names it for screen readers.' }
+		],
+		keys: [['Enter, Space', 'Copy. The result is announced']],
+		props: [
+			['text', 'What lands on the clipboard.'],
+			['label, copiedLabel, failedLabel', 'Copy, Copied and Failed by default.'],
+			['square', 'Shows only the icon.'],
+			['variant, size', 'The same looks and sizes as Button.']
+		]
+	},
+	{
+		slug: 'button-group',
+		file: 'ButtonGroup',
+		name: 'Button group',
+		group: 'Actions',
+		summary: 'A row of related actions that takes one Tab stop.',
+		motion: 'One highlight travels between the buttons as the pointer moves.',
+		pattern: apg('toolbar'),
+		examples: [
+			{
+				demo: 'button-group-icons',
+				title: 'With icons',
+				text: 'Keep words on the main one. The rest can be icons, still named for screen readers.'
+			}
+		],
+		keys: [
+			['Tab', 'Enters and leaves the group'],
+			['Left, Right', 'Move between buttons'],
+			['Home, End', 'Go to the first or last button'],
+			['Enter, Space', 'Press the button']
+		],
+		props: [
+			['label', 'Names the group for screen readers.'],
+			['actions', 'A list of { label, onclick, icon?, square?, disabled? }. Square shows only the icon.']
+		]
+	},
+	{
+		slug: 'confirm-morph',
+		file: 'ConfirmMorph',
+		name: 'Confirm morph',
+		group: 'Actions',
+		summary: 'A risky button that asks, works and offers an undo without leaving its spot.',
+		motion:
+			'The button widens to fit each step. It keeps room for the widest one, so nothing beside it moves.',
+		examples: [
+			{
+				demo: 'confirm-morph-failed',
+				title: 'When it fails',
+				text: 'Says so in the same place, with a way to try again. This one fails the first time.'
+			}
+		],
+		keys: [
+			['Enter, Space', 'Ask for confirmation. Focus lands on Cancel, so pressing twice is safe'],
+			['Tab', 'Moves between Cancel and Confirm'],
+			['Escape', 'Goes back to the first button']
+		],
+		props: [
+			['icon', 'Optional. Sits before the label.'],
+			['label, question, confirmLabel', 'The button, what it asks, and the button that agrees.'],
+			['pendingLabel, doneLabel, failedLabel', 'What is shown and announced at each step.'],
+			['cancelLabel, retryLabel, undoLabel', 'Optional. Cancel, Try again and Undo by default.'],
+			['onconfirm', 'Does the work. Reject the promise to show the failed step.'],
+			['onundo', 'Optional. Adds an undo button once the work is done.']
+		]
+	},
+	{
+		slug: 'hold-button',
+		file: 'HoldButton',
+		name: 'Hold button',
+		group: 'Actions',
+		summary: 'For the few things nobody should do by accident.',
+		motion: 'Fills while you hold and drains if you let go. At the end it draws a check.',
+		pattern: apg('button'),
+		keys: [
+			['Hold Enter or Space', 'Fills the button, then does it'],
+			['A single press from a screen reader', 'Asks for a second press instead']
+		],
+		props: [
+			['label, doneLabel', 'What it says before and after.'],
+			['icon', 'Optional. Sits before the label.'],
+			['onheld', 'Runs once it has been held long enough.'],
+			['time', 'How long to hold. 1200 milliseconds by default.'],
+			['againLabel', 'Asks for the second press.'],
+			['disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'menu',
+		file: 'Menu',
+		name: 'Menu',
+		group: 'Actions',
+		summary: 'A button that opens a list of actions.',
+		motion:
+			'Grows from its button while the arrow turns over. Opened from the keyboard, it appears at once.',
+		pattern: apg('menu-button'),
+		examples: [
+			{
+				demo: 'menu-shortcuts',
+				title: 'Shortcuts',
+				text: 'Shown the way each system writes them. Your app handles the keys.'
+			},
+			{ demo: 'menu-icon', title: 'Icon only', text: 'For the end of a row or a card.' },
+			{
+				demo: 'menu-area',
+				title: 'Right-click',
+				text: 'Opens where you press. Shift+F10 opens it from the keyboard.'
+			}
+		],
+		keys: [
+			['Enter, Space, Down', 'Open the menu'],
+			['Up, Down', 'Move between actions'],
+			['A letter', 'Jumps to an action that starts with it'],
+			['Escape', 'Closes it and returns to the button']
+		],
+		props: [
+			['label', 'The button’s text. Names the menu for screen readers.'],
+			['items', 'A list of { value, label, icon?, shortcut?, disabled?, separated? }.'],
+			['onaction', 'Receives the chosen value.'],
+			['icon', 'A snippet, shown before the label.'],
+			['trigger', 'A snippet to show in the button instead of the label and arrow.'],
+			['area', 'A snippet to right-click or press and hold, instead of a button.'],
+			['align', 'start, center or end of the button. Start by default.'],
+			['class', 'Button looks and sizes, like solid, ghost, small or square.']
+		]
+	},
+	{
+		slug: 'morph-select',
+		file: 'MorphSelect',
+		name: 'Morph select',
+		group: 'Inputs',
+		summary: 'Choose one option from a list that opens in place.',
+		motion: 'The field opens into its own list, then folds back. A choice from further down rises in, one from further up drops in.',
+		pattern: apg('combobox'),
+		examples: [
+			{
+				demo: 'morph-select-search',
+				title: 'Search, groups and notes',
+				text: 'For longer lists. The field itself becomes the search.'
+			},
+			{
+				demo: 'morph-select-compact',
+				title: 'In a row',
+				text: 'As wide as its choice, across from its label. Good for settings.'
+			}
+		],
+		keys: [
+			['Enter, Space, Down', 'Open the list'],
+			['Up, Down', 'Move between options'],
+			['A letter', 'Jumps to an option that starts with it'],
+			['Escape', 'Closes it without changing the choice']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['options', 'A list of { value, label, icon?, note?, group?, disabled? }.'],
+			['value', 'Bindable. The chosen value, or null.'],
+			['search', 'What the search field says. Leave it out for no search.'],
+			['emptyLabel', 'Shown when the search finds nothing.'],
+			['compact', 'As wide as its choice, with the label beside it.'],
+			['placeholder, name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'multi-select',
+		file: 'MultiSelect',
+		name: 'Multi-select',
+		group: 'Inputs',
+		summary: 'Choose several from a list, and see them in the field.',
+		motion: 'Each choice draws its check and grows into the field as a chip. The number rolls when more don’t fit.',
+		pattern: apg('combobox'),
+		examples: [
+			{ demo: 'multi-select-all', title: 'Choose all', text: 'A first row for everything. It shows a dash while only some are chosen.' },
+			{ demo: 'multi-select-search', title: 'Search, groups and notes', text: 'For longer lists. The list stays open, so people can find one after another.' }
+		],
+		keys: [
+			['Enter, Space, Down', 'Open the list'],
+			['Up, Down', 'Move between options'],
+			['Enter, Space', 'Choose one or take it back. With search, only Enter'],
+			['A letter', 'Jumps to an option that starts with it'],
+			['Escape', 'Closes the list and keeps the choices']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['options', 'A list of { value, label, icon?, note?, group?, disabled? }.'],
+			['value', 'Bindable. A list of the chosen values.'],
+			['allLabel', 'Adds a first row that chooses everything.'],
+			['search', 'What the search field says. Leave it out for no search.'],
+			['emptyLabel', 'Shown when the search finds nothing.'],
+			['clearLabel', 'Names the cross. "Clear" and the label by default.'],
+			['placeholder, name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'text-field',
+		file: 'TextField',
+		name: 'Text field',
+		group: 'Inputs',
+		summary: 'One line of text or many, with help and errors in the right place.',
+		motion: 'An error rises into the line where the hint was, so nothing below moves.',
+		examples: [
+			{
+				demo: 'text-field-error',
+				title: 'With an error',
+				text: 'The browser’s own checks show here on submit. Pass your own message for the rest.'
+			},
+			{ demo: 'text-field-long', title: 'Several lines', text: 'Grows with the text and counts it.' },
+			{ demo: 'text-field-icon', title: 'With an icon', text: 'Any icon can sit before the text.' }
+		],
+		keys: [['Tab', 'Goes to the field. Its hint and error are read out with it']],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable.'],
+			['hint, error', 'Optional. A line of help, and your own error message.'],
+			['type', '"text" by default, or "email", "url", "tel" or "search".'],
+			['icon', 'Optional. Sits before the text.'],
+			['multiline', 'Lets people write several lines.'],
+			['maxlength', 'The most characters. Shows a count.'],
+			['placeholder, name, autocomplete, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'password-field',
+		file: 'PasswordField',
+		name: 'Password field',
+		group: 'Inputs',
+		summary: 'A password people can check before sending.',
+		motion: 'A line draws across the eye when the password shows. Each rule ticks itself off.',
+		examples: [
+			{
+				demo: 'password-field-rules',
+				title: 'A new password',
+				text: 'Lists what it needs while people type. Password managers offer to make one.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes to the field, then to the eye'],
+			['Enter, Space', 'On the eye, show or hide the password']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable.'],
+			['fresh', 'For choosing a password instead of signing in.'],
+			['rules', 'Optional. A list of { label, test }.'],
+			['hint, error', 'Optional. A line of help, and your own error message.'],
+			['showLabel, capsLabel, metLabel', 'The words for the eye, Caps Lock and a rule that is met.'],
+			['name, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'code-field',
+		file: 'CodeField',
+		name: 'Code field',
+		group: 'Inputs',
+		summary: 'For the short code from a message. Paste it, or let the phone fill it in.',
+		motion: 'Each character rises into its box. A wrong code shakes once.',
+		keys: [
+			['Left, Right', 'Move between characters'],
+			['Backspace', 'Deletes the last one'],
+			['Paste', 'Fills every box at once']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable.'],
+			['length', '6 by default.'],
+			['pattern', '"digits" by default, or "letters" or "alphanumeric".'],
+			['onfilled', 'Receives the code once the last character is in.'],
+			['hint, error', 'Optional. A line of help, and your own error message.'],
+			['name, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'tag-field',
+		file: 'TagField',
+		name: 'Tag field',
+		group: 'Inputs',
+		summary: 'Collects a list of short words.',
+		motion: 'A new tag pops in and the others slide along. One that is already there gives a nudge.',
+		keys: [
+			['Enter, comma', 'Add what is typed'],
+			['Backspace', 'In an empty field, marks the last tag. Again removes it'],
+			['Tab', 'Goes through the remove buttons']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable. A list of words.'],
+			['hint, error', 'Optional. A line of help, and your own error message.'],
+			['announce', 'What screen readers hear when the list changes.'],
+			['removeLabel', '"Remove" by default.'],
+			['placeholder, name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'combobox',
+		file: 'Combobox',
+		name: 'Combobox',
+		group: 'Inputs',
+		summary: 'Type to find one option in a long list.',
+		motion: 'The list drops out of the field and one highlight travels between results.',
+		pattern: apg('combobox'),
+		keys: [
+			['Down', 'Opens the list'],
+			['Up, Down', 'Move between results'],
+			['Enter', 'Chooses the highlighted result'],
+			['Escape', 'Closes the list']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['options', 'A list of { value, label, note?, disabled? }.'],
+			['value', 'Bindable. The chosen value, or null.'],
+			['clearLabel, showLabel', 'Names for the cross and the arrow.'],
+			['placeholder, emptyLabel, name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'radio-group',
+		file: 'RadioGroup',
+		name: 'Radio group',
+		group: 'Inputs',
+		summary: 'Choose one of a few options, all in view.',
+		motion: 'The dot springs into the option you pick.',
+		pattern: apg('radio'),
+		examples: [
+			{
+				demo: 'radio-group-cards',
+				title: 'As cards',
+				text: 'For choices that need a line of detail. The whole card can be pressed.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes to the chosen option'],
+			['Up, Down', 'Choose the next or previous option']
+		],
+		props: [
+			['label', 'Names the group.'],
+			['options', 'A list of { value, label, note?, end?, disabled? }.'],
+			['value', 'Bindable. The chosen value, or null.'],
+			['cards', 'Puts each option in a card.'],
+			['name, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'segmented-control',
+		file: 'SegmentedControl',
+		name: 'Segmented control',
+		group: 'Inputs',
+		summary: 'Switches between two to four choices in one press.',
+		motion: 'The mark slides to the choice. From the keyboard it moves at once.',
+		pattern: apg('radio'),
+		examples: [
+			{
+				demo: 'segmented-control-icons',
+				title: 'With icons',
+				text: 'For views people switch often. The labels still name them.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes to the choice'],
+			['Left, Right', 'Choose the next or previous one']
+		],
+		props: [
+			['label', 'Names the control for screen readers.'],
+			['options', 'A list of { value, label, icon?, square?, disabled? }. Square shows only the icon.'],
+			['value', 'Bindable. The first option by default.'],
+			['wide', 'Fills the width, with every part the same.'],
+			['name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'chip-group',
+		file: 'ChipGroup',
+		name: 'Chip group',
+		group: 'Inputs',
+		summary: 'Filters people switch on and off, each one press away.',
+		motion: 'The words move over as the check is drawn, and the chip keeps its width. More chips grow in while the rest make room.',
+		pattern: apg('button'),
+		examples: [
+			{ demo: 'chip-group-single', title: 'One at a time', text: 'A new choice replaces the last. Press it again to choose nothing.' },
+			{ demo: 'chip-group-icons', title: 'With icons', text: 'The check takes the icon’s place while a chip is on.' },
+			{ demo: 'chip-group-counts', title: 'With counts', text: 'Says how much is behind each one. Disable those with nothing.' }
+		],
+		keys: [
+			['Tab', 'Goes to the chips, then to the button that shows more'],
+			['Left, Right', 'Move between chips'],
+			['Enter, Space', 'Turn one on or off']
+		],
+		props: [
+			['label', 'Names the group for screen readers.'],
+			['options', 'A list of { value, label, icon?, count?, disabled? }.'],
+			['value', 'Bindable. A list of the values that are on.'],
+			['multiple', 'True by default. False lets only one be on.'],
+			['max', 'Optional. Folds the rest behind a button. Chips that are on stay in view.'],
+			['moreLabel, lessLabel', '"+5 more" and "Show less" by default.'],
+			['name, disabled', 'Optional. A name sends the choices with a form.']
+		]
+	},
+	{
+		slug: 'slider',
+		file: 'Slider',
+		name: 'Slider',
+		group: 'Inputs',
+		summary: 'Pick a number where the feel matters more than the digits.',
+		motion: 'The thumb grows while you hold it, and follows your finger with no delay.',
+		pattern: apg('slider'),
+		examples: [
+			{ demo: 'slider-range', title: 'A range', text: 'Two numbers make two thumbs. They never cross.' }
+		],
+		keys: [
+			['Left, Right', 'Change by one step'],
+			['Page Up, Page Down', 'Change by a large step'],
+			['Home, End', 'Go to the lowest or highest value']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable. A number, or a list of two for a range.'],
+			['endLabels', 'Names for the two ends of a range.'],
+			['min, max, step', '0, 100 and 1 by default.'],
+			['format', 'Optional Intl.NumberFormat options, for percent or currency.'],
+			['name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'date-picker',
+		file: 'DatePicker',
+		name: 'Date picker',
+		group: 'Inputs',
+		summary: 'Type a date, or pick it from a month.',
+		motion: 'The calendar springs out of the field, or slides up on phones. A new month slides in from its side.',
+		examples: [
+			{
+				demo: 'date-picker-range',
+				title: 'A range',
+				text: 'Two dates in one field. The calendar stays open until both are picked.'
+			}
+		],
+		keys: [
+			['Enter', 'In the field, accepts what is typed'],
+			['Alt Down', 'Opens the calendar'],
+			['Arrow keys', 'Move by a day or a week'],
+			['Page Up, Page Down', 'Move by a month'],
+			['Escape', 'Closes the calendar']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable. A date like "2026-12-28", a list of two for a range, or null.'],
+			['range', 'Picks a first and a last day.'],
+			['endLabels', 'Names for the two ends of a range.'],
+			['todayLabel', 'The button that goes back to this month. Today by default.'],
+			['min, max', 'Optional. The first and last day anyone can pick.'],
+			['unavailable', 'Optional. Days nobody can pick, like [{ weekday: [0, 6] }].'],
+			['locale', 'The language of the names. The page’s own by default.'],
+			['placeholder, name, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'file-drop',
+		file: 'FileDrop',
+		name: 'File drop',
+		group: 'Inputs',
+		summary: 'Drop files, paste them or choose them.',
+		motion: 'The papers fan out as you come near. Each file slides in, its bar runs along the edge, and a check draws itself at the end.',
+		examples: [
+			{
+				demo: 'file-drop-form',
+				title: 'In a form',
+				text: 'Leave out the upload function, and the files go with the form instead.'
+			}
+		],
+		keys: [
+			['Enter, Space', 'On the box, choose files'],
+			['Paste', 'With the box focused, adds copied files'],
+			['Tab', 'Goes through the files and their buttons'],
+			['Delete', 'On a file, removes it']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable. A list of files.'],
+			['upload', 'Optional. Sends one file, like (file, { progress, signal }) => Promise. A rejected one can be tried again.'],
+			['status, retryLabel', 'The words for uploading, uploaded and failed, and on the retry button.'],
+			['chooseLabel, prompt', 'The words in the box.'],
+			['multiple, accept, maxSize, maxFiles', 'Optional. What it takes.'],
+			['refuse', 'Says why a file was left out.'],
+			['hint, error', 'Optional. A line of help in the box, and your own error message.'],
+			['name, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'number-field',
+		file: 'NumberField',
+		name: 'Number field',
+		group: 'Inputs',
+		summary: 'Type a number or step it with buttons.',
+		motion: 'Each digit is a small wheel. Only the ones that change turn, and always the short way round.',
+		pattern: apg('spinbutton'),
+		keys: [
+			['Up, Down', 'Change by one step'],
+			['Page Up, Page Down', 'Change by a large step'],
+			['Home, End', 'Go to the lowest or highest value']
+		],
+		props: [
+			['label', 'The visible label. It also names both buttons.'],
+			['value', 'Bindable. A number, or null when empty.'],
+			['min, max, step', 'Optional limits.'],
+			['format', 'Optional Intl.NumberFormat options, for currency or units.'],
+			['name, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'checkbox',
+		file: 'Checkbox',
+		name: 'Checkbox',
+		group: 'Inputs',
+		summary: 'Turn one choice on or off, or show that a group is partly on.',
+		motion: 'The box gives under a press and springs back as the mark is drawn.',
+		pattern: apg('checkbox'),
+		keys: [['Space', 'Checks or unchecks']],
+		props: [
+			['label', 'The visible label.'],
+			['checked', 'Bindable. true, false or "indeterminate".'],
+			['required, disabled, name', 'Optional.']
+		]
+	},
+	{
+		slug: 'switch',
+		file: 'Switch',
+		name: 'Switch',
+		group: 'Inputs',
+		summary: 'Turn a setting on or off right away.',
+		motion: 'The thumb stretches while you press, then springs across.',
+		pattern: apg('switch'),
+		keys: [['Space, Enter', 'Turns it on or off']],
+		props: [
+			['label', 'The visible label.'],
+			['checked', 'Bindable.'],
+			['disabled, name', 'Optional.']
+		]
+	},
+	{
+		slug: 'dialog',
+		file: 'Dialog',
+		name: 'Dialog',
+		group: 'Layers',
+		summary: 'A focused task over the page.',
+		motion: 'Rises into focus, settles in the center and leaves faster than it came.',
+		pattern: apg('dialog-modal'),
+		examples: [
+			{
+				demo: 'dialog-long',
+				title: 'Long content',
+				text: 'The title and buttons stay put while the middle scrolls.'
+			}
+		],
+		keys: [
+			['Tab', 'Stays inside while it is open'],
+			['Enter', 'Saves, from any field in a form'],
+			['Escape', 'Closes it and returns to the button']
+		],
+		props: [
+			['trigger, title', 'The button’s text and the dialog’s name.'],
+			['description', 'Optional. Read out after the title.'],
+			['open', 'Bindable.'],
+			['actions', 'A snippet for the buttons at the bottom right.'],
+			['alert', 'For a question that needs an answer. ConfirmDialog uses it.']
+		]
+	},
+	{
+		slug: 'confirm-dialog',
+		file: 'ConfirmDialog',
+		name: 'Confirm dialog',
+		group: 'Layers',
+		summary: 'Asks before something that can’t be undone, then waits until it’s done.',
+		motion: 'The button turns into a spinner without changing size. If it fails, room opens for the reason.',
+		pattern: apg('alertdialog'),
+		examples: [
+			{
+				demo: 'confirm-dialog-failed',
+				title: 'When it fails',
+				text: 'The dialog stays open and says so. The first try here always fails.'
+			}
+		],
+		keys: [
+			['Enter', 'Cancels at first: focus starts on the safe choice'],
+			['Tab', 'Moves between the two answers'],
+			['Escape', 'Cancels, unless the work has started']
+		],
+		props: [
+			['trigger, title', 'The button’s text and the question.'],
+			['description', 'What happens, and whether it can be undone.'],
+			['confirmLabel, cancelLabel', 'Name the action, like Delete all 12. Cancel by default.'],
+			['onconfirm', 'Return a promise to make the dialog wait. Reject it to show failedLabel.'],
+			['failedLabel', 'What to say when it fails.'],
+			['open', 'Bindable.']
+		]
+	},
+	{
+		slug: 'drawer',
+		file: 'Drawer',
+		name: 'Drawer',
+		group: 'Layers',
+		summary: 'A panel from the edge of the screen that you can swipe away.',
+		motion: 'Slides in from its edge and follows a finger all the way back out.',
+		pattern: apg('dialog-modal'),
+		examples: [
+			{
+				demo: 'drawer-sheet',
+				title: 'A sheet with stops',
+				text: 'Opens halfway, so the page stays in view. Drag it, or press the handle, for the rest.'
+			},
+			{
+				demo: 'drawer-auto',
+				title: 'A panel, or a sheet on phones',
+				text: 'Comes from the side on a wide screen and from the bottom on a narrow one.'
+			}
+		],
+		keys: [
+			['Tab', 'Stays inside while it is open'],
+			['Up, Down', 'On the handle, move between stops'],
+			['Escape', 'Closes it and returns to the button']
+		],
+		props: [
+			['trigger, title', 'The button’s text and the drawer’s name.'],
+			['side', '"end" by default, or "start", "bottom" or "auto".'],
+			['stops', 'Where a bottom sheet can rest, as shares of the screen, like [0.5, 1].'],
+			['resizeLabel', 'Names the handle. Resize by default.'],
+			['description, actions', 'Optional.'],
+			['open', 'Bindable.']
+		]
+	},
+	{
+		slug: 'command-palette',
+		file: 'CommandPalette',
+		name: 'Command palette',
+		group: 'Layers',
+		summary: 'Search for an action or a page and go straight to it.',
+		motion: 'Drops in when clicked. From its shortcut it appears at once, because people use that all day.',
+		pattern: apg('combobox'),
+		keys: [
+			['Your shortcut', 'Opens it from anywhere'],
+			['Up, Down', 'Move between results'],
+			['Enter', 'Runs the highlighted result'],
+			['An item’s shortcut', 'Runs it while the palette is open'],
+			['Escape', 'Closes it']
+		],
+		props: [
+			['title', 'Names the palette for screen readers.'],
+			['groups', 'A list of { label, items: { value, label, icon?, note?, keywords?, shortcut? }[] }.'],
+			['onselect', 'Receives the chosen value.'],
+			['shortcut', 'Optional, like "mod+k".'],
+			['placeholder, emptyLabel', 'Optional.'],
+			['open', 'Bindable.']
+		]
+	},
+	{
+		slug: 'popover',
+		file: 'Popover',
+		name: 'Popover',
+		group: 'Layers',
+		summary: 'A small panel beside its button, for a few settings or details.',
+		motion: 'Springs out of its button and folds back faster.',
+		examples: [
+			{
+				demo: 'popover-note',
+				title: 'A short explanation',
+				text: 'For words that would crowd the page. It works on phones, where tooltips don’t.'
+			}
+		],
+		keys: [
+			['Enter, Space', 'Open it'],
+			['Tab', 'Moves through what is inside'],
+			['Escape', 'Closes it and returns to the button']
+		],
+		props: [
+			['trigger, title', 'The button’s text and the panel’s name.'],
+			['icon', 'Optional. Sits before the button’s text.'],
+			['description', 'Optional.'],
+			['side, align', '"bottom" and "start" by default.'],
+			['class', 'Looks for the button, like "ghost small".'],
+			['open', 'Bindable.']
+		]
+	},
+	{
+		slug: 'tooltip',
+		file: 'Tooltip',
+		name: 'Tooltip',
+		group: 'Layers',
+		summary: 'Names an icon button, or explains a control.',
+		motion: 'Rises out of its button. Move along a row and the next one is simply there.',
+		pattern: apg('tooltip'),
+		examples: [
+			{
+				demo: 'tooltip-shortcut',
+				title: 'With a shortcut',
+				text: 'Shows ⌘ on a Mac and Ctrl elsewhere. The keys work here too.'
+			},
+			{
+				demo: 'tooltip-info',
+				title: 'Info button',
+				text: 'With nothing else to do, a press opens it. That makes it work on touch screens.'
+			},
+			{
+				demo: 'tooltip-blocked',
+				title: 'Why a button is off',
+				text: 'The button stays reachable, so everyone can find out what’s missing.'
+			}
+		],
+		keys: [
+			['Tab', 'Shows it when its button is reached'],
+			['Enter, Space', 'Presses the button. On an info button, opens and closes the text'],
+			['Escape', 'Hides it']
+		],
+		props: [
+			['text', 'Plain text. Names a button that only has an icon, and describes any other.'],
+			['onclick', 'What the button does. Without it, a press shows the text.'],
+			['label', 'Names the button when the text explains something.'],
+			['shortcut', 'Shown after the text, like mod+z. Your app handles the key.'],
+			['blocked', 'Turns the button off but keeps it reachable.'],
+			['class', 'Looks for the button, like square or ghost small.'],
+			['side', '"top" by default.']
+		]
+	},
+	{
+		slug: 'hover-card',
+		file: 'HoverCard',
+		name: 'Hover card',
+		group: 'Layers',
+		summary: 'A look at what is behind a link, before going there.',
+		motion: 'Grows from the link after a short wait, so passing over it opens nothing.',
+		keys: [
+			['Tab', 'Focus on the link opens it after the same wait'],
+			['Enter', 'Follows the link'],
+			['Escape', 'Closes it']
+		],
+		props: [
+			['href', 'Where the link goes. Phones go straight there.'],
+			['children, card', 'The link’s words, and what the card shows.'],
+			['side', '"top" by default.']
+		]
+	},
+	{
+		slug: 'toast-stack',
+		file: 'ToastStack',
+		name: 'Toast stack',
+		group: 'Layers',
+		summary: 'Short messages that stack up in a corner.',
+		motion: 'New messages push older ones back. Point at the stack and it fans out. Swipe one and it carries on the way it was going.',
+		examples: [
+			{
+				demo: 'toast-stack-loading',
+				title: 'Loading, then the result',
+				text: 'One message changes in place. Every second try fails, and a failure stays until you answer it.'
+			},
+			{
+				demo: 'toast-stack-undo',
+				title: 'An action that takes a moment',
+				text: 'Return a promise from the action and the message waits for it.'
+			}
+		],
+		keys: [
+			['F6', 'Moves to the newest message and back'],
+			['Escape', 'Dismisses the message']
+		],
+		props: [
+			['maxVisible', 'How many show at once. 3 by default.'],
+			['side, align', 'Which corner. "bottom" and "end" by default. Phones always use the full width.'],
+			['retryLabel', 'What an action says after it fails. Try again by default.'],
+			['dismissLabel', 'Names the close button. Dismiss by default.'],
+			['toast()', 'Import it from @ui-sdk/svelte/toast and call it anywhere.'],
+			['toast.success(), .error(), .warning(), .info()', 'The same, with an icon.'],
+			['toast.promise()', 'Loads, then turns into the result.']
+		]
+	},
+	{
+		slug: 'tabs',
+		file: 'Tabs',
+		name: 'Tabs',
+		group: 'Content',
+		summary: 'Switch between views of the same thing.',
+		motion: 'The marker springs to the tab you press and the panel follows from that side. From the keyboard both are instant.',
+		pattern: apg('tabs'),
+		keys: [
+			['Left, Right', 'Move between tabs'],
+			['Home, End', 'Go to the first or last tab'],
+			['Tab', 'Moves into the panel']
+		],
+		props: [
+			['label', 'Names the tab list for screen readers.'],
+			['tabs', 'A list of { value, label, disabled? } and anything your panel needs.'],
+			['panel', 'A snippet that receives the open tab.'],
+			['value', 'Bindable.']
+		]
+	},
+	{
+		slug: 'accordion',
+		file: 'Accordion',
+		name: 'Accordion',
+		group: 'Content',
+		summary: 'Questions that open to show their answers.',
+		motion: 'The answer slides down into focus while the plus spins into a minus.',
+		pattern: apg('accordion'),
+		keys: [
+			['Tab', 'Moves between questions'],
+			['Enter, Space', 'Opens or closes one']
+		],
+		props: [
+			['items', 'A list of { value, title } and anything your panel needs.'],
+			['panel', 'A snippet that receives the item.'],
+			['multiple', 'Lets several stay open.'],
+			['value', 'Bindable. The open items’ values.']
+		]
+	},
+	{
+		slug: 'stepper',
+		file: 'Stepper',
+		name: 'Stepper',
+		group: 'Content',
+		summary: 'Splits a long form into a few short steps.',
+		motion: 'The line fills to the next step, its mark lights up, and the one before draws a check. The panel comes in from the side you are heading to.',
+		examples: [
+			{ demo: 'stepper-vertical', title: 'Vertical', text: 'Steps beside the panel, for longer lists. On a phone they move above it.' },
+			{ demo: 'stepper-check', title: 'Checking a step', text: 'Return a promise from onnext. The button waits for it, and a step with an error says why it stayed.' }
+		],
+		keys: [
+			['Tab', 'Moves to the steps, then to the panel'],
+			['Arrow keys', 'Move between steps'],
+			['Enter, Space', 'Open a step you can reach']
+		],
+		props: [
+			['label', 'Names the steps for screen readers.'],
+			['steps', 'A list of { value, label, note?, error? }. An error shows a warning mark, and its words replace the note.'],
+			['value', 'Bindable. The step showing.'],
+			['panel', 'A snippet that receives the step.'],
+			['orientation', '"horizontal" by default, or "vertical".'],
+			['onnext', 'Optional. Return false, or a promise of it, to stay on the step. Focus moves to the field to fix.'],
+			['ondone', 'Runs on the last step. Return false to stay.'],
+			['finished', 'Optional. A snippet that shows when all is done, with a Start over button.'],
+			['done', 'Bindable. Whether the finished view shows.'],
+			['onrestart', 'Runs on Start over.'],
+			['backLabel, nextLabel, doneLabel, restartLabel', 'Back, Next, Finish and Start over by default.'],
+			['completeLabel', 'Said after the name of a step that is done. "done" by default.']
+		]
+	},
+	{
+		slug: 'progress',
+		file: 'Progress',
+		name: 'Progress',
+		group: 'Content',
+		summary: 'Shows how far along something is, or that it is still going.',
+		motion: 'The bar slides to each new value, and a check draws itself at the end.',
+		examples: [
+			{
+				demo: 'progress-unknown',
+				title: 'When nobody knows',
+				text: 'Leave out the value, and a short piece sweeps across.'
+			}
+		],
+		keys: [],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'A number, or null when nobody knows.'],
+			['max', '100 by default.']
+		]
+	},
+	{
+		slug: 'breadcrumb',
+		file: 'Breadcrumb',
+		name: 'Breadcrumb',
+		group: 'Content',
+		summary: 'Shows where a page sits, and the way back up.',
+		motion: 'New steps slide in from the left, and leave the same way.',
+		pattern: apg('breadcrumb'),
+		examples: [
+			{
+				demo: 'breadcrumb-long',
+				title: 'A long path',
+				text: 'The middle folds behind a button, so the start and the end stay in view.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes through the links'],
+			['Enter', 'Follows one, or unfolds the path']
+		],
+		props: [
+			['crumbs', 'A list of { label, href }, from the top to this page.'],
+			['max', 'Longer paths fold. 4 by default.'],
+			['label, moreLabel', 'Names for the path and the button.']
+		]
+	},
+	{
+		slug: 'pagination',
+		file: 'Pagination',
+		name: 'Pagination',
+		group: 'Content',
+		summary: 'Moves through a long list one page at a time.',
+		motion: 'The mark slides to the page you pick, and the numbers slide to make room.',
+		keys: [
+			['Tab', 'Goes through the pages'],
+			['Enter', 'Goes to the page']
+		],
+		props: [
+			['count', 'How many pages there are.'],
+			['page', 'Bindable. Starts at 1.'],
+			['href', 'Makes each page a real link, like (page) => `?page=${page}`.'],
+			['label, previousLabel, nextLabel', 'Names for screen readers.'],
+			['status', 'What narrow screens show instead of the numbers.']
+		]
+	},
+	{
+		slug: 'avatar',
+		file: 'Avatar',
+		name: 'Avatar',
+		group: 'Content',
+		summary: 'One person: a picture, or their initials until there is one.',
+		motion: 'The picture fades in over the initials. The dot fills when someone comes online.',
+		examples: [
+			{ demo: 'avatar-status', title: 'Online or offline', text: 'A full dot or a hollow one, so nobody has to rely on color.' },
+			{ demo: 'avatar-initials', title: 'Without a picture', text: 'Initials stand in, also when a picture fails to load.' },
+			{ demo: 'avatar-sizes', title: 'Sizes', text: 'The initials and the dot grow with it.' }
+		],
+		keys: [],
+		props: [
+			['name', 'Read out, and where the initials come from.'],
+			['src', 'Optional. The address of a picture.'],
+			['size', '"medium" by default, or "small" or "large".'],
+			['status', 'Optional. "online" or "offline".'],
+			['statusLabel', 'What is said for the status. The status itself by default.'],
+			['decorative', 'Set it when the name is written right beside it, so it isn’t said twice.']
+		]
+	},
+	{
+		slug: 'avatar-group',
+		file: 'AvatarGroup',
+		name: 'Avatar group',
+		group: 'Content',
+		summary: 'Shows who is here, with a number for the rest.',
+		motion: 'A new face grows in and the others make room. One that leaves shrinks away.',
+		examples: [
+			{ demo: 'avatar-group-sizes', title: 'Sizes', text: 'Small for table rows, large for a page about the team.' }
+		],
+		keys: [],
+		props: [
+			['label', 'Names the group for screen readers.'],
+			['people', 'A list of { name, src? }. Without a picture, the initials show.'],
+			['max', 'How many faces before the number. 4 by default.'],
+			['size', '"medium" by default, or "small" or "large".'],
+			['more', 'Says who the number stands for.']
+		]
+	},
+	{
+		slug: 'badge',
+		file: 'Badge',
+		name: 'Badge',
+		group: 'Content',
+		summary: 'One or two words about the thing beside it.',
+		motion: 'New words rise in, the badge glides to its new width, and a removed one shrinks away.',
+		examples: [
+			{ demo: 'badge-outline', title: 'Outline', text: 'The quietest look, for several in a row.' },
+			{ demo: 'badge-solid', title: 'Solid', text: 'For the one that matters.' },
+			{ demo: 'badge-status', title: 'Status', text: 'A tone adds its icon, so nobody has to rely on color.' },
+			{ demo: 'badge-dot', title: 'Dot', text: 'A live dot pulses while something is going on.' },
+			{ demo: 'badge-count', title: 'Count', text: 'A higher number comes from below, a lower one from above.' },
+			{ demo: 'badge-icon', title: 'With an icon or picture', text: 'Put your own in the icon snippet.' },
+			{ demo: 'badge-small', title: 'Small', text: 'For tables and tight rows, in any look.' },
+			{ demo: 'badge-remove', title: 'Removable', text: 'It shrinks away first, then onremove runs. Focus moves to the next one.' }
+		],
+		keys: [['Enter, Space', 'On the cross, removes the badge']],
+		props: [
+			['label', 'The words or the number.'],
+			['variant', '"soft" by default, or "outline" or "solid".'],
+			['size', '"medium" by default, or "small".'],
+			['tone', 'Optional. "info", "success", "warning" or "error" adds an icon.'],
+			['dot', 'Optional. "still", or "live" for one that pulses.'],
+			['icon', 'Optional. Your own icon or a small picture before the label.'],
+			['onremove', 'Optional. Adds a cross. Take the badge out of your list here.'],
+			['removeLabel', 'What the cross says before the label. "Remove" by default.']
+		]
+	},
+	{
+		slug: 'alert',
+		file: 'Alert',
+		name: 'Alert',
+		group: 'Content',
+		summary: 'Something people should know, right where it matters.',
+		motion: 'Folds away when dismissed, and what is below moves up with it.',
+		pattern: apg('alert'),
+		examples: [
+			{ demo: 'alert-info', title: 'Info', text: 'Good to know, with nothing to do.' },
+			{ demo: 'alert-success', title: 'Success', text: 'Something worked, and people should know what comes next.' },
+			{ demo: 'alert-actions', title: 'Error, with a way forward', text: 'Say what to do next, and put the button there.' },
+			{ demo: 'alert-changes', title: 'When things change', text: 'Give the same alert a new tone and new words. They trade places without a jump.' }
+		],
+		keys: [['Enter, Space', 'On the cross, dismiss it']],
+		props: [
+			['title', 'The point, in a few words.'],
+			['tone', '"info" by default, or "success", "warning" or "error".'],
+			['open', 'Bindable.'],
+			['dismissLabel', 'Adds a cross with this name.'],
+			['children, actions', 'Optional. More words, and buttons under them.']
+		]
+	},
+	{
+		slug: 'skeleton',
+		file: 'Skeleton',
+		name: 'Skeleton',
+		group: 'Content',
+		summary: 'Holds the place of content that is on its way.',
+		motion: 'The bars breathe one after another. The content rises in when it arrives.',
+		keys: [],
+		props: [
+			['loading', 'Whether to show the bars or the content.'],
+			['children', 'The real content.'],
+			['lines', 'How many lines to stand in for. 3 by default.'],
+			['picture', 'Adds a square before the lines.'],
+			['label', 'Read out while it loads. Loading by default.']
+		]
+	},
+	{
+		slug: 'expandable-text',
+		file: 'ExpandableText',
+		name: 'Expandable text',
+		group: 'Content',
+		summary: 'Shows the first lines of a long text, with the rest one press away.',
+		motion: 'The height, the fade and the arrow all move together, both ways.',
+		pattern: apg('disclosure'),
+		keys: [['Enter, Space', 'Open or close it']],
+		props: [
+			['children', 'The text. If it already fits, no button shows.'],
+			['lines', 'How many lines show while closed. 3 by default.'],
+			['open', 'Bindable.'],
+			['moreLabel, lessLabel', 'Read more and Read less by default.']
+		]
+	}
+];
+
+export const groups = ['Actions', 'Inputs', 'Layers', 'Content'] as const;
+
+const sources = import.meta.glob<string>('../ui/*', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+const examples = import.meta.glob<string>('../demos/*.svelte', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+
+function read(files: Record<string, string>, path: string) {
+	const text = files[path];
+	if (text === undefined) throw new Error(`Docs: ${path} is missing`);
+	return text.trim();
+}
+
+export const sourceOf = (doc: ComponentDoc) => read(sources, `../ui/${doc.file}.svelte`);
+/** The code people copy, with the import path their project uses. */
+export const exampleOf = (demo: string) =>
+	read(examples, `../demos/${demo}.svelte`).replaceAll("'#lib'", "'$lib'");
+/** The other files a component imports, and the ones those import. */
+export function needs(doc: ComponentDoc): string[] {
+	const direct = [...sourceOf(doc).matchAll(/from '\.\/([\w.]+)'/g)].map((match) => match[1]);
+	const nested = components
+		.filter((other) => direct.includes(`${other.file}.svelte`))
+		.flatMap((other) => needs(other));
+	return [...new Set([...direct, ...nested])];
+}
+export const tokens = read(sources, '../ui/kit.css');
+/** Helpers in TypeScript are written without their ending in imports. */
+export const helperFile = (name: string) => (name.includes('.') ? name : `${name}.ts`);
+
+/** Small files that several components import. */
+export const helpers = [
+	{ name: 'glide', text: 'Moves the highlight in the button group, menu, select and command palette.' },
+	{ name: 'FieldMessage.svelte', text: 'The hint and error under every field.' },
+	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer.' },
+	{ name: 'GlidingHeight.svelte', text: 'Lets the page below tabs, steps and chips glide when they get taller or shorter.' }
+].map((helper) => ({ ...helper, source: read(sources, `../ui/${helperFile(helper.name)}`) }));

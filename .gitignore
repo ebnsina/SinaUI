@@ -1,0 +1,38 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Licensed font, never committed
+/static/fonts/timeless/
+
+# Local notes and references
+/docs/
+/data/
+
+# Tests
+/test-results/
+/playwright-report/
+
+# Skills from other people, installed from skills-lock.json
+/.claude/skills/

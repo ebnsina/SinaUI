@@ -1,0 +1,58 @@
+@import '@fontsource-variable/geist-mono';
+@import '@ui-sdk/core/web.css';
+@import './lib/ui/kit.css';
+
+/* Grotesk is the file's default cut. */
+@font-face {
+	font-family: 'Timeless Sans';
+	src: url('/fonts/timeless/TimelessSansVF.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+:root {
+	--font: 'Timeless Sans', system-ui, sans-serif;
+	--font-code: 'Geist Mono Variable', ui-monospace, monospace;
+	--ui-font-sans: var(--font);
+	--ui-font-mono: var(--font-code);
+}
+
+html {
+	accent-color: var(--kit-ink);
+	caret-color: var(--kit-ink);
+	scrollbar-color: var(--kit-control) transparent;
+}
+
+/* Plain links get the same ring as the components. Anything more specific wins. */
+:where(:focus-visible) {
+	outline: var(--kit-ring);
+	outline-offset: 2px;
+}
+
+body {
+	margin: 0;
+	background: var(--kit-bg);
+	color: var(--kit-ink);
+	font-family: var(--font);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	/* iPhones enlarge some text in landscape otherwise. */
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+code,
+pre {
+	font-family: var(--font-code);
+}
+
+p {
+	text-wrap: pretty;
+}
+
+pre code {
+	padding: 0;
+	background: none;
+	font-size: inherit;
+}

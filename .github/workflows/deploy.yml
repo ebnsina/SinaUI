@@ -1,0 +1,82 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per branch; a newer push replaces the older one.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    name: test (${{ matrix.part }} of 3)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      # Uses the Chrome that comes with the runner.
+      - run: pnpm test --shard ${{ matrix.part }}/3
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The licensed font can't be in a public repository. Without the secrets, the system font is used.
+      - name: Unpack the font
+        env:
+          FONT: ${{ secrets.TIMELESS_1 }}${{ secrets.TIMELESS_2 }}${{ secrets.TIMELESS_3 }}${{ secrets.TIMELESS_4 }}${{ secrets.TIMELESS_5 }}${{ secrets.TIMELESS_6 }}${{ secrets.TIMELESS_7 }}
+        run: |
+          if [ -z "$FONT" ]; then echo "::warning::No font secrets, using the system font"; exit 0; fi
+          mkdir -p static/fonts/timeless
+          printf %s "$FONT" | base64 -d > static/fonts/timeless/TimelessSansVF.woff2
+      - run: pnpm build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
