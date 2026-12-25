@@ -63,4 +63,6 @@
 - Every example now comes from the Islamic Golden Age: its books, scholars and instruments.
 - File drop: its button is announced with the words on it, so voice control can press it. A text field without a hint no longer leaves a gap below.
 - Example pictures are nature photos.
+- Errors are red in every theme: the message, the field and its focus ring, failed steps, uploads, toasts, badges and alerts. Set it with `--kit-danger`.
 - Colors: seven ready accents (blue, violet, pink, orange, emerald, sky and lime) through `data-accent`, or your own through `--kit-accent`. It reaches everything that is on, current or chosen, from buttons to the open page, avatars and tags. Pick one in the Theme menu. Black is still the default.
+- File drop: progress fills the whole row instead of a thin line at the bottom.

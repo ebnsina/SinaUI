@@ -53,7 +53,7 @@
 		.message > .kit-field-error {
 			position: relative;
 			padding-inline-start: 1.5rem;
-			color: var(--kit-ink);
+			color: var(--kit-danger);
 			font-weight: 500;
 			transition:
 				translate var(--kit-settle) var(--kit-spring),

@@ -131,7 +131,7 @@
 			{/if}
 		{/snippet}
 		{#snippet failed()}
-			<span class="text">{failedLabel}</span>
+			<span class="text wrong">{failedLabel}</span>
 			<button type="button" onclick={() => show('idle')}>{cancelLabel}</button>
 			<button type="button" class="strong" data-autofocus onclick={() => retry()}
 				>{retryLabel}</button
@@ -263,6 +263,10 @@
 		gap: 0.5rem;
 		height: 100%;
 		padding: 0 1rem;
+	}
+
+	.wrong {
+		color: var(--kit-danger);
 	}
 
 	button.strong {

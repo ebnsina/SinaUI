@@ -52,7 +52,7 @@
 		<!-- All three faces share one spot, so the button is always as wide as the widest. -->
 		<span class="faces">
 			{#each faces as face (face.name)}
-				<span class="face" data-on={state === face.name || undefined}>
+				<span class="face" data-face={face.name} data-on={state === face.name || undefined}>
 					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 						<path d={face.path} />
 					</svg>
@@ -89,6 +89,11 @@
 			opacity var(--kit-press) var(--kit-ease),
 			filter var(--kit-press) var(--kit-ease),
 			scale var(--kit-press) var(--kit-ease);
+	}
+
+	/* A solid button keeps its own text color, which is the one that reads on it. */
+	.copy:not(:has(:global(.solid))) .face[data-face='failed'] {
+		color: var(--kit-danger);
 	}
 
 	.face[data-on] {

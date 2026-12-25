@@ -16,6 +16,8 @@
 	/* What is current or chosen: the page you are on, a picked chip, a tag, an avatar. */
 	--kit-accent-fill: var(--kit-fill);
 	--kit-accent-ink: var(--kit-ink);
+	/* Something is wrong: the message, the field around it and its focus ring. */
+	--kit-danger: light-dark(#c81e1e, #f87171);
 	--kit-raised: light-dark(#ffffff, #3d3d42);
 	--kit-line: light-dark(#e6e6e6, #2e2e32);
 	/* Only for empty checkboxes and switches, where the edge is all there is to see (3:1). */
@@ -352,7 +354,8 @@
 	}
 
 	&:has(.kit-bare[data-invalid]) {
-		border-color: var(--kit-ink);
+		border-color: var(--kit-danger);
+		outline-color: var(--kit-danger);
 	}
 
 	&:has(.kit-bare:disabled) {

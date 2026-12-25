@@ -78,6 +78,7 @@
 		min-height: 0;
 		margin: 0;
 		overflow: hidden;
+		color: var(--kit-danger);
 		font-size: 0.875rem;
 		font-weight: 500;
 	}

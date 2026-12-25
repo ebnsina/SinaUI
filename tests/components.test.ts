@@ -1461,6 +1461,24 @@ test('file drop uploads each file, retries a failed one and says why one was lef
 	await expectAccessible(page);
 });
 
+test('an upload fills its whole row from the left, then clears', async ({ page }) => {
+	await page.goto('/docs/file-drop');
+	const card = page.locator('.kit-files-field .card').first();
+	const fill = () =>
+		card.evaluate((row) => {
+			const bar = row.querySelector('.bar')!;
+			const [a, b] = [row, bar].map((element) => element.getBoundingClientRect().height);
+			const shift = parseFloat(getComputedStyle(bar, '::after').translate) || 0;
+			return { short: a - b, shift, opacity: +getComputedStyle(bar).opacity };
+		});
+	await expect(card).toContainText('Uploading');
+	expect((await fill()).short).toBeLessThanOrEqual(2);
+	const start = (await fill()).shift;
+	await expect.poll(async () => (await fill()).shift).toBeGreaterThan(start);
+	await expect(card).toContainText('Uploaded');
+	await expect.poll(async () => (await fill()).opacity).toBe(0);
+});
+
 test('on a phone a failed upload still says so in full', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 800 });
 	await page.goto('/docs/file-drop');
@@ -1863,6 +1881,30 @@ test('a text field without a hint leaves no gap under its box', async ({ page })
 			return field.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
 		});
 	expect(gap).toBe(0);
+});
+
+test('a field with an error is red all over: message, border and focus ring', async ({ page }) => {
+	const red = 'rgb(200, 30, 30)';
+	await page.goto('/docs/stepper');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.evaluate(() => (document.documentElement.dataset.accent = 'lime'));
+	const stage = page.locator('.stage').first();
+	await stage.getByRole('button', { name: 'Next' }).click();
+	await expect(stage.getByRole('textbox')).toBeFocused();
+	const box = stage.locator('.kit-box');
+	await expect(box).toHaveCSS('border-top-color', red);
+	await expect(box).toHaveCSS('outline', `2px solid ${red}`);
+	await expect(stage.getByText('Add a name first.').first()).toHaveCSS('color', red);
+	await stage.getByRole('textbox').fill('Hunayn');
+	await expect(box).toHaveCSS('outline-color', 'rgb(77, 124, 15)');
+
+	await page.goto('/docs/code-field');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const code = page.locator('.stage').first();
+	await code.getByRole('textbox').first().click();
+	await page.keyboard.type('111111');
+	await expect(code.locator('.kit-code-slot').first()).toHaveCSS('border-top-color', red);
+	await expect(code.locator('.kit-field-error')).toHaveCSS('color', red);
 });
 
 test('a field fills what it is put in, like a step or a form', async ({ page }) => {

@@ -103,7 +103,8 @@ for (const colorScheme of ['light', 'dark'] as const)
 						...['--kit-accent', '--kit-accent-active'].map((fill) => contrast('--kit-on-accent', fill)),
 						...['--kit-accent-fill', '--kit-raised', '--kit-surface', '--kit-bg'].map((back) =>
 							contrast('--kit-accent-ink', back)
-						)
+						),
+						...['--kit-surface', '--kit-bg', '--kit-fill'].map((back) => contrast('--kit-danger', back))
 					],
 					edge: ['--kit-bg', '--kit-surface', '--kit-fill'].map((back) => contrast('--kit-accent', back))
 				};

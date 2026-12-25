@@ -287,7 +287,7 @@
 	}
 
 	:global(.failed) .note {
-		color: var(--kit-ink);
+		color: var(--kit-danger);
 		font-weight: 500;
 	}
 
@@ -425,11 +425,21 @@
 			color: var(--kit-on-accent);
 		}
 
-		.kit-step.complete .kit-step-mark,
-		.kit-step.failed:not(.now) .kit-step-mark {
+		.kit-step.complete .kit-step-mark {
 			border-color: var(--kit-accent);
 			color: var(--kit-accent-ink);
 			transition-delay: 0s;
+		}
+
+		.kit-step.failed .kit-step-mark {
+			border-color: var(--kit-danger);
+			color: var(--kit-danger);
+			transition-delay: 0s;
+		}
+
+		.kit-step.failed.now .kit-step-mark {
+			background: var(--kit-danger);
+			color: var(--kit-bg);
 		}
 
 		.kit-step-line {

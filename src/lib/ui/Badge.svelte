@@ -99,7 +99,7 @@
 {#if open}
 	<span
 		bind:this={badge}
-		class={['badge', variant, size, { changed, single: label.length === 1 && !tone && !dot && !icon && !onremove }]}
+		class={['badge', variant, size, tone, { changed, single: label.length === 1 && !tone && !dot && !icon && !onremove }]}
 		style:--from={from}
 		out:shrink
 		onoutroend={() => {
@@ -192,6 +192,14 @@
 	.solid {
 		background: var(--kit-accent);
 		color: var(--kit-on-accent);
+	}
+
+	.error:not(.solid) {
+		color: var(--kit-danger);
+	}
+
+	.error.soft {
+		background: color-mix(in srgb, var(--kit-danger) 10%, var(--kit-surface));
 	}
 
 	/* Hides words that no longer fit. Reaches to the edge, so the pulse of a dot isn't cut. */

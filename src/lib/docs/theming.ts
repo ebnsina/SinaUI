@@ -7,6 +7,7 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 			['--kit-bg', 'The page.'],
 			['--kit-surface', 'Fields, menus, dialogs and drawers.'],
 			['--kit-fill', 'Highlights, tab lists and quiet buttons.'],
+			['--kit-danger', 'Something is wrong: the message, the field around it and its focus ring. Red in every theme.'],
 			['--kit-raised', 'The marker behind the open tab.'],
 			['--kit-ink', 'Text, icons and tooltips.'],
 			['--kit-accent', 'What people act on: main buttons, checks, sliders, progress and the focus ring. The same as the ink by default.'],

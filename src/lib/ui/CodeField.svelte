@@ -118,13 +118,14 @@
 			font-variant-numeric: tabular-nums;
 		}
 
-		.kit-code.wrong .kit-code-slot {
-			border-color: var(--kit-ink);
-		}
-
 		.kit-code-slot[data-active] {
 			outline: var(--kit-ring);
 			outline-offset: 2px;
+		}
+
+		.kit-code.wrong .kit-code-slot {
+			border-color: var(--kit-danger);
+			outline-color: var(--kit-danger);
 		}
 
 		.kit-code-slot[data-fake-caret]::after {
