@@ -26,7 +26,13 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ fallback: '404.html' }),
-			paths: { base, relative: false }
+			paths: { base, relative: false },
+			prerender: {
+				// The licensed font is not in the repository. Without it, the system font is used.
+				handleHttpError: ({ path, message }) => {
+					if (!path.endsWith('/TimelessSansVF.woff2')) throw new Error(message);
+				}
+			}
 		})
 	]
 });
