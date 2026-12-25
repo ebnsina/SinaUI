@@ -1,0 +1,27 @@
+name: Set up
+description: Install pnpm, Node, the packages and the licensed font
+inputs:
+  font:
+    description: The font file in base64. Empty in pull requests from forks.
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+      with:
+        version: 11
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    # The font's license keeps it out of a public repository.
+    - name: Unpack the font
+      shell: bash
+      env:
+        FONT: ${{ inputs.font }}
+      run: |
+        if [ -z "$FONT" ]; then echo "::warning::No font secrets, using the system font"; exit 0; fi
+        mkdir -p static/fonts/timeless
+        printf %s "$FONT" | base64 -d > static/fonts/timeless/TimelessSansVF.woff2
