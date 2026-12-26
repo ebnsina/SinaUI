@@ -137,10 +137,13 @@
 		}))
 	);
 
+	/** The table only notices a new list, so a row added to the same one gives it a new one. */
+	const data = $derived([...rows]);
+
 	const table = createTable<typeof features, Row>({
 		features,
 		get data() {
-			return rows;
+			return data;
 		},
 		get columns() {
 			return definitions;

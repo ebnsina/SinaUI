@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - Sidebar: items that open near the bottom scroll into view, and the list starts at the current page.
+- Data table: a row added to the same list, or changed in it, shows at once. Before, only a whole new list did.
 
 ## [1.0.0] - 2026-12-26
 
