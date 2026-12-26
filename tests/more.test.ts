@@ -340,3 +340,10 @@ test('a shown key goes down with the real one', async ({ page }) => {
 	await page.keyboard.up('Shift');
 	await expect(stage.locator('kbd > .down')).toHaveCount(0);
 });
+
+test('an empty password shows its placeholder', async ({ page }) => {
+	await open(page, 'password-field');
+	const field = page.getByRole('textbox', { name: 'Password' }).first();
+	await field.fill('');
+	await expect(field).toHaveAttribute('placeholder', '••••••••••');
+});
