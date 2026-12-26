@@ -9,7 +9,7 @@
 		size?: 'medium' | 'small';
 		/** What kind of news it is. Sets the color, and a status brings its icon. Primary is your accent. */
 		tone?: 'primary' | 'info' | 'success' | 'warning' | 'error';
-		/** A dot before the label. A live one pulses. */
+		/** A dot before the label. A live one is a small spinner, for work that is going on. */
 		dot?: 'still' | 'live';
 		/** Your own icon or a small picture before the label. */
 		icon?: Snippet;
@@ -111,7 +111,15 @@
 		<span class="clip">
 			{#key `${tone} ${label}`}
 				<span class="content">
-					{#if dot}<span class={['dot', dot]}></span>{/if}
+					{#if dot === 'live'}
+						<svg class="spinner" viewBox="0 0 24 24" aria-hidden="true">
+							{#each { length: 8 }, spoke (spoke)}
+								<path d="M12 2.5V7" transform="rotate({spoke * 45} 12 12)" opacity={0.2 + spoke * 0.115} />
+							{/each}
+						</svg>
+					{:else if dot}
+						<span class="dot"></span>
+					{/if}
 					{#if tone && tone !== 'primary' && !dot && !icon}
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							{#each icons[tone] as path (path)}<path d={path} />{/each}
@@ -233,7 +241,7 @@
 		color: var(--on-full);
 	}
 
-	/* Hides words that no longer fit. Reaches to the edge, so the pulse of a dot isn't cut. */
+	/* Hides words that no longer fit. Reaches to the edge, so the blur of new words isn't cut. */
 	.clip {
 		margin-inline-start: calc(var(--pad) * -1);
 		padding-inline-start: var(--pad);
@@ -277,7 +285,6 @@
 	}
 
 	.dot {
-		position: relative;
 		flex: none;
 		width: 6px;
 		height: 6px;
@@ -286,24 +293,15 @@
 		background: currentColor;
 	}
 
-	.live::after {
-		position: absolute;
-		inset: 0;
-		border-radius: 50%;
-		background: currentColor;
-		animation: pulse 2s var(--kit-ease) infinite;
-		content: '';
+	/* One spoke at a time, like the spinner on an iPhone. */
+	.spinner {
+		stroke-width: 2.5;
+		animation: turn 800ms steps(8) infinite;
 	}
 
-	@keyframes pulse {
-		from {
-			scale: 1;
-			opacity: 0.5;
-		}
-
+	@keyframes turn {
 		to {
-			scale: 2.75;
-			opacity: 0;
+			rotate: 360deg;
 		}
 	}
 
@@ -370,8 +368,8 @@
 			transition: none;
 		}
 
-		.live::after {
-			animation: none;
+		.spinner {
+			animation-duration: 3s;
 		}
 
 		button:active {

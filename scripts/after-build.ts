@@ -15,9 +15,7 @@ for (const name of readdirSync('build', { recursive: true, encoding: 'utf8' })) 
 	for (const [, link] of page.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)) {
 		const path = join('build', decodeURI(link.slice(base.length)));
 		const found = [path, `${path}.html`, join(path, 'index.html')].some(isFile);
-		// The licensed font is not in the repository, so a build without it is fine.
-		const font = link.endsWith('/TimelessSansVF.woff2');
-		if (!link.startsWith(`${base}/`) || (!found && !font)) broken.add(`${name}: ${link}`);
+		if (!link.startsWith(`${base}/`) || !found) broken.add(`${name}: ${link}`);
 	}
 }
 if (broken.size) {

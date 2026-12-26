@@ -1259,7 +1259,7 @@ export const components: ComponentDoc[] = [
 			{ demo: 'badge-solid', title: 'Solid', text: 'For the one that matters.' },
 			{ demo: 'badge-primary', title: 'Primary', text: 'The only one in your accent color.' },
 			{ demo: 'badge-status', title: 'Status', text: 'Each kind of news has its own color, the same in every theme, and its icon, so nobody has to rely on color.' },
-			{ demo: 'badge-dot', title: 'Dot', text: 'A live dot pulses while something is going on.' },
+			{ demo: 'badge-dot', title: 'Dot or spinner', text: 'A still dot for a state, a live one spins while work is going on.' },
 			{ demo: 'badge-count', title: 'Count', text: 'A higher number comes from below, a lower one from above.' },
 			{ demo: 'badge-icon', title: 'With an icon or picture', text: 'Put your own in the icon snippet.' },
 			{ demo: 'badge-small', title: 'Small', text: 'For tables and tight rows, in any look.' },
@@ -1271,7 +1271,7 @@ export const components: ComponentDoc[] = [
 			['variant', '"soft" by default, or "outline" or "solid".'],
 			['size', '"medium" by default, or "small".'],
 			['tone', 'Sets the color. "primary" is your accent. "info", "success", "warning" and "error" also bring an icon, unless you give a dot or your own. Neutral by default.'],
-			['dot', 'Optional. "still", or "live" for one that pulses.'],
+			['dot', 'Optional. "still", or "live" for a small spinner.'],
 			['icon', 'Optional. Your own icon or a small picture before the label.'],
 			['onremove', 'Optional. Adds a cross. Take the badge out of your list here.'],
 			['removeLabel', 'What the cross says before the label. "Remove" by default.']
