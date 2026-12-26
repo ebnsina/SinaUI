@@ -255,6 +255,13 @@
 }
 
 /* For a single icon. */
+/* Fills its place, with the words at the start. */
+.kit-button.wide {
+	justify-content: flex-start;
+	width: 100%;
+	min-width: 0;
+}
+
 .kit-button.square {
 	flex: none;
 	aspect-ratio: 1;

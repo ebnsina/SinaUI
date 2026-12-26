@@ -8,10 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Sidebar: `hideCollapseLabel` leaves only the icon on the button that folds it, and puts it on the same row as the footer.
 - Card: `icon` puts a logo or an icon before the title.
+- Menu: an item with `choices` is a setting, with one icon for each choice, like a theme.
+- Buttons take the `wide` look, which fills the space they stand in.
 
 ### Changed
 
 - Badge: `dot="live"` is a small spinner now, not a pulsing dot.
+
+### Fixed
+
+- Sidebar: items that open near the bottom scroll into view, and the list starts at the current page.
 
 ## [1.0.0] - 2026-12-26
 

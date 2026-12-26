@@ -243,6 +243,42 @@ test('a sidebar can fold with an icon alone, and still says its name', async ({ 
 	await expect(page.locator('.stage').first().getByRole('button', { name: 'Collapse' })).toHaveText('Collapse');
 });
 
+test('what a sidebar item opens is scrolled into view, and so is the current page', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 290 });
+	await open(page, 'sidebar');
+	const quiet = page.locator('.stage').nth(1);
+	const inView = async (name: string, role: 'link' | 'button' = 'link') => {
+		const list = (await quiet.locator('.scroll').boundingBox())!;
+		const item = (await quiet.getByRole(role, { name }).boundingBox())!;
+		return item.y >= list.y && item.y + item.height <= list.y + list.height;
+	};
+	expect(await inView('On loan')).toBe(true);
+	// Far down the list, in a window with room for the item and what it opens.
+	await page.setViewportSize({ width: 1280, height: 400 });
+	await quiet.locator('nav').evaluate((nav) => (nav.style.paddingTop = '15rem'));
+	const books = quiet.getByRole('button', { name: 'Books' });
+	await books.click();
+	await expect(quiet.getByRole('link', { name: 'On loan' })).toBeHidden();
+	await quiet.locator('.scroll').evaluate((list) => (list.scrollTop = 0));
+	await books.click();
+	await expect.poll(() => inView('On loan')).toBe(true);
+	expect(await inView('Books', 'button')).toBe(true);
+});
+
+test('a setting in a menu changes without closing it', async ({ page }) => {
+	await open(page, 'menu');
+	await page.getByRole('button', { name: 'Maryam Ali' }).click();
+	const theme = page.getByRole('group', { name: 'Theme' });
+	await expect(theme.getByRole('menuitemradio', { name: 'System' })).toBeChecked();
+	await theme.getByRole('menuitemradio', { name: 'Dark' }).click();
+	await expect(theme.getByRole('menuitemradio', { name: 'Dark' })).toBeChecked();
+	await expect(theme.getByRole('menuitemradio', { name: 'System' })).not.toBeChecked();
+	await page.keyboard.press('Home');
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('Enter');
+	await expect(theme.getByRole('menuitemradio', { name: 'Light' })).toBeChecked();
+});
+
 test('on a phone the sidebar is a drawer, and picking a page closes it', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 800 });
 	const stage = await open(page, 'sidebar');

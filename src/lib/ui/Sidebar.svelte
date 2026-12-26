@@ -85,6 +85,32 @@
 		});
 	});
 
+	/** Scrolls the list just enough to show all of it, clear of the fade. Its top stays in view. */
+	function show(node: Element) {
+		const view = node.closest('.kit-fade');
+		if (!view) return;
+		const fade = 40;
+		const [place, room] = [node.getBoundingClientRect(), view.getBoundingClientRect()];
+		const below = place.bottom + fade - room.bottom;
+		if (below > 0) view.scrollTop += Math.min(below, Math.max(0, place.top - fade - room.top));
+	}
+	/** Opens the list on the current page, however far down it is. */
+	function start(nav: HTMLElement) {
+		const link = nav.querySelector('[aria-current]');
+		if (link) show(link);
+	}
+	/** Items near the bottom open out of sight, so the list moves up with them. */
+	function unfold(node: HTMLElement, options: { duration: number }) {
+		let last = 0;
+		return {
+			...slide(node, options),
+			tick(now: number) {
+				if (now > last) show(node.parentElement!);
+				last = now;
+			}
+		};
+	}
+
 	function press(item: SidebarItem, small: boolean) {
 		opened[item.label] = small || !isOpen(item);
 		if (small) collapsed = false;
@@ -105,7 +131,7 @@
 {/snippet}
 
 {#snippet list(small: boolean, place: string)}
-	<nav aria-label={label}>
+	<nav aria-label={label} {@attach start}>
 		{#each groups as group, g (g)}
 			{#if group.title}<div class="title" id="{uid}-{place}-{g}">{group.title}</div>{/if}
 			<ul aria-labelledby={group.title ? `${uid}-${place}-${g}` : undefined}>
@@ -142,7 +168,11 @@
 							</TooltipContent>
 						</Tooltip>
 						{#if item.items && unfolds(item, small)}
-							<ul class="inner" transition:slide={{ duration: prefersReducedMotion.current ? 0 : 240 }}>
+							<ul
+								class="inner"
+								transition:unfold={{ duration: prefersReducedMotion.current ? 0 : 240 }}
+								onintroend={(event) => show(event.currentTarget.parentElement!)}
+							>
 								{#each item.items as child (child.href)}
 									<li>
 										<a

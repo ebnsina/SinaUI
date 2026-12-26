@@ -205,6 +205,11 @@ export const components: ComponentDoc[] = [
 				title: 'Shortcuts',
 				text: 'Shown the way each system writes them. Your app handles the keys.'
 			},
+			{
+				demo: 'menu-choices',
+				title: 'A setting inside',
+				text: 'A row of icons to pick one from. The menu stays open, so people see what it does.'
+			},
 			{ demo: 'menu-icon', title: 'Icon only', text: 'For the end of a row or a card.' },
 			{
 				demo: 'menu-area',
@@ -220,13 +225,13 @@ export const components: ComponentDoc[] = [
 		],
 		props: [
 			['label', 'The button’s text. Names the menu for screen readers.'],
-			['items', 'A list of { value, label, icon?, shortcut?, disabled?, separated? }.'],
+			['items', 'A list of { value, label, icon?, shortcut?, disabled?, separated? }. For a setting, add choices, a list of { value, label, icon }, and chosen.'],
 			['onaction', 'Receives the chosen value.'],
 			['icon', 'A snippet, shown before the label.'],
 			['trigger', 'A snippet to show in the button instead of the label and arrow.'],
 			['area', 'A snippet to right-click or press and hold, instead of a button.'],
 			['align', 'start, center or end of the button. Start by default.'],
-			['class', 'Button looks and sizes, like solid, ghost, small or square.']
+			['class', 'Button looks and sizes, like solid, ghost, small, square or wide.']
 		]
 	},
 	{

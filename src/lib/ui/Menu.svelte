@@ -5,6 +5,8 @@
 		MenuContextTrigger,
 		MenuItem,
 		MenuItemIcon,
+		MenuRadioGroup,
+		MenuRadioItem,
 		MenuSeparator,
 		MenuTrigger
 	} from '@ui-sdk/svelte/menu';
@@ -20,10 +22,15 @@
 		disabled?: boolean;
 		/** Draws a line above, to set a group apart. */
 		separated?: boolean;
+		/** Makes the row a setting: its label, then one icon for each choice. The menu stays open. */
+		choices?: { value: string; label: string; icon: Snippet }[];
+		/** The choice that is on. */
+		chosen?: string;
 	};
 	type Props = {
 		label: string;
 		items: Action[];
+		/** Receives the value of the action, or of the choice. */
 		onaction: (value: string) => void;
 		/** Sits before the label. */
 		icon?: Snippet;
@@ -93,17 +100,34 @@
 				<span class="highlight" aria-hidden="true" {@attach glide('[data-highlighted]')}></span>
 				{#each items as item (item.value)}
 					{#if item.separated}<MenuSeparator class="kit-menu-separator" />{/if}
-					<MenuItem
-						value={item.value}
-						disabled={item.disabled}
-						shortcut={item.shortcut}
-						class="kit-menu-item"
-					>
-						{#if item.icon}
-							<MenuItemIcon class="kit-menu-icon">{@render item.icon()}</MenuItemIcon>
-						{/if}
-						{item.label}
-					</MenuItem>
+					{#if item.choices}
+						<MenuRadioGroup
+							class="kit-menu-choices"
+							name={item.value}
+							aria-label={item.label}
+							value={item.chosen}
+							onValueChange={(value) => onaction(value)}
+						>
+							<span aria-hidden="true">{item.label}</span>
+							{#each item.choices as choice (choice.value)}
+								<MenuRadioItem class="kit-menu-choice" value={choice.value} label={choice.label} aria-label={choice.label}>
+									{@render choice.icon()}
+								</MenuRadioItem>
+							{/each}
+						</MenuRadioGroup>
+					{:else}
+						<MenuItem
+							value={item.value}
+							disabled={item.disabled}
+							shortcut={item.shortcut}
+							class="kit-menu-item"
+						>
+							{#if item.icon}
+								<MenuItemIcon class="kit-menu-icon">{@render item.icon()}</MenuItemIcon>
+							{/if}
+							{item.label}
+						</MenuItem>
+					{/if}
 				{/each}
 			</div>
 		</div>
@@ -240,6 +264,47 @@
 			color: var(--kit-ink-muted);
 			opacity: 0.6;
 			cursor: not-allowed;
+		}
+
+		.kit-menu-choices {
+			display: flex;
+			align-items: center;
+			gap: 2px;
+			min-height: var(--kit-row);
+			padding-inline-start: 0.625rem;
+			font-size: 0.875rem;
+		}
+
+		.kit-menu-choices > span {
+			margin-inline-end: auto;
+			padding-inline-end: 1rem;
+		}
+
+		.kit-menu-choice {
+			position: relative;
+			display: grid;
+			place-items: center;
+			width: var(--kit-row);
+			height: var(--kit-row);
+			border-radius: max(0px, var(--kit-radius-layer) - 5px);
+			outline: none;
+			color: var(--kit-ink-muted);
+			cursor: pointer;
+		}
+
+		.kit-menu-choice[data-highlighted] {
+			color: var(--kit-ink);
+		}
+
+		.kit-menu-choice[aria-checked='true'] {
+			background: var(--kit-accent-fill);
+			color: var(--kit-accent-ink);
+		}
+
+		/* The shade is hidden behind the one that is on, so the keyboard needs a ring there. */
+		.kit-menu[data-modality='keyboard'] .kit-menu-choice[data-highlighted] {
+			outline: var(--kit-ring);
+			outline-offset: -2px;
 		}
 
 		.kit-menu-separator {
