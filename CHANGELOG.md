@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Sidebar: `hideCollapseLabel` leaves only the icon on the button that folds it.
+
 ### Changed
 
 - Badge: `dot="live"` is a small spinner now, not a pulsing dot.

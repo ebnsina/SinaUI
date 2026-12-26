@@ -10,7 +10,9 @@ export function settle(page: Page) {
 				.filter((a) => a.timeline === document.timeline)
 				// A phone sheet keeps a paused one, moved by the finger.
 				.filter((a) => a.playState !== 'paused')
-				.filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+				.filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+				// A countdown, like the bar of a carousel that turns by itself: another starts when it ends.
+				.filter((a) => Number(a.effect?.getComputedTiming().duration) < 3000);
 			await Promise.all(running.map((a) => a.finished.catch(() => {})));
 			await new Promise(requestAnimationFrame);
 			const waiting = document.querySelector('[data-starting-style], [data-ending-style]');

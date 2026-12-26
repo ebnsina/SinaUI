@@ -227,6 +227,19 @@ test('a folded sidebar keeps its names for screen readers and its icons in place
 	await expect(stage.getByRole('button', { name: 'Collapse' })).toBeVisible();
 });
 
+test('a sidebar can fold with an icon alone, and still says its name', async ({ page }) => {
+	await open(page, 'sidebar');
+	const quiet = page.locator('.stage').nth(1);
+	const fold = quiet.getByRole('button', { name: 'Collapse' });
+	await expect(fold).toHaveText('');
+	expect((await fold.boundingBox())?.width).toBeLessThan(50);
+	await fold.hover();
+	await expect(page.locator('.kit-sidebar-tip:visible')).toHaveText('Collapse');
+	await fold.click();
+	await expect(quiet.getByRole('button', { name: 'Expand' })).toHaveAttribute('aria-expanded', 'false');
+	await expect(page.locator('.stage').first().getByRole('button', { name: 'Collapse' })).toHaveText('Collapse');
+});
+
 test('on a phone the sidebar is a drawer, and picking a page closes it', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 800 });
 	const stage = await open(page, 'sidebar');
