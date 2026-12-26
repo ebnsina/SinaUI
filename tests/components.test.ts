@@ -12,9 +12,15 @@ async function expectAccessible(page: Page) {
 	await settle(page);
 	// axe ignores clip-path and sees the mark over every tab; their contrast has its own test.
 	const marked = ['.kit-tabs-list', '.kit-segments'];
-	const { violations } = await marked
+	// A folder in a tree is named after itself, yet holds the text of all its children.
+	const trees = '.kit-tree';
+	const { violations } = await [...marked, trees]
 		.reduce((axe, selector) => axe.exclude(selector), new AxeBuilder({ page }))
 		.analyze();
+	if (await page.locator(trees).count()) {
+		const tree = new AxeBuilder({ page }).include(trees).disableRules('label-content-name-mismatch');
+		violations.push(...(await tree.analyze()).violations);
+	}
 	for (const selector of marked) {
 		if (!(await page.locator(selector).count())) continue;
 		const tabs = await new AxeBuilder({ page })
@@ -251,8 +257,8 @@ test('text is set in Timeless and code in Geist Mono', async ({ page }) => {
 			[...document.querySelectorAll('body *')]
 				// ui-sdk's 1px form field is never seen, so its font doesn't matter.
 				.filter((el) => el.checkVisibility() && !el.closest('[aria-hidden="true"]'))
-				// Nor do the invisible inputs under a code field's boxes and a slider's thumb.
-				.filter((el) => !el.matches('.kit-code input, [type="range"]'))
+				// Nor do the invisible inputs under a code field's boxes, a slider's thumb and a star.
+				.filter((el) => !el.matches('.kit-code input, [type="range"], [data-slot="rating-radio"]'))
 				.map((el) => getComputedStyle(el).fontFamily)
 		)
 	]);
@@ -485,6 +491,8 @@ test('a click visibly moves each component, and its keyboard twin stays still', 
 				const look = () => {
 					for (const animation of document.getAnimations()) {
 						const effect = animation.effect as KeyframeEffect;
+						// The picture of a key goes down with the real one: that is what it is for.
+						if (effect.target?.closest('.kit-keys')) continue;
 						if (effect.getKeyframes().some((frame) => 'translate' in frame || 'clipPath' in frame))
 							seen.add(String((effect.target as HTMLElement).className).split(' ')[0]);
 					}
@@ -1476,7 +1484,7 @@ test('a date can be typed or picked, and blocked days cannot', async ({ page }) 
 	await expect(calendar.getByText('December 2026')).toBeVisible();
 	await expectAccessible(page);
 	await expect(calendar.locator('[data-value="2026-12-25"]')).toHaveAttribute('data-unavailable');
-	const slide = await record(page, '.month', 'opacity', () =>
+	const slide = await record(page, '.months', 'opacity', () =>
 		calendar.getByRole('button', { name: /next/i }).click()
 	);
 	expect(new Set(slide).size).toBeGreaterThan(3);

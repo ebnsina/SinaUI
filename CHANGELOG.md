@@ -1,11 +1,23 @@
 # Changelog
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a new version can change how a component is used.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). A new major version is the only one that changes how a component you already use works.
 
-## [0.1.1] - 2026-12-26
+## [1.0.0] - 2026-12-26
+
+Sixty components, ready to build on. From here on, how they are used stays the same until 2.0.
 
 ### Added
 
+- Sidebar for apps: folds to icons, opens items inside items, and becomes a drawer on phones.
+- Navigation menu for websites: one panel glides between the buttons, and phones get a drawer.
+- Chart: lines, areas and bars, stacked or side by side. Read the numbers by pointer, by keyboard or as a table. Built on TanStack Charts.
+- Calendar: always open, for one day, a range or several days, with up to three months side by side.
+- Time field: type a time part by part, on a 12 or 24-hour clock.
+- Carousel: swipe, press or use the keys, with one slide or several, and it can turn by itself.
+- Tree view: folders in folders, with checkboxes if you want them.
+- Timeline: a history, or an order on its way.
+- Card, empty state, toggle, rating, keyboard key, spinner and divider.
+- `--kit-series-1` to `--kit-series-3` set the colors of a chart.
 - Data table: sort, search, choose rows and page through them. Ten thousand rows scroll smoothly, and it can leave the work to your server. Built on TanStack Table and TanStack Virtual.
 - Checkbox: `hideLabel` keeps its label for screen readers only.
 - Every component page shows how to install by hand: the packages, all the files and where they go, for npm, pnpm, yarn and bun.
@@ -18,6 +30,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Drawer: rows as wide as the drawer are no longer cut at the sides.
+- Date picker: the name of the month stays on one line on small phones.
 - Tabs: the marker shows on tabs that were out of view, and a half hidden tab slides all the way in when you pick it.
 - The command installs the packages of each component you add, not only the two that all of them share.
 

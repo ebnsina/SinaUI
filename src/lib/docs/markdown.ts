@@ -37,6 +37,7 @@ export const builtWith: [name: string, use: string][] = [
 	['@ui-sdk/svelte', 'Focus, keyboard and screen reader behavior.'],
 	['@tanstack/svelte-table', 'Sorting, searching, pages and choosing rows in the data table.'],
 	['@tanstack/svelte-virtual', 'Draws only the rows in view in a long data table.'],
+	['@tanstack/charts', 'Scales, shapes and the pointer in the chart.'],
 	['@tanstack/svelte-query', 'Loads the rows in the data table’s server example.'],
 	['@tanstack/svelte-pacer', 'Waits until you stop typing in the same example.'],
 	['@tanstack/highlight', 'Colors the code on this site.'],

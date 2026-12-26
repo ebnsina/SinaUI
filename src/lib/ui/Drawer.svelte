@@ -88,9 +88,9 @@
 		align-content: start;
 		gap: 1rem;
 		min-height: 0;
-		/* Room for focus rings, which scrolling would cut off. */
-		margin: -4px;
-		padding: 4px;
+		/* Room for focus rings and for rows as wide as the sheet, which scrolling would cut off. */
+		margin: -4px -1.25rem;
+		padding: 4px 1.25rem;
 	}
 
 	footer {

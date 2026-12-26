@@ -25,6 +25,10 @@
 	--kit-info: light-dark(#1d4ed8, #8ab4ff);
 	--kit-success: light-dark(#146c38, #62d394);
 	--kit-warning: light-dark(#8a4f00, #f2b84b);
+	/* The lines and bars of a chart, in this order. The third is faint: charts say it in words too. */
+	--kit-series-1: var(--kit-accent-edge);
+	--kit-series-2: var(--kit-control);
+	--kit-series-3: light-dark(#c4c4c4, #55555b);
 	--kit-raised: light-dark(#ffffff, #3d3d42);
 	--kit-line: light-dark(#e6e6e6, #2e2e32);
 	/* Only for empty checkboxes and switches, where the edge is all there is to see (3:1). */
@@ -97,6 +101,7 @@
 
 /* Each passes 4.5:1 with its text, and its edge 3:1 against every background here, in light and dark. */
 [data-accent] {
+	--kit-series-3: var(--kit-ink);
 	--kit-accent-active: color-mix(in srgb, var(--kit-accent) 88%, #000);
 	--kit-on-accent: #ffffff;
 	--kit-accent-fill: light-dark(

@@ -18,9 +18,12 @@
 		min-width: 0;
 	}
 
+	:global(.stage) .demo:has(> :global(:is(.kit-table, .kit-chart, .kit-nav, .cards, .app, .several, .kit-calendar-open))) {
+		max-width: none;
+	}
+
 	:global(.stage) .demo:has(> :global(.kit-table)) {
 		justify-content: start;
-		max-width: none;
 	}
 
 	/* Fields fill whatever holds them, so an example on its own needs a width. */
@@ -30,5 +33,13 @@
 
 	.demo > :global(.kit-files-field) {
 		max-width: 28rem;
+	}
+
+	.demo > :global(.kit-carousel:not(.several)) {
+		max-width: 36rem;
+	}
+
+	.demo > :global(.kit-card) {
+		max-width: 24rem;
 	}
 </style>
