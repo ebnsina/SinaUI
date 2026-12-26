@@ -6,9 +6,11 @@ import {
 	helperFile,
 	helpers,
 	needs,
-	packages,
+	packagesIn,
+	packagesOf,
 	sourceOf,
 	tokens,
+	versions,
 	type ComponentDoc
 } from './components';
 import { accents, themeExample, themeTokens } from './theming';
@@ -16,10 +18,31 @@ import { accents, themeExample, themeTokens } from './theming';
 const fence = (language: string, code: string) => '```' + language + '\n' + code + '\n```';
 const list = (rows: [string, string][]) => rows.map(([a, b]) => `- **${a}**: ${b}`).join('\n');
 
-/** The packages in their exact versions, for people who install by hand. */
-export const installCommand = `npm install -E ${Object.entries(packages)
-	.map(([name, version]) => `${name}@${version}`)
-	.join(' ')}`;
+/** Exact versions, for people who install by hand. */
+const add = (names: string[]) => `npm install -E ${names.map((name) => `${name}@${versions[name]}`).join(' ')}`;
+
+/** The styles, once in the root layout. */
+export const styleImports = `<script>
+	import '@ui-sdk/core/web.css';
+	import '#lib/ui/kit.css';
+
+	let { children } = $props();
+</script>
+
+{@render children()}`;
+
+/** Everything the code here runs on, and what for. */
+export const builtWith: [name: string, use: string][] = [
+	['@ui-sdk/core', 'The base styles and dates under every component.'],
+	['@ui-sdk/svelte', 'Focus, keyboard and screen reader behavior.'],
+	['@tanstack/svelte-table', 'Sorting, searching, pages and choosing rows in the data table.'],
+	['@tanstack/svelte-virtual', 'Draws only the rows in view in a long data table.'],
+	['@tanstack/svelte-query', 'Loads the rows in the data table’s server example.'],
+	['@tanstack/svelte-pacer', 'Waits until you stop typing in the same example.'],
+	['@tanstack/highlight', 'Colors the code on this site.'],
+	['@hugeicons/svelte', 'Shows the icons in some examples.'],
+	['@hugeicons/core-free-icons', 'The icons themselves.']
+];
 
 export const buttonExample = `<script>
 	import Button from '#lib/ui/Button.svelte';
@@ -33,7 +56,7 @@ In a Svelte 5.33 or newer project:
 
 ${fence('sh', `${brand.command} add button`)}
 
-This puts \`Button.svelte\` and every file it needs in \`src/lib/ui\`. The first time, it also adds \`kit.css\`, imports it in the root layout and installs the two packages the components run on. The code is yours from then on.
+This puts \`Button.svelte\` and every file it needs in \`src/lib/ui\`. The first time, it also adds \`kit.css\`, imports it in the root layout and installs the packages it runs on. The code is yours from then on.
 
 ${fence('svelte', buttonExample)}
 
@@ -48,13 +71,19 @@ SvelteKit 2 and older write \`$lib\` instead of \`#lib\`.
 
 1. Install the behavior layer:
 
-${fence('sh', installCommand)}
+${fence('sh', add(['@ui-sdk/core', '@ui-sdk/svelte']))}
+
+Some components need more. Their page has the full command.
 
 2. Save the tokens below as \`src/lib/ui/kit.css\`, then import both stylesheets once in your global CSS:
 
 ${fence('css', "@import '@ui-sdk/core/web.css';\n@import './lib/ui/kit.css';")}
 
 3. Copy a component's source into \`src/lib/ui\`. Copy the helpers it imports too.
+
+## Built with
+
+${list(builtWith.map(([name, use]) => [`${name} ${versions[name]}`, use]))}
 
 ## kit.css
 
@@ -85,6 +114,11 @@ ${themeTokens.map(({ title, tokens }) => `## ${title}\n\n${list(tokens)}`).join(
 const needsText = (doc: ComponentDoc) =>
 	needs(doc).length ? ` It also needs: ${needs(doc).map((name) => `\`${helperFile(name)}\``).join(', ')}.` : '';
 
+const uses = (code: string) => {
+	const names = packagesIn(code);
+	return names.length ? `Uses ${names.map((name) => `\`${name}\` ${versions[name]}`).join(', ')}.\n\n` : '';
+};
+
 export function componentMarkdown(doc: ComponentDoc) {
 	return `# ${doc.name}
 
@@ -96,10 +130,14 @@ ${doc.summary}
 
 ${fence('sh', `${brand.command} add ${doc.slug}`)}
 
+Or by hand:
+
+${fence('sh', add(packagesOf(doc)))}
+
 ## Example
 
 ${fence('svelte', exampleOf(doc.slug))}
-${(doc.examples ?? []).map(({ demo, title, text }) => `\n## ${title}\n\n${text}\n\n${fence('svelte', exampleOf(demo))}\n`).join('')}
+${(doc.examples ?? []).map(({ demo, title, text }) => `\n## ${title}\n\n${text}\n\n${uses(exampleOf(demo))}${fence('svelte', exampleOf(demo))}\n`).join('')}
 ## Props
 
 ${list(doc.props)}

@@ -46,6 +46,14 @@ test('the command adds a component with every file, the styles and the exact pac
 	expect(read('src/routes/+layout.svelte')).toBe(layout);
 });
 
+test('only the components that need TanStack install it', () => {
+	const { sinaui } = project();
+	expect(sinaui('add', 'button', '--no-install')).not.toContain('@tanstack');
+	expect(sinaui('add', 'button', 'data-table', '--no-install')).toMatch(
+		/npm install -E @ui-sdk\/core@\S+ @ui-sdk\/svelte@\S+ @tanstack\/svelte-table@\d\S+ @tanstack\/svelte-virtual@\d\S+/
+	);
+});
+
 test('the command keeps files you changed until you ask it to replace them', () => {
 	const { root, read, sinaui } = project();
 	sinaui('add', 'button', '--no-install');

@@ -80,7 +80,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			return [
 				ratio(
 					style('.kit-tab:not([data-selected])').color,
-					style('.kit-tabs-list').backgroundColor
+					style('.kit-tabs-frame').backgroundColor
 				),
 				ratio(style('.kit-tab[data-selected]').color, style('.kit-tabs-indicator').backgroundColor),
 				ratio(
@@ -389,8 +389,8 @@ test('switch and checkbox answer to Space, and the parent shows a mixed state', 
 	await expect(all).toHaveAttribute('aria-checked', 'mixed');
 	await all.focus();
 	await page.keyboard.press('Space');
-	await expect(page.getByRole('checkbox', { name: 'Algebra' })).toBeChecked();
-	await page.getByRole('checkbox', { name: 'Optics' }).click();
+	await expect(page.getByRole('checkbox', { name: 'Algebra', exact: true })).toBeChecked();
+	await page.getByRole('checkbox', { name: 'Optics', exact: true }).click();
 	await expect(all).toHaveAttribute('aria-checked', 'mixed');
 });
 
@@ -710,7 +710,7 @@ test('checkbox draws its mark in, fades it out, and lines up with the first line
 	page
 }) => {
 	await page.goto('/docs/checkbox');
-	const box = page.getByRole('checkbox', { name: 'Optics' });
+	const box = page.getByRole('checkbox', { name: 'Optics', exact: true });
 	const check = box.locator('svg').first();
 	await expect(check).toHaveCSS('opacity', '1');
 	const seen = check.evaluate(
@@ -1193,11 +1193,12 @@ test('a compact select is only as wide as its choice', async ({ page }) => {
 	expect(box.width - words.width).toBeLessThan(54);
 });
 
-test('every helper a component needs is on the install page', async ({ page }) => {
+test('every file a component needs is in its By hand steps', async ({ page }) => {
 	await page.goto('/docs/drawer');
-	await page.getByRole('link', { name: 'reachable.ts' }).click();
-	await expect(page).toHaveURL(/install#reachable$/);
-	await expect(page.locator('#reachable')).toBeInViewport();
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.getByRole('tab', { name: 'By hand' }).click();
+	await page.getByRole('tab', { name: 'reachable.ts' }).click();
+	await expect(page.getByRole('region', { name: 'reachable.ts' })).toContainText('export function reachable');
 });
 
 test('the palette marks what matched, shows its keys and runs them', async ({ page }) => {

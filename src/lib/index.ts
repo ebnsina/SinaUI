@@ -14,6 +14,7 @@ export { default as CommandPalette } from './ui/CommandPalette.svelte';
 export { default as ConfirmDialog } from './ui/ConfirmDialog.svelte';
 export { default as ConfirmMorph } from './ui/ConfirmMorph.svelte';
 export { default as CopyButton } from './ui/CopyButton.svelte';
+export { default as DataTable } from './ui/DataTable.svelte';
 export { default as DatePicker } from './ui/DatePicker.svelte';
 export { default as Dialog } from './ui/Dialog.svelte';
 export { default as Drawer } from './ui/Drawer.svelte';

@@ -3,6 +3,8 @@
 
 	type Props = {
 		label: string;
+		/** Keeps the label for screen readers only, like in a table. */
+		hideLabel?: boolean;
 		checked?: boolean | 'indeterminate';
 		disabled?: boolean;
 		required?: boolean;
@@ -11,6 +13,7 @@
 
 	let {
 		label,
+		hideLabel = false,
 		checked = $bindable(false),
 		disabled = false,
 		required = false,
@@ -39,11 +42,12 @@
 			{/each}
 		</CheckboxIndicator>
 	</Checkbox>
-	{label}
+	<span class={{ spoken: hideLabel }}>{label}</span>
 </label>
 
 <style>
 	label {
+		position: relative;
 		display: inline-flex;
 		/* Level with the first line when the label wraps. */
 		align-items: start;
@@ -53,6 +57,15 @@
 		touch-action: manipulation;
 		-webkit-tap-highlight-color: transparent;
 		cursor: pointer;
+	}
+
+	.spoken {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	/* Drawn from left to right. Going away, it fades with the box and only then rolls back. */

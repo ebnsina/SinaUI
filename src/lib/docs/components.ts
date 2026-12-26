@@ -1,4 +1,4 @@
-import { dependencies } from '../../../package.json';
+import { dependencies, devDependencies } from '../../../package.json';
 
 type Row = [name: string, meaning: string];
 
@@ -1025,6 +1025,57 @@ export const components: ComponentDoc[] = [
 		]
 	},
 	{
+		slug: 'data-table',
+		file: 'DataTable',
+		name: 'Data table',
+		group: 'Content',
+		summary: 'Rows to sort, search, choose and page through, from five to many thousands.',
+		motion: 'Click a heading and every row travels to its new place while the arrow turns. The count rolls as you choose.',
+		pattern: apg('table'),
+		examples: [
+			{
+				demo: 'data-table-pages',
+				title: 'Search and pages',
+				text: 'Pass what people typed as search. It finds accents without typing them, and you decide what an empty result says.'
+			},
+			{
+				demo: 'data-table-long',
+				title: 'Very long',
+				text: 'Ten thousand rows. Give it a height and TanStack Virtual draws only the ones in view.'
+			},
+			{
+				demo: 'data-table-server',
+				title: 'From a server',
+				text: 'Give it a total, and your server does the sorting, searching and paging. TanStack Query loads and remembers the pages. TanStack Pacer waits until you stop typing.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes through the headings, checkboxes and pages'],
+			['Enter, Space', 'Sorts by the heading, or ticks the checkbox'],
+			['Up, Down', 'Moves between the checkboxes'],
+			['Shift with a click', 'Ticks every row since the last one'],
+			['Arrow keys', 'Scroll the table when it is taller or wider than its space']
+		],
+		props: [
+			['label', 'Names the table for screen readers.'],
+			['columns', 'A list of { key, label }. Optional: value (what to sort and show), cell (a snippet), number, sortable, width.'],
+			['rows', 'Your data, a list of objects.'],
+			['rowKey', 'The field that tells rows apart.'],
+			['sort', 'Bindable. { key, direction }, with "asc" or "desc".'],
+			['search', 'Shows only the rows that contain this text.'],
+			['selectable', 'Adds a checkbox to every row.'],
+			['selected', 'Bindable. The rowKey of every chosen row, as text.'],
+			['pageSize', 'Splits the rows into pages.'],
+			['page', 'Bindable. Starts at 1.'],
+			['height', 'Any CSS height. The rows scroll under the headings, and only those in view are drawn.'],
+			['total', 'How many rows your server has. Sorting, searching and paging are then up to the server.'],
+			['loading', 'Shows placeholders, or dims the rows that are already there.'],
+			['empty', 'Text or a snippet for when there are no rows.'],
+			['summary', 'The line under the table, from (total, selected).'],
+			['selectLabel, selectAllLabel, clearLabel', 'The other words, for your language.']
+		]
+	},
+	{
 		slug: 'pagination',
 		file: 'Pagination',
 		name: 'Pagination',
@@ -1094,7 +1145,8 @@ export const components: ComponentDoc[] = [
 		examples: [
 			{ demo: 'badge-outline', title: 'Outline', text: 'The quietest look, for several in a row.' },
 			{ demo: 'badge-solid', title: 'Solid', text: 'For the one that matters.' },
-			{ demo: 'badge-status', title: 'Status', text: 'A tone adds its icon, so nobody has to rely on color.' },
+			{ demo: 'badge-primary', title: 'Primary', text: 'The only one in your accent color.' },
+			{ demo: 'badge-status', title: 'Status', text: 'Each kind of news has its own color, the same in every theme, and its icon, so nobody has to rely on color.' },
 			{ demo: 'badge-dot', title: 'Dot', text: 'A live dot pulses while something is going on.' },
 			{ demo: 'badge-count', title: 'Count', text: 'A higher number comes from below, a lower one from above.' },
 			{ demo: 'badge-icon', title: 'With an icon or picture', text: 'Put your own in the icon snippet.' },
@@ -1106,7 +1158,7 @@ export const components: ComponentDoc[] = [
 			['label', 'The words or the number.'],
 			['variant', '"soft" by default, or "outline" or "solid".'],
 			['size', '"medium" by default, or "small".'],
-			['tone', 'Optional. "info", "success", "warning" or "error" adds an icon.'],
+			['tone', 'Sets the color. "primary" is your accent. "info", "success", "warning" and "error" also bring an icon, unless you give a dot or your own. Neutral by default.'],
 			['dot', 'Optional. "still", or "live" for one that pulses.'],
 			['icon', 'Optional. Your own icon or a small picture before the label.'],
 			['onremove', 'Optional. Adds a cross. Take the badge out of your list here.'],
@@ -1215,10 +1267,26 @@ export const helpers = [
 	{ name: 'glide', text: 'Moves the highlight in the button group, menu, select and command palette.' },
 	{ name: 'DitherFill.svelte', text: 'The dots that fill a row in the file drop while it uploads.' },
 	{ name: 'FieldMessage.svelte', text: 'The hint and error under every field.' },
-	{ name: 'RollingNumber.svelte', text: 'Rolls the digits in the number field and the text area count.' },
-	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer.' },
+	{ name: 'RollingNumber.svelte', text: 'Rolls the digits in the number field and the counts under the text area and data table.' },
+	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer, and wide tables.' },
 	{ name: 'GlidingHeight.svelte', text: 'Lets the page below tabs, steps and chips glide when they get taller or shorter.' }
 ].map((helper) => ({ ...helper, source: read(sources, `../ui/${helperFile(helper.name)}`) }));
 
-/** What the components run on, in the exact versions they are tested with. */
-export const packages = dependencies;
+/** The exact version of every package the components and examples are tested with. */
+export const versions: Record<string, string> = Object.fromEntries(
+	Object.entries({ ...devDependencies, ...dependencies }).map(([name, version]) => [name, version.replace('^', '')])
+);
+/** The packages some code imports, like "@tanstack/svelte-table". */
+export const packagesIn = (code: string) =>
+	[...new Set([...code.matchAll(/from '(@[\w-]+\/[\w-]+)/g)].map((match) => match[1]))].filter((name) => versions[name]);
+
+/** Everything to copy for a component: its file, the ones it imports and the styles. */
+export const filesOf = (doc: ComponentDoc) => [
+	{ name: `${doc.file}.svelte`, content: sourceOf(doc) },
+	...needs(doc).map((name) => ({ name: helperFile(name), content: read(sources, `../ui/${helperFile(name)}`) })),
+	{ name: 'kit.css', content: tokens }
+];
+/** What those files run on. The styles build on the core package. */
+export const packagesOf = (doc: ComponentDoc) => [
+	...new Set(['@ui-sdk/core', '@ui-sdk/svelte', ...filesOf(doc).flatMap(({ content }) => packagesIn(content))])
+];

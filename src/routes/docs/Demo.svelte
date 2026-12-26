@@ -18,6 +18,11 @@
 		min-width: 0;
 	}
 
+	:global(.stage) .demo:has(> :global(.kit-table)) {
+		justify-content: start;
+		max-width: none;
+	}
+
 	/* Fields fill whatever holds them, so an example on its own needs a width. */
 	.demo > :global(:is(.field, .kit-field, .kit-progress)) {
 		max-width: 22rem;

@@ -25,7 +25,7 @@
 		Set only what you want to change. <code>light-dark()</code> takes the light color first, then the dark
 		one.
 	</p>
-	<Code label="theme example" code={themeExample} />
+	<Code lang="css" label="theme example" code={themeExample} />
 	<p>
 		The theme follows the system. To force one, put <code>data-theme="light"</code> or
 		<code>data-theme="dark"</code> on the <code>html</code> element.
@@ -40,7 +40,7 @@
 		switches take the full color. What is current or chosen, like the open page, tags and avatars, takes
 		a soft tint of it.
 	</p>
-	<Code label="accent example" code={'<html lang="en" data-accent="blue">'} />
+	<Code lang="html" label="accent example" code={'<html lang="en" data-accent="blue">'} />
 </section>
 
 <section>

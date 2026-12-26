@@ -4,7 +4,7 @@ Accessible Svelte 5 components that feel finished, for people who want to own th
 
 **[See every component live](https://ebnsina.github.io/SinaUI/)**
 
-Early preview: 44 components.
+Early preview: 45 components.
 
 ## Features
 
