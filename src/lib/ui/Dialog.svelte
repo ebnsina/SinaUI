@@ -22,6 +22,8 @@
 		actions?: Snippet;
 		/** Asks a question that needs an answer: no close button, and pressing outside does nothing. */
 		alert?: boolean;
+		/** Room for a longer form, with fields side by side. */
+		wide?: boolean;
 	};
 
 	let {
@@ -31,7 +33,8 @@
 		open = $bindable(false),
 		children,
 		actions,
-		alert = false
+		alert = false,
+		wide = false
 	}: Props = $props();
 
 	/** Both take the same parts inside. */
@@ -41,7 +44,7 @@
 <Root bind:open>
 	<DialogTrigger class="kit-button">{trigger}</DialogTrigger>
 	<DialogBackdrop class="kit-dialog-backdrop" />
-	<DialogContent class="kit-dialog">
+	<DialogContent class={wide ? 'kit-dialog wide' : 'kit-dialog'}>
 		<header>
 			<DialogTitle class="kit-dialog-title">{title}</DialogTitle>
 			{#if description}
@@ -116,6 +119,10 @@
 				opacity var(--kit-base) var(--kit-ease),
 				translate var(--kit-settle) var(--kit-spring),
 				scale var(--kit-settle) var(--kit-spring);
+		}
+
+		.kit-dialog.wide {
+			width: min(42rem, calc(100vw - 2rem));
 		}
 
 		.kit-dialog:is([data-starting-style], [data-ending-style]) {

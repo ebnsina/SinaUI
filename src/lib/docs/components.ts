@@ -205,6 +205,11 @@ export const components: ComponentDoc[] = [
 				title: 'Shortcuts',
 				text: 'Shown the way each system writes them. Your app handles the keys.'
 			},
+			{
+				demo: 'menu-choices',
+				title: 'A setting inside',
+				text: 'A row of icons to pick one from. The menu stays open, so people see what it does.'
+			},
 			{ demo: 'menu-icon', title: 'Icon only', text: 'For the end of a row or a card.' },
 			{
 				demo: 'menu-area',
@@ -220,13 +225,13 @@ export const components: ComponentDoc[] = [
 		],
 		props: [
 			['label', 'The button’s text. Names the menu for screen readers.'],
-			['items', 'A list of { value, label, icon?, shortcut?, disabled?, separated? }.'],
+			['items', 'A list of { value, label, icon?, shortcut?, disabled?, separated? }. For a setting, add choices, a list of { value, label, icon }, and chosen.'],
 			['onaction', 'Receives the chosen value.'],
 			['icon', 'A snippet, shown before the label.'],
 			['trigger', 'A snippet to show in the button instead of the label and arrow.'],
 			['area', 'A snippet to right-click or press and hold, instead of a button.'],
 			['align', 'start, center or end of the button. Start by default.'],
-			['class', 'Button looks and sizes, like solid, ghost, small or square.']
+			['class', 'Button looks and sizes, like solid, ghost, small, square or wide.']
 		]
 	},
 	{
@@ -810,7 +815,8 @@ export const components: ComponentDoc[] = [
 			['description', 'Optional. Read out after the title.'],
 			['open', 'Bindable.'],
 			['actions', 'A snippet for the buttons at the bottom right.'],
-			['alert', 'For a question that needs an answer. ConfirmDialog uses it.']
+			['alert', 'For a question that needs an answer. ConfirmDialog uses it.'],
+			['wide', 'More room, for a longer form with fields side by side.']
 		]
 	},
 	{
@@ -1341,6 +1347,7 @@ export const components: ComponentDoc[] = [
 		motion: 'As a link, the picture leans in a little and the card gives when pressed.',
 		examples: [
 			{ demo: 'card-link', title: 'As a link', text: 'The whole card answers, and screen readers hear one link with a short name.' },
+			{ demo: 'card-icon', title: 'With an icon', text: 'A logo or an icon before the title.' },
 			{ demo: 'card-row', title: 'In a row', text: 'Same height, buttons on one line, however long the text is.' }
 		],
 		keys: [
@@ -1352,6 +1359,7 @@ export const components: ComponentDoc[] = [
 			['level', 'The heading level, 2 to 4. 3 by default.'],
 			['href', 'Makes the whole card one link.'],
 			['media', 'Optional. A picture that runs to the edges.'],
+			['icon', 'Optional. A logo or an icon before the title.'],
 			['aside', 'Optional. A badge or a menu across from the title.'],
 			['children', 'Anything else.'],
 			['actions', 'Optional. Buttons at the bottom right.']
@@ -1528,7 +1536,7 @@ export const components: ComponentDoc[] = [
 			['collapsed', 'Bindable. Leaves only the icons. Save it if you want it to stay.'],
 			['header, footer', 'Optional. Snippets above and below the list. They get whether it is folded.'],
 			['collapseLabel, expandLabel, menuLabel', 'What the buttons are called.'],
-			['hideCollapseLabel', 'Shows only the icon on the button that folds it. The label still names it.'],
+			['hideCollapseLabel', 'Shows only the icon on the button that folds it, on the same row as the footer. The label still names it.'],
 			['children', 'The page itself.']
 		]
 	},
