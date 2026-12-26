@@ -204,7 +204,7 @@
 	}
 
 	.down {
-		border-color: var(--kit-accent);
+		border-color: var(--kit-accent-edge);
 		background: var(--kit-accent);
 		color: var(--kit-on-accent);
 	}

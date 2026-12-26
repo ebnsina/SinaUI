@@ -291,7 +291,7 @@
 		width: 14px;
 		height: 14px;
 		border: 2px solid var(--kit-control);
-		border-top-color: var(--kit-accent);
+		border-top-color: var(--kit-accent-edge);
 		border-radius: 50%;
 		animation: spin 700ms linear infinite;
 	}

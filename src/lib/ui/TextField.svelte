@@ -3,7 +3,6 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { Field, FieldLabel } from '@ui-sdk/svelte/field';
 	import { Input } from '@ui-sdk/svelte/input';
-	import { Textarea } from '@ui-sdk/svelte/textarea';
 	import FieldMessage from './FieldMessage.svelte';
 
 	type Props = {
@@ -16,8 +15,6 @@
 		type?: 'text' | 'email' | 'url' | 'tel' | 'search';
 		/** Sits before the text. */
 		icon?: Snippet;
-		/** Several lines. Grows with what is written. */
-		multiline?: boolean;
 		/** The most characters. Shows a count. */
 		maxlength?: number;
 		placeholder?: string;
@@ -34,7 +31,6 @@
 		error,
 		type = 'text',
 		icon,
-		multiline = false,
 		maxlength,
 		disabled = false,
 		...rest
@@ -55,11 +51,7 @@
 		onclick={(event) => event.currentTarget.querySelector<HTMLElement>('.kit-bare')?.focus()}
 	>
 		{#if icon}<span class="icon" aria-hidden="true">{@render icon()}</span>{/if}
-		{#if multiline}
-			<Textarea bind:value class="kit-bare kit-text-area" {maxlength} {...rest} />
-		{:else}
-			<Input bind:value {type} class="kit-bare" {maxlength} {...rest} />
-		{/if}
+		<Input bind:value {type} class="kit-bare" {maxlength} {...rest} />
 	</div>
 	<FieldMessage {hint} {error} />
 </Field>
@@ -81,22 +73,5 @@
 		display: grid;
 		flex: none;
 		color: var(--kit-ink-muted);
-	}
-
-	/* Older browsers get the drag corner instead of growing by itself. */
-	:global(.kit-box > .kit-text-area) {
-		height: auto;
-		min-height: 6rem;
-		max-height: 16rem;
-		padding: 0.625rem 0;
-		line-height: 1.5;
-		resize: vertical;
-	}
-
-	@supports (field-sizing: content) {
-		:global(.kit-box > .kit-text-area) {
-			field-sizing: content;
-			resize: none;
-		}
 	}
 </style>

@@ -66,3 +66,7 @@
 - Errors are red in every theme: the message, the field and its focus ring, failed steps, uploads, toasts, badges and alerts. Set it with `--kit-danger`.
 - Colors: seven ready accents (blue, violet, pink, orange, emerald, sky and lime) through `data-accent`, or your own through `--kit-accent`. It reaches everything that is on, current or chosen, from buttons to the open page, avatars and tags. Pick one in the Theme menu. Black is still the default.
 - File drop: progress fills the whole row instead of a thin line at the bottom.
+- Text area: glides as it grows, rolls its count, keeps text that is too long instead of cutting it, and has room for buttons. It replaces `multiline` on the text field.
+- Lime is a real lime with dark text, not olive. `--kit-accent-edge` keeps thin parts and the focus ring visible with a light accent.
+- Hold button: its words no longer jump just after the press.
+- File drop: twinkling dots in the theme's colors fill the row as a file uploads.

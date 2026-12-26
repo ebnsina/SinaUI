@@ -138,7 +138,7 @@
 	}
 
 	label:has(:checked) {
-		box-shadow: inset 0 0 0 2px var(--kit-accent);
+		box-shadow: inset 0 0 0 2px var(--kit-accent-edge);
 	}
 
 	label:has(:focus-visible) {

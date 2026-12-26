@@ -83,7 +83,7 @@
 			width: 100% !important;
 			height: 100%;
 			border-radius: inherit;
-			background: var(--kit-accent);
+			background: var(--kit-accent-edge);
 			translate: calc(var(--progress-value) - 100%);
 			transition: translate var(--kit-slow) var(--kit-ease);
 		}

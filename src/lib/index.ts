@@ -38,6 +38,7 @@ export { default as Stepper } from './ui/Stepper.svelte';
 export { default as Switch } from './ui/Switch.svelte';
 export { default as Tabs } from './ui/Tabs.svelte';
 export { default as TagField } from './ui/TagField.svelte';
+export { default as TextArea } from './ui/TextArea.svelte';
 export { default as TextField } from './ui/TextField.svelte';
 export { default as ToastStack } from './ui/ToastStack.svelte';
 export { default as Tooltip } from './ui/Tooltip.svelte';

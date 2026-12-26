@@ -298,7 +298,7 @@ export const components: ComponentDoc[] = [
 		file: 'TextField',
 		name: 'Text field',
 		group: 'Inputs',
-		summary: 'One line of text or many, with help and errors in the right place.',
+		summary: 'One line of text, with help and errors in the right place.',
 		motion: 'An error rises into the line where the hint was, so nothing below moves.',
 		examples: [
 			{
@@ -306,7 +306,6 @@ export const components: ComponentDoc[] = [
 				title: 'With an error',
 				text: 'The browser’s own checks show here on submit. Pass your own message for the rest.'
 			},
-			{ demo: 'text-field-long', title: 'Several lines', text: 'Grows with the text and counts it.' },
 			{ demo: 'text-field-icon', title: 'With an icon', text: 'Any icon can sit before the text.' }
 		],
 		keys: [['Tab', 'Goes to the field. Its hint and error are read out with it']],
@@ -316,9 +315,44 @@ export const components: ComponentDoc[] = [
 			['hint, error', 'Optional. A line of help, and your own error message.'],
 			['type', '"text" by default, or "email", "url", "tel" or "search".'],
 			['icon', 'Optional. Sits before the text.'],
-			['multiline', 'Lets people write several lines.'],
 			['maxlength', 'The most characters. Shows a count.'],
 			['placeholder, name, autocomplete, required, disabled', 'Optional.']
+		]
+	},
+	{
+		slug: 'text-area',
+		file: 'TextArea',
+		name: 'Text area',
+		group: 'Inputs',
+		summary: 'Room for several lines. It grows with the text, and never cuts what people paste.',
+		motion: 'The box glides taller or shorter with the text, and only the digits that change roll.',
+		examples: [
+			{
+				demo: 'text-area-limit',
+				title: 'Past the limit',
+				text: 'Nothing is cut. The count and the box turn red, and the form waits until the text fits.'
+			},
+			{
+				demo: 'text-area-actions',
+				title: 'With buttons',
+				text: 'Buttons sit inside the box. A shortcut sends the form, and the box glides back once it is empty.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes to the field, then to the buttons in it'],
+			['Enter', 'Starts a new line'],
+			['Ctrl or ⌘ Enter', 'Sends the form it is in']
+		],
+		props: [
+			['label', 'The visible label.'],
+			['value', 'Bindable.'],
+			['hint, error', 'Optional. A line of help, and your own error message.'],
+			['limit', 'The most characters. Shows a count, and holds back the form while the text is too long.'],
+			['limitError', 'What it says past the limit.'],
+			['leftLabel', 'What screen readers hear near the limit, from the number left.'],
+			['rows, maxRows', 'How many lines it shows when empty, and before it scrolls. 3 and 10 by default.'],
+			['actions', 'Optional. Buttons inside the box, under the text.'],
+			['placeholder, name, required, disabled', 'Optional.']
 		]
 	},
 	{
@@ -560,7 +594,7 @@ export const components: ComponentDoc[] = [
 		name: 'File drop',
 		group: 'Inputs',
 		summary: 'Drop files, paste them or choose them.',
-		motion: 'The papers fan out as you come near. Each file slides in, its row fills as it uploads, and a check draws itself at the end.',
+		motion: 'The papers fan out as you come near. Each file slides in, dots fill its row as it uploads, and a check draws itself at the end.',
 		examples: [
 			{
 				demo: 'file-drop-form',
@@ -1172,7 +1206,9 @@ export const helperFile = (name: string) => (name.includes('.') ? name : `${name
 /** Small files that several components import. */
 export const helpers = [
 	{ name: 'glide', text: 'Moves the highlight in the button group, menu, select and command palette.' },
+	{ name: 'DitherFill.svelte', text: 'The dots that fill a row in the file drop while it uploads.' },
 	{ name: 'FieldMessage.svelte', text: 'The hint and error under every field.' },
+	{ name: 'RollingNumber.svelte', text: 'Rolls the digits in the number field and the text area count.' },
 	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer.' },
 	{ name: 'GlidingHeight.svelte', text: 'Lets the page below tabs, steps and chips glide when they get taller or shorter.' }
 ].map((helper) => ({ ...helper, source: read(sources, `../ui/${helperFile(helper.name)}`) }));

@@ -66,10 +66,10 @@
 		box-sizing: border-box;
 		width: var(--dot);
 		height: var(--dot);
-		border: 2px solid var(--kit-accent);
+		border: 2px solid var(--kit-accent-edge);
 		border-radius: 50%;
 		box-shadow: 0 0 0 2px var(--kit-bg);
-		background: var(--kit-accent);
+		background: var(--kit-accent-edge);
 		transition:
 			background-color var(--kit-base) var(--kit-ease),
 			border-color var(--kit-base) var(--kit-ease);

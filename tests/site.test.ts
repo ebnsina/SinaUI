@@ -32,7 +32,7 @@ test('every component file has a demo, a page and a Markdown twin', async ({ req
 	// These two are parts of other components, listed with the helpers on the install page.
 	const components = readdirSync('src/lib/ui').filter(
 		(file) =>
-			file.endsWith('.svelte') && !['FieldMessage.svelte', 'GlidingHeight.svelte'].includes(file)
+			file.endsWith('.svelte') && !['DitherFill.svelte', 'FieldMessage.svelte', 'GlidingHeight.svelte', 'RollingNumber.svelte'].includes(file)
 	);
 	expect(slugs).toHaveLength(components.length);
 	expect(demos.toSorted()).toEqual([...slugs, ...found('demo')].toSorted());
@@ -106,7 +106,7 @@ for (const colorScheme of ['light', 'dark'] as const)
 						),
 						...['--kit-surface', '--kit-bg', '--kit-fill'].map((back) => contrast('--kit-danger', back))
 					],
-					edge: ['--kit-bg', '--kit-surface', '--kit-fill'].map((back) => contrast('--kit-accent', back))
+					edge: ['--kit-bg', '--kit-surface', '--kit-fill'].map((back) => contrast('--kit-accent-edge', back))
 				};
 			}, accent);
 			expect(Math.min(...ratios.text), `${accent} text`).toBeGreaterThanOrEqual(4.5);
