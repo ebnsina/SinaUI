@@ -9,7 +9,7 @@ The first version, for trying out.
 ### Added
 
 - 44 components for Svelte 5: actions, inputs, layers and content.
-- `npx sinaui add button` puts a component in your project with every file, style and package it needs. `list`, `init`, `--all`, `--overwrite` and `--dir` too.
+- `npx sinaui-cli add button` puts a component in your project with every file, style and package it needs. `list`, `init`, `--all`, `--overwrite` and `--dir` too.
 - Light and dark themes, seven ready accent colors, and one setting for corners. Everything is set in `kit.css`.
 - Springy movement in plain CSS. It goes away for people who ask for less motion.
 - Keyboard and screen reader support that follows the WAI-ARIA patterns, and 44px targets for fingers.

@@ -20,7 +20,7 @@
 <section>
 	<h2 id="command">Add a component</h2>
 	<p>Run this in your project. You need Svelte 5.33 or newer.</p>
-	<Code label="install command" code="npx {brand.slug} add button" />
+	<Code label="install command" code="{brand.command} add button" />
 	<p>
 		It puts <code>Button.svelte</code> and every file it needs in <code>src/lib/ui</code>. The first
 		time, it also adds the stylesheet, imports it in your root layout and installs the two packages
@@ -33,9 +33,9 @@
 <section>
 	<h2 id="options">More commands</h2>
 	<ul>
-		<li><code>npx {brand.slug} list</code> shows every component.</li>
-		<li><code>npx {brand.slug} add --all</code> adds them all.</li>
-		<li><code>npx {brand.slug} init</code> adds only the stylesheet and the packages.</li>
+		<li><code>{brand.command} list</code> shows every component.</li>
+		<li><code>{brand.command} add --all</code> adds them all.</li>
+		<li><code>{brand.command} init</code> adds only the stylesheet and the packages.</li>
 		<li>
 			<code>--overwrite</code> replaces files you already have with the latest version. Without it,
 			the ones you changed are kept.

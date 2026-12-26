@@ -90,7 +90,7 @@
 	<h2 id="closing">Start with <span>one component</span></h2>
 	<p class="lede">One command adds it to your project, with everything it needs.</p>
 	<div class="command">
-		<Code label="install command" code="npx {brand.slug} add button" />
+		<Code label="install command" code="{brand.command} add button" />
 	</div>
 	<div class="actions">
 		<a class="kit-button solid" href={link('/docs')}>Browse components</a>

@@ -31,7 +31,7 @@ export const installMarkdown = `# Install
 
 In a Svelte 5.33 or newer project:
 
-${fence('sh', `npx ${brand.slug} add button`)}
+${fence('sh', `${brand.command} add button`)}
 
 This puts \`Button.svelte\` and every file it needs in \`src/lib/ui\`. The first time, it also adds \`kit.css\`, imports it in the root layout and installs the two packages the components run on. The code is yours from then on.
 
@@ -39,7 +39,7 @@ ${fence('svelte', buttonExample)}
 
 SvelteKit 2 and older write \`$lib\` instead of \`#lib\`.
 
-- \`npx ${brand.slug} list\` shows every component. \`add --all\` adds them all, and \`init\` only the styles and packages.
+- \`${brand.command} list\` shows every component. \`add --all\` adds them all, and \`init\` only the styles and packages.
 - Files you changed are kept. \`--overwrite\` replaces them with the latest version.
 - \`--dir <path>\` puts the files somewhere else.
 - Some examples use icons: \`npm install @hugeicons/svelte @hugeicons/core-free-icons\`.
@@ -94,7 +94,7 @@ ${doc.summary}
 
 ## Install
 
-${fence('sh', `npx ${brand.slug} add ${doc.slug}`)}
+${fence('sh', `${brand.command} add ${doc.slug}`)}
 
 ## Example
 
@@ -145,7 +145,7 @@ description: Add and use ${brand.name} components in a Svelte 5 app. Use when a 
 
 # ${brand.name}
 
-1. Run \`npx ${brand.slug} add <component>\` in the project, like \`npx ${brand.slug} add button dialog\`. It adds every file and package it needs, and the styles the first time. \`npx ${brand.slug} list\` shows the names.
+1. Run \`${brand.command} add <component>\` in the project, like \`${brand.command} add button dialog\`. It adds every file and package it needs, and the styles the first time. \`${brand.command} list\` shows the names.
 2. Read ${brand.site}/docs/<component>.md for each one. It has the props and an example.
 3. Import from \`#lib/ui/<File>.svelte\`, or \`$lib/ui/<File>.svelte\` in SvelteKit 2 and older.
 

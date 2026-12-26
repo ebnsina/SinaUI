@@ -516,7 +516,8 @@ test('the bar at the edge of the window springs to the page you open', async ({ 
 });
 
 test('the changelog page shows every version, the newest being the one people install', async ({ page }) => {
-	const { version } = JSON.parse(readFileSync('cli/package.json', 'utf8'));
+	const { name, version } = JSON.parse(readFileSync('cli/package.json', 'utf8'));
+	expect(brand.command).toBe(`npx ${name}`);
 	const written = [...readFileSync('CHANGELOG.md', 'utf8').matchAll(/^## \[(.+?)\]/gm)].map((match) => match[1]);
 	expect(written.find((name) => name !== 'Unreleased')).toBe(version);
 	await page.goto('/docs/changelog');

@@ -1,10 +1,10 @@
 {
-	"name": "sinaui",
+	"name": "sinaui-cli",
 	"version": "0.1.0",
 	"description": "Add accessible Svelte 5 components from Sina UI to your project. You own the code.",
 	"type": "module",
 	"bin": {
-		"sinaui": "index.js"
+		"sinaui-cli": "index.js"
 	},
 	"files": [
 		"index.js"
@@ -27,5 +27,6 @@
 		"url": "git+https://github.com/ebnsina/SinaUI.git",
 		"directory": "cli"
 	},
-	"bugs": "https://github.com/ebnsina/SinaUI/issues"
+	"bugs": "https://github.com/ebnsina/SinaUI/issues",
+	"license": "MIT"
 }

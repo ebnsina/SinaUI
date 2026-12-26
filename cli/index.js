@@ -11,10 +11,10 @@ const REGISTRY = process.env.SINAUI_REGISTRY || SITE;
 
 const HELP = `Sina UI
 
-  npx sinaui add <name...>   Add components, like: add button dialog
-  npx sinaui add --all       Add everything
-  npx sinaui list            Show what can be added
-  npx sinaui init            Add only the stylesheet and the packages
+  npx sinaui-cli add <name...>   Add components, like: add button dialog
+  npx sinaui-cli add --all       Add everything
+  npx sinaui-cli list            Show what can be added
+  npx sinaui-cli init            Add only the stylesheet and the packages
 
 Options
   --overwrite      Replace files you already have. Without it, yours are kept
@@ -35,7 +35,7 @@ async function get(name) {
 		throw new Error(`Couldn't reach ${new URL(REGISTRY).host}. Check your connection and try again.`);
 	}
 	if (response.status === 404)
-		throw new Error(`There is no component called "${name}". To see them all: npx sinaui list`);
+		throw new Error(`There is no component called "${name}". To see them all: npx sinaui-cli list`);
 	if (!response.ok) throw new Error(`The Sina UI site has a problem (${response.status}). Try again in a minute.`);
 	return response.json();
 }
@@ -115,7 +115,7 @@ async function main() {
 	if (command === 'list') return console.log((await get('index')).items.join('\n'));
 	if (command !== 'add' && command !== 'init') throw new Error(`There is no "${command}" command.\n\n${HELP}`);
 	if (command === 'add' && !names.length && !options.all)
-		throw new Error('Name at least one component, like: npx sinaui add button');
+		throw new Error('Name at least one component, like: npx sinaui-cli add button');
 	if (!existsSync('package.json') || !existsSync('src'))
 		throw new Error("Run this in your Svelte project's folder, the one with package.json and src.");
 

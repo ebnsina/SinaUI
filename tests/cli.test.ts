@@ -61,7 +61,7 @@ test('the command keeps files you changed until you ask it to replace them', () 
 
 test('a wrong name changes nothing and says how to see the right ones', () => {
 	const { root, sinaui } = project();
-	expect(() => sinaui('add', 'button', 'buton')).toThrow(/no component called "buton"[\s\S]*npx sinaui list/);
+	expect(() => sinaui('add', 'button', 'buton')).toThrow(/no component called "buton"[\s\S]*npx sinaui-cli list/);
 	expect(readdirSync(join(root, 'src'))).toEqual(['routes']);
 });
 

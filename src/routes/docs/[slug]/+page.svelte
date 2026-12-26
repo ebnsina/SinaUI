@@ -46,7 +46,7 @@
 
 	<section>
 		<h2 id="install">Install</h2>
-		<Code label="install command" code="npx {brand.slug} add {doc.slug}" />
+		<Code label="install command" code="{brand.command} add {doc.slug}" />
 	</section>
 
 	<section>
