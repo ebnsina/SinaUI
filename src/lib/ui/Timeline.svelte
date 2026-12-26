@@ -118,6 +118,12 @@
 		scale: 1 1;
 	}
 
+	/* The dot and the hidden check share one place, or the check pushes the dot up. */
+	.mark::before,
+	.mark > svg {
+		grid-area: 1 / 1;
+	}
+
 	/* A dot for a plain event. With a status it grows into a circle that holds the check. */
 	.mark {
 		position: relative;
