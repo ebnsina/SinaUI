@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { brand } from '#lib/brand.ts';
 	import { components, exampleOf, helperFile, needs, sourceOf } from '#lib/docs/components.ts';
 	import Code from '#lib/site/Code.svelte';
 	import Head from '#lib/site/Head.svelte';
@@ -44,6 +45,11 @@
 	</section>
 
 	<section>
+		<h2 id="install">Install</h2>
+		<Code label="install command" code="{brand.command} add {doc.slug}" />
+	</section>
+
+	<section>
 		<h2 id="example">Example</h2>
 		<Code label="example" code={exampleOf(doc.slug)} />
 	</section>
@@ -70,7 +76,7 @@
 <section>
 	<h2 id="source">Source</h2>
 	<p>
-		Save it as <code>src/lib/ui/{doc.file}.svelte</code>.
+		To add it by hand, save it as <code>src/lib/ui/{doc.file}.svelte</code>.
 		{#if needs(doc).length}
 			It also needs
 			{#each needs(doc) as name, i (name)}

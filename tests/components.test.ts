@@ -475,26 +475,33 @@ test('the search list starts right under the field, with no empty gap', async ({
 });
 
 test('a click visibly moves each component, and its keyboard twin stays still', async ({ page }) => {
-	// Everything that moves, by class, from the click until half a second later.
+	// Everything that moves, by class, from before the click until half a second after it, however long it takes.
 	const moved = (act: () => Promise<void>) =>
 		page
 			.evaluate(() => {
 				const seen = new Set<string>();
-				(window as unknown as { seen: Set<string> }).seen = seen;
-				const until = performance.now() + 700;
+				const shared = window as unknown as { seen?: Set<string> };
+				shared.seen = seen;
 				const look = () => {
 					for (const animation of document.getAnimations()) {
 						const effect = animation.effect as KeyframeEffect;
 						if (effect.getKeyframes().some((frame) => 'translate' in frame || 'clipPath' in frame))
 							seen.add(String((effect.target as HTMLElement).className).split(' ')[0]);
 					}
-					if (performance.now() < until) requestAnimationFrame(look);
+					if (shared.seen === seen) requestAnimationFrame(look);
 				};
 				look();
 			})
 			.then(act)
 			.then(() => page.waitForTimeout(500))
-			.then(() => page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen]));
+			.then(() =>
+				page.evaluate(() => {
+					const shared = window as unknown as { seen?: Set<string> };
+					const seen = [...shared.seen!];
+					shared.seen = undefined;
+					return seen;
+				})
+			);
 
 	const click = (role: 'button' | 'tab', name: string) =>
 		moved(() => page.locator('main').getByRole(role, { name, exact: true }).click());
@@ -1250,10 +1257,17 @@ test('a text area glides as it grows, counts, and scrolls past its last row', as
 	const box = page.locator('.kit-box', { has: notes });
 	const height = async () => Math.round((await box.boundingBox())!.height);
 	const before = await height();
-	await notes.fill('One\nTwo\nThree\nFour\nFive\nSix');
-	const running = await box.evaluate((el) =>
-		el.getAnimations({ subtree: true }).map((move) => (move as CSSTransition).transitionProperty)
-	);
+	// Typed and looked at in one go: on a busy machine the glide is over before a second question.
+	const running = await notes.evaluate(async (area: HTMLTextAreaElement) => {
+		const seen = new Set<string>();
+		area.closest('.kit-box')!.addEventListener('transitionrun', (event) =>
+			seen.add((event as TransitionEvent).propertyName)
+		);
+		area.value = 'One\nTwo\nThree\nFour\nFive\nSix';
+		area.dispatchEvent(new InputEvent('input', { bubbles: true }));
+		await new Promise((done) => setTimeout(done, 500));
+		return [...seen];
+	});
 	expect(running).toContain('height');
 	await expect.poll(height).toBe(before + 3 * 24);
 	const field = page.locator('.kit-field', { has: notes });
@@ -1735,13 +1749,21 @@ test('pagination slides its mark, and says the page in words when it is narrow',
 	page
 }) => {
 	await page.goto('/docs/pagination');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
 	const pages = page.getByRole('navigation', { name: 'Pages' });
 	const press = (number: string) => pages.getByText(number, { exact: true }).click();
 	// In the middle the mark stays and the numbers slide under it.
-	await press('5');
-	const sliding = await pages
-		.locator('.kit-page-item')
-		.evaluateAll((items) => items.filter((item) => item.getAnimations().length).length);
+	// Pressed and looked at in one go: on a busy machine the slide is over before a second question.
+	const sliding = await pages.getByText('5', { exact: true }).evaluate(async (five: HTMLElement) => {
+		five.click();
+		let most = 0;
+		for (let frame = 0; frame < 5; frame++) {
+			await new Promise(requestAnimationFrame);
+			const items = [...document.querySelectorAll('.kit-page-item')];
+			most = Math.max(most, items.filter((item) => item.getAnimations().length).length);
+		}
+		return most;
+	});
 	expect(sliding).toBeGreaterThan(1);
 	await settle(page);
 	const slide = await record(page, '.kit-pages .mark', 'clipPath', () => press('12'), 500);

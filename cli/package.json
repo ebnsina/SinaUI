@@ -1,0 +1,32 @@
+{
+	"name": "sinaui-cli",
+	"version": "0.1.0",
+	"description": "Add accessible Svelte 5 components from Sina UI to your project. You own the code.",
+	"type": "module",
+	"bin": {
+		"sinaui-cli": "index.js"
+	},
+	"files": [
+		"index.js"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"keywords": [
+		"svelte",
+		"svelte5",
+		"sveltekit",
+		"components",
+		"accessible",
+		"ui",
+		"cli"
+	],
+	"homepage": "https://ebnsina.github.io/SinaUI/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ebnsina/SinaUI.git",
+		"directory": "cli"
+	},
+	"bugs": "https://github.com/ebnsina/SinaUI/issues",
+	"license": "MIT"
+}

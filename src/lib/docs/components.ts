@@ -1,3 +1,5 @@
+import { dependencies } from '../../../package.json';
+
 type Row = [name: string, meaning: string];
 
 export type ComponentDoc = {
@@ -1188,9 +1190,14 @@ function read(files: Record<string, string>, path: string) {
 }
 
 export const sourceOf = (doc: ComponentDoc) => read(sources, `../ui/${doc.file}.svelte`);
-/** The code people copy, with the import path their project uses. */
+/** The code people copy, with the imports their project uses. */
 export const exampleOf = (demo: string) =>
-	read(examples, `../demos/${demo}.svelte`).replaceAll("'#lib'", "'$lib'");
+	read(examples, `../demos/${demo}.svelte`).replace(/^(\t*)import \{ (.+) \} from '#lib';/m, (_, indent, names) =>
+		names
+			.split(', ')
+			.map((name: string) => `${indent}import ${name} from '#lib/ui/${name}.svelte';`)
+			.join('\n')
+	);
 /** The other files a component imports, and the ones those import. */
 export function needs(doc: ComponentDoc): string[] {
 	const direct = [...sourceOf(doc).matchAll(/from '\.\/([\w.]+)'/g)].map((match) => match[1]);
@@ -1212,3 +1219,6 @@ export const helpers = [
 	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer.' },
 	{ name: 'GlidingHeight.svelte', text: 'Lets the page below tabs, steps and chips glide when they get taller or shorter.' }
 ].map((helper) => ({ ...helper, source: read(sources, `../ui/${helperFile(helper.name)}`) }));
+
+/** What the components run on, in the exact versions they are tested with. */
+export const packages = dependencies;

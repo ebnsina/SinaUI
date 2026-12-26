@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { FileDrop } from '#lib';
+	// Any picture of yours.
 	import lake from '#lib/assets/lake.jpg?inline';
 
 	const photo = Uint8Array.from(atob(lake.split(',')[1]), (letter) => letter.charCodeAt(0));

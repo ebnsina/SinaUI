@@ -6,7 +6,7 @@
 	import { link } from '#lib/site/link.ts';
 
 	const prompts = [
-		`Read ${brand.site}/llms.txt, then set up the tokens and add the Dialog and Menu components.`,
+		`Read ${brand.site}/llms.txt, then add the Dialog and Menu components.`,
 		'Replace our custom dropdown with the Morph select. Keep the same options and form field name.',
 		'Check every copied component with only the keyboard, using the keys listed on its docs page.'
 	];
@@ -19,7 +19,7 @@
 
 <section>
 	<h1>Use with AI</h1>
-	<p class="lede">Give your coding agent the real docs, so it copies working code and not a guess.</p>
+	<p class="lede">Give your coding agent the real docs, so it writes working code and not a guess.</p>
 </section>
 
 <section>

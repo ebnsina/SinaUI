@@ -1,72 +1,17 @@
 # Changelog
 
-## Unreleased
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a new version can change how a component is used.
 
-- First six components: button group, tabs, morph select, confirm morph, dialog and toast stack.
-- Monochrome tokens for light and dark, with one radius token.
-- Timeless Sans for all text, Geist Mono for code.
-- Confirm morph labels no longer overlap while they swap, and toasts grow smoothly when the stack fans out.
-- Eight more components: accordion, menu, tooltip, switch, checkbox, number field, drawer and command palette.
-- Landing page, docs for every component, Markdown twins, `llms.txt` and an agent skill.
-- Softer borders and a lighter tab marker. Borders darken for people who ask for more contrast.
-- Class names and tokens use a neutral `kit-` prefix, and the product name is set in one file.
-- Theming page in the docs, covering colors, corners and speed. The corner toggle moved there from the header.
-- Springier motion across the library: content slides in while sharpening, tab panels follow the direction you press, numbers roll and the command palette opens with a drop when clicked.
-- Number field digits turn like small wheels.
-- The accordion has lines only between its items.
-- Corners scale with size and have limits: a checkbox stays a rounded square at any radius, and nested corners follow the one around them.
-- The library is now called Sidra UI.
-- Swapping accordion answers no longer makes the list shrink and grow back. Answers are larger and sit closer to their questions.
-- The space under tabs glides when the next panel is taller or shorter.
-- The switch thumb stretches with true corners when pressed, and no longer skips when released.
-- Search box in the middle of the landing page.
-- One Theme dropdown at the top right for light, dark or system, and for corners. It replaces the light and dark button and the corner picker on the theming page, and remembers your choice.
-- Landing page: reasons and steps sit in cards, titles are centered, every other section is tinted, the closing call to action mirrors the hero, and the footer lists every page.
-- Simpler header: the navigation and a quiet Theme button. Search lives in the middle of the landing page.
-- GitHub link in the header, and a credit line at the bottom of the footer.
-- Button: five variants, three sizes, icons, links and a built-in wait for slow work.
-- One focus ring everywhere, and text selection in the theme's colors.
-- Buttons, fields and rows grow to 44px for fingers. Docs pages have a page menu on phones and an "On this page" list on wide screens.
-- Split button and Copy button.
-- Checkbox marks fade out, and a dash turns into a check. Long labels line up with the box.
-- Smaller type across the landing page and docs.
-- Menu: icons, shortcut hints, an arrow that turns, and a right-click version.
-- Long code starts closed with a View code button, and has line numbers.
-- Everything that scrolls fades at the edge with more to see.
-- A pressed button keeps its dark fill under the pointer.
-- Code blocks and the phone page list open and close smoothly.
-- Confirm dialog. Dialog: focus starts in the first field, Enter saves, and the title and buttons stay put while long text scrolls.
-- Tooltip: opens sooner, shows shortcuts, works as an info button on touch screens, and can say why a button is off. A button with words keeps its own name for screen readers.
-- Toasts: icons for success, error, warning and info. Loading messages turn into their result. Actions can wait and try again. Choose any corner; phones use the full width.
-- Morph select: icons, notes, groups and search, and a compact form for settings rows. A new choice arrives from the side it was on.
-- Drawer: a bottom sheet can rest halfway, and `side="auto"` is a panel on wide screens and a sheet on phones. Long text scrolls from the keyboard.
-- Command palette: icons, notes, shortcuts, marked letters and a highlight that glides. It hangs from the top, so it no longer moves while you type.
-- Button group takes icons, and has a square version. Confirm morph takes an icon and draws a check.
-- Nine components for forms: text field, password field, code field, tag field, combobox, radio group, segmented control, slider and popover.
-- Date picker for one day or a range, file drop, hover card, stepper and progress.
-- Hold button, breadcrumb, pagination, avatar group, badge, alert, skeleton and expandable text. That makes 40 components.
-- A failed upload message in the toast example stays until you answer it.
-- File drop uploads: pictures, progress, a check when done and a retry when it fails. The whole box is a button, and its papers fan out.
-- Date picker: a Today button. Progress draws a check at the end. Alerts change tone in place. People leaving an avatar group and steps leaving a breadcrumb animate too.
-- Stepper: a vertical layout, a warning mark with the reason on a step that is not right, a spinner while a step is being checked, and a finished view with Start over. Focus moves to the field to fix, and the space glides between steps.
-- Badge: status icons, a live dot, counts, pictures, a small size and a removable version, each with its own example. It glides to its new width when its words change.
-- Avatar: a picture or initials, three sizes, and an online or offline dot. The avatar group is built on it, and pictures now fade in.
-- Examples for each alert tone and each avatar group size.
-- Chip group: filters to switch on and off, one or several at a time, with icons, counts and a button for the rest. A chip keeps its width when it turns on.
-- Multi-select: choose several from a list and see as many as fit in the field, with search, groups and a row that chooses all.
-- The library is now called Sina UI, and its site is ready for GitHub Pages.
-- A shorter footer: guides, the four component groups and the files for coding agents.
-- `llms.txt`, the Markdown pages and the agent skill use full web addresses, so an agent can open them from anywhere.
-- New landing page: a wall of live components, a small library app built from them, tiles to try motion, keys, theme and code, and a list of every component.
-- Fields, selects, progress and file drop fill the space they are in. Before, they stopped at a fixed width.
-- Drawer: a `class` for the look of its button.
-- Every example now comes from the Islamic Golden Age: its books, scholars and instruments.
-- File drop: its button is announced with the words on it, so voice control can press it. A text field without a hint no longer leaves a gap below.
-- Example pictures are nature photos.
-- Errors are red in every theme: the message, the field and its focus ring, failed steps, uploads, toasts, badges and alerts. Set it with `--kit-danger`.
-- Colors: seven ready accents (blue, violet, pink, orange, emerald, sky and lime) through `data-accent`, or your own through `--kit-accent`. It reaches everything that is on, current or chosen, from buttons to the open page, avatars and tags. Pick one in the Theme menu. Black is still the default.
-- File drop: progress fills the whole row instead of a thin line at the bottom.
-- Text area: glides as it grows, rolls its count, keeps text that is too long instead of cutting it, and has room for buttons. It replaces `multiline` on the text field.
-- Lime is a real lime with dark text, not olive. `--kit-accent-edge` keeps thin parts and the focus ring visible with a light accent.
-- Hold button: its words no longer jump just after the press.
-- File drop: twinkling dots in the theme's colors fill the row as a file uploads.
+## [0.1.0] - 2026-12-26
+
+The first version, for trying out.
+
+### Added
+
+- 44 components for Svelte 5: actions, inputs, layers and content.
+- `npx sinaui-cli add button` puts a component in your project with every file, style and package it needs. `list`, `init`, `--all`, `--overwrite` and `--dir` too.
+- Light and dark themes, seven ready accent colors, and one setting for corners. Everything is set in `kit.css`.
+- Springy movement in plain CSS. It goes away for people who ask for less motion.
+- Keyboard and screen reader support that follows the WAI-ARIA patterns, and 44px targets for fingers.
+- A docs page for every component, with live examples and its full source.
+- For coding agents: every page as Markdown, `llms.txt` and an agent skill.
