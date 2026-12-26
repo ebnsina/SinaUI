@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Accordion } from '#lib';
+	import { brand } from '#lib/brand.ts';
 	import { components, groups } from '#lib/docs/components.ts';
 	import Code from '#lib/site/Code.svelte';
 	import Head from '#lib/site/Head.svelte';
@@ -87,9 +88,9 @@
 
 <section class="closing" aria-labelledby="closing">
 	<h2 id="closing">Start with <span>one component</span></h2>
-	<p class="lede">Add the behavior layer, then paste in the control that annoys you most in your app.</p>
+	<p class="lede">One command adds it to your project, with everything it needs.</p>
 	<div class="command">
-		<Code label="install command" code="npm install -E @ui-sdk/svelte @ui-sdk/core" />
+		<Code label="install command" code="npx {brand.slug} add button" />
 	</div>
 	<div class="actions">
 		<a class="kit-button solid" href={link('/docs')}>Browse components</a>

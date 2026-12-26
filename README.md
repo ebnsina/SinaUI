@@ -4,7 +4,7 @@ Accessible Svelte 5 components that feel finished, for people who want to own th
 
 **[See every component live](https://ebnsina.github.io/SinaUI/)**
 
-Early preview: 44 components, installed by copying their source. There is no install command yet.
+Early preview: 44 components.
 
 ## Features
 
@@ -16,18 +16,19 @@ Early preview: 44 components, installed by copying their source. There is no ins
 
 ## Getting started
 
-Needs Node 24 and pnpm 11.
+In a Svelte 5.33 or newer project:
 
 ```sh
-pnpm install
-pnpm dev
+npx sinaui add morph-select
 ```
+
+This copies the component into `src/lib/ui`, with every file it needs. The first time, it also adds the stylesheet and two packages. `npx sinaui list` shows every component. More in the [install guide](https://ebnsina.github.io/SinaUI/docs/install).
 
 ## Usage
 
 ```svelte
 <script lang="ts">
-	import { MorphSelect } from '#lib';
+	import MorphSelect from '#lib/ui/MorphSelect.svelte';
 
 	let script = $state<string | null>('naskh');
 </script>
@@ -44,8 +45,11 @@ pnpm dev
 
 ## Development
 
+Needs Node 24 and pnpm 11: `pnpm install`, then `pnpm dev`.
+
 - `pnpm check` type-checks, `pnpm build` builds, `pnpm test` runs the browser and accessibility tests (needs Chrome).
 - Components are in `src/lib/ui`, their docs entries in `src/lib/docs/components.ts`, the site in `src/routes`.
+- The `sinaui` command is in `cli/`. It reads components from the live site, so new ones need no new release. Publish it only when the command itself changes: `cd cli && npm publish`.
 - The product name is set in `src/lib/brand.ts`.
 - All text uses [Timeless Sans](https://www.timeless.co/type), which is licensed and not in this repository. Put `TimelessSansVF.woff2` in `static/fonts/timeless/`. Without it, the system font is used.
 

@@ -1,20 +1,17 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { components, groups } from '#lib/docs/components.ts';
+	import { searchGroups } from '#lib/docs/search.ts';
 	import { link } from '#lib/site/link.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
-	const guides = [
-		{ href: link('/docs'), label: 'All components' },
-		{ href: link('/docs/install'), label: 'Install' },
-		{ href: link('/docs/theming'), label: 'Theming' },
-		{ href: link('/docs/ai'), label: 'Use with AI' }
-	];
+	const guides = searchGroups[0].items.map(({ value, label }) => ({ href: link(value), label }));
 
 	/** On phones the page list sits behind a button that names the current page. */
 	let open = $state(false);
@@ -23,6 +20,19 @@
 			(item) => item.href === page.url.pathname
 		)?.label ?? 'All pages'
 	);
+
+	/** The bar at the edge of the window, level with the open page. It only travels once it has a place. */
+	let list: HTMLElement;
+	let listHeight = $state(0);
+	let bar = $state<number>();
+	let moving = $state(false);
+
+	$effect(() => {
+		void [page.url.pathname, listHeight];
+		const open = list.querySelector<HTMLElement>('a[aria-current]');
+		moving = untrack(() => bar) !== undefined;
+		bar = open ? open.offsetTop + open.offsetHeight / 2 : undefined;
+	});
 
 	/** The page's own sections, listed on the right. */
 	let article: HTMLElement;
@@ -52,13 +62,14 @@
 {/snippet}
 
 <div class="docs">
-	<nav class="kit-fade" aria-label="Docs">
+	<nav class="pages-nav kit-fade" aria-label="Docs">
+		{#if bar !== undefined}<span class={['bar', { moving }]} style:--at="{bar}px"></span>{/if}
 		<button class="toggle" type="button" aria-expanded={open} aria-controls="docs-pages" onclick={() => (open = !open)}>
 			{here}
 			<HugeiconsIcon icon={ArrowDown01Icon} size={18} />
 		</button>
 		<div class={['pages', { open }]} id="docs-pages">
-			<div class="list">
+			<div class="list" bind:this={list} bind:clientHeight={listHeight}>
 				<ul>
 					{#each guides as guide (guide.href)}{@render entry(guide.href, guide.label)}{/each}
 				</ul>
@@ -89,13 +100,13 @@
 </div>
 
 <style>
+	/* As wide as the window, so the list on the left reaches its edge. The content stays in 88rem. */
 	.docs {
+		--edge: max(1.5rem, (100% - 88rem) / 2);
 		display: grid;
-		grid-template-columns: 13rem minmax(0, 1fr) 11rem;
+		grid-template-columns: calc(var(--edge) + 13rem) minmax(0, 1fr) calc(var(--edge) + 11rem);
 		gap: 3.5rem;
-		max-width: 88rem;
-		margin: 0 auto;
-		padding: 2rem 1.5rem 0;
+		padding-top: 2rem;
 	}
 
 	nav {
@@ -106,6 +117,42 @@
 		/* Room for the focus ring, which scrolling would cut off. */
 		margin: -4px;
 		padding: 4px;
+	}
+
+	.pages-nav {
+		margin-left: 0;
+		padding-left: 0;
+	}
+
+	.list {
+		width: 13rem;
+		margin-left: auto;
+	}
+
+	.here {
+		width: 11rem;
+	}
+
+	/* Shorter than the row beside it, and flush with the window. */
+	.bar {
+		position: absolute;
+		top: -0.625rem;
+		left: 0;
+		width: 3px;
+		height: 1.25rem;
+		border-radius: 0 var(--kit-radius-mark) var(--kit-radius-mark) 0;
+		background: var(--kit-accent-edge);
+		translate: 0 var(--at);
+	}
+
+	.bar.moving {
+		transition: translate var(--kit-settle) var(--kit-spring);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bar.moving {
+			transition: none;
+		}
 	}
 
 	.toggle {
@@ -251,7 +298,8 @@
 
 	@media (max-width: 80rem) {
 		.docs {
-			grid-template-columns: 13rem minmax(0, 1fr);
+			grid-template-columns: calc(var(--edge) + 13rem) minmax(0, 1fr);
+			padding-right: 1.5rem;
 		}
 
 		.here {
@@ -263,7 +311,12 @@
 		.docs {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 2.5rem;
-			padding-top: 1rem;
+			padding: 1rem 1.5rem 0;
+		}
+
+		/* The list is behind a button here. */
+		.bar {
+			display: none;
 		}
 
 		nav {
@@ -304,6 +357,7 @@
 		.list {
 			min-height: 0;
 			/* Room for focus rings, which the clipping would cut off. */
+			width: auto;
 			margin-inline: -4px;
 			padding-inline: 4px;
 			overflow: hidden;

@@ -49,7 +49,7 @@ test('every component file has a demo, a page and a Markdown twin', async ({ req
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-	for (const path of ['/', '/docs/morph-select', '/docs/install', '/docs/theming', '/docs/ai']) {
+	for (const path of ['/', '/docs/morph-select', '/docs/install', '/docs/theming', '/docs/ai', '/docs/changelog']) {
 		test(`${colorScheme}: ${path} passes axe and fits a phone`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme });
 			await page.goto(path);
@@ -385,7 +385,7 @@ test('each button variant has its own section, and the list on the right follows
 	await page.goto('/docs/button');
 	const list = page.getByRole('navigation', { name: 'On this page' });
 	await expect(list.getByRole('link')).toHaveText([
-		'Example', 'Outline', 'Soft', 'Ghost', 'Link', 'With an icon', 'Sizes', 'Waiting', 'Disabled', 'Props', 'Keyboard', 'Source'
+		'Install', 'Example', 'Outline', 'Soft', 'Ghost', 'Link', 'With an icon', 'Sizes', 'Waiting', 'Disabled', 'Props', 'Keyboard', 'Source'
 	]);
 	await list.getByRole('link', { name: 'Ghost' }).click();
 	await expect(list.locator('[aria-current]')).toHaveText('Ghost');
@@ -491,4 +491,35 @@ test('nothing that scrolls in a column can vanish in Safari', () => {
 		const risky = rules.filter((rule) => /flex: 1;/.test(rule) && /min-height: 0;/.test(rule));
 		expect(risky, name).toEqual([]);
 	}
+});
+
+test('the bar at the edge of the window springs to the page you open', async ({ page }) => {
+	await page.goto('/docs/button');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const bar = page.locator('.pages-nav .bar');
+	/** Its distance from the window's edge and from the middle of the open page's row, and its share of that row. */
+	const place = () =>
+		bar.evaluate((el) => {
+			const mark = el.getBoundingClientRect();
+			const row = document.querySelector('.pages-nav a[aria-current]')!.getBoundingClientRect();
+			return [mark.left, Math.round(mark.top + mark.height / 2 - row.top - row.height / 2), mark.height < row.height];
+		});
+	for (const width of [1000, 1280, 1920]) {
+		await page.setViewportSize({ width, height: 900 });
+		await expect.poll(place).toEqual([0, 0, true]);
+	}
+	await bar.evaluate((el) => el.addEventListener('transitionrun', () => (el.dataset.ran = '')));
+	await page.locator('.pages-nav').getByRole('link', { name: 'Hold button' }).click();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hold button');
+	await expect(bar).toHaveAttribute('data-ran');
+	await expect.poll(place).toEqual([0, 0, true]);
+});
+
+test('the changelog page shows every version, the newest being the one people install', async ({ page }) => {
+	const { version } = JSON.parse(readFileSync('cli/package.json', 'utf8'));
+	const written = [...readFileSync('CHANGELOG.md', 'utf8').matchAll(/^## \[(.+?)\]/gm)].map((match) => match[1]);
+	expect(written.find((name) => name !== 'Unreleased')).toBe(version);
+	await page.goto('/docs/changelog');
+	await expect(page.locator('article h2')).toHaveText(written);
+	await expect(page.locator('article time').first()).toHaveText(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
 });

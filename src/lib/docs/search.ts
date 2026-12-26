@@ -10,7 +10,8 @@ export const searchGroups: { label: string; items: Result[] }[] = [
 			{ value: '/docs', label: 'All components' },
 			{ value: '/docs/install', label: 'Install' },
 			{ value: '/docs/theming', label: 'Theming', keywords: ['colors', 'radius', 'dark'] },
-			{ value: '/docs/ai', label: 'Use with AI', keywords: ['claude', 'agent', 'skill'] }
+			{ value: '/docs/ai', label: 'Use with AI', keywords: ['claude', 'agent', 'skill'] },
+			{ value: '/docs/changelog', label: 'Changelog', keywords: ['versions', 'releases', 'new'] }
 		]
 	},
 	...groups.map((group) => ({
