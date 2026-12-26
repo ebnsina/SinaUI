@@ -298,6 +298,21 @@ test('an order moves to its next step', async ({ page }) => {
 	await expect(stage.locator('[aria-current="step"]')).toContainText('It is bound');
 });
 
+test('the dot of a plain event is in line with its title', async ({ page }) => {
+	await open(page, 'timeline');
+	const mark = page.locator('.kit-timeline li:not(.done, .current, .upcoming) > .mark:not(.picture)').first();
+	const off = await mark.evaluate((node) => {
+		const inside = getComputedStyle(node, '::before');
+		// The dot fills the only row, so the row must be the whole circle.
+		const rows = getComputedStyle(node).gridTemplateRows.split(' ').length;
+		const title = node.parentElement!.querySelector('.title')!.getBoundingClientRect();
+		const box = node.getBoundingClientRect();
+		return { rows, height: inside.height, apart: Math.abs(box.top + box.height / 2 - (title.top + title.height / 2)) };
+	});
+	expect(off.rows).toBe(1);
+	expect(off.apart).toBeLessThan(1.5);
+});
+
 test('a card that is a link is one link with a short name', async ({ page }) => {
 	await open(page, 'card');
 	const link = page.locator('.stage').nth(1).getByRole('link');

@@ -569,6 +569,14 @@ test('number wheels turn only the digits that change, the short way round', asyn
 	expect(await rows()).toEqual([tens, ones + 1]);
 });
 
+test('an empty number shows its example', async ({ page }) => {
+	const field = page.getByRole('textbox', { name: 'Copies' });
+	await field.fill('');
+	await field.blur();
+	await expect(field).toHaveValue('');
+	await expect(field).toHaveAttribute('placeholder', '12');
+});
+
 test('the number does not shift when its wheels hand over to the real text', async ({ page }) => {
 	/** Where the ink sits, on average, in CSS pixels. */
 	const ink = async () => {

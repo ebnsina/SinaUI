@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- NumberField: `placeholder` shows an example while it is empty.
 - Sidebar: `hideCollapseLabel` leaves only the icon on the button that folds it, and puts it on the same row as the footer.
 - Card: `icon` puts a logo or an icon before the title.
 - Menu: an item with `choices` is a setting, with one icon for each choice, like a theme.
@@ -18,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Timeline: the dot of a plain event sits in line with its title.
 - Sidebar: items that open near the bottom scroll into view, and the list starts at the current page.
 - Data table: a row added to the same list, or changed in it, shows at once. Before, only a whole new list did.
 

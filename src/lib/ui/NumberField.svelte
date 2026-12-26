@@ -19,9 +19,11 @@
 		format?: Intl.NumberFormatOptions;
 		name?: string;
 		disabled?: boolean;
+		/** An example, shown while it is empty. */
+		placeholder?: string;
 	};
 
-	let { label, value = $bindable(null), ...rest }: Props = $props();
+	let { label, value = $bindable(null), placeholder, ...rest }: Props = $props();
 
 	let control: HTMLInputElement | undefined;
 	let text = $state('');
@@ -61,7 +63,7 @@
 				</svg>
 			</NumberInputDecrement>
 			<div class={['number', { rolling }]}>
-				<NumberInputControl class="kit-number-control" {@attach connect} />
+				<NumberInputControl class="kit-number-control" {placeholder} {@attach connect} />
 				<!-- Shown over the input only while it rolls. The input keeps the real value. -->
 				<div class="wheels" aria-hidden="true">
 					<RollingNumber {text} {rolling} />
@@ -152,6 +154,11 @@
 			/* Same as the wheels, so nothing shifts when they hand over. */
 			line-height: 1.25rem;
 			text-align: center;
+
+			&::placeholder {
+				color: var(--kit-ink-muted);
+				opacity: 1;
+			}
 		}
 
 		.kit-number-step {
