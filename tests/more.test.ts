@@ -233,6 +233,9 @@ test('a sidebar can fold with an icon alone, and still says its name', async ({ 
 	const fold = quiet.getByRole('button', { name: 'Collapse' });
 	await expect(fold).toHaveText('');
 	expect((await fold.boundingBox())?.width).toBeLessThan(50);
+	const middle = async (box: ReturnType<typeof fold.boundingBox>) => ((await box)!.y + (await box)!.height / 2);
+	const person = quiet.getByText('Yusuf Karim');
+	expect(Math.abs((await middle(fold.boundingBox())) - (await middle(person.boundingBox())))).toBeLessThan(2);
 	await fold.hover();
 	await expect(page.locator('.kit-sidebar-tip:visible')).toHaveText('Collapse');
 	await fold.click();

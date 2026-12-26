@@ -179,7 +179,7 @@
 			<div class="column">
 				{#if header}<div class="header">{@render header(collapsed)}</div>{/if}
 				<div class="kit-fade scroll">{@render list(collapsed, 'side')}</div>
-				<div class="end">
+				<div class={['end', { row: hideCollapseLabel && footer }]}>
 					<Tooltip delay={200} disabled={!hideCollapseLabel && !collapsed}>
 						<TooltipTrigger>
 							{#snippet render({ props })}
@@ -268,6 +268,35 @@
 
 	.footer {
 		padding-top: 0.5rem;
+	}
+
+	/* With only an icon to fold it, the footer shares its row. Folded, the two stack. */
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.row > .footer {
+		flex: 1;
+		order: -1;
+		min-width: 0;
+		padding-top: 0;
+	}
+
+	.row > :global(button) {
+		flex: none;
+	}
+
+	.collapsed .row {
+		flex-direction: column;
+		align-items: start;
+		width: 2.5rem;
+	}
+
+	.collapsed .row > .footer {
+		flex: none;
+		width: 100%;
 	}
 
 	.scroll {

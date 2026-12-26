@@ -58,6 +58,9 @@
 		{#snippet header(collapsed)}
 			<div class={['person', { collapsed }]}><Avatar name="Maryam Ali" size="small" decorative /><b>Maryam Ali</b></div>
 		{/snippet}
+		{#snippet footer(collapsed)}
+			<div class={['person', { collapsed }]}><Avatar name="Yusuf Karim" size="small" decorative /><b>Yusuf Karim</b></div>
+		{/snippet}
 		<div class="page">
 			<b>{current.replace(/.*=/, '').replace(/^./, (letter) => letter.toUpperCase())}</b>
 			<p>Your page goes here. It keeps its place while the sidebar folds.</p>

@@ -1341,6 +1341,7 @@ export const components: ComponentDoc[] = [
 		motion: 'As a link, the picture leans in a little and the card gives when pressed.',
 		examples: [
 			{ demo: 'card-link', title: 'As a link', text: 'The whole card answers, and screen readers hear one link with a short name.' },
+			{ demo: 'card-icon', title: 'With an icon', text: 'A logo or an icon before the title.' },
 			{ demo: 'card-row', title: 'In a row', text: 'Same height, buttons on one line, however long the text is.' }
 		],
 		keys: [
@@ -1352,6 +1353,7 @@ export const components: ComponentDoc[] = [
 			['level', 'The heading level, 2 to 4. 3 by default.'],
 			['href', 'Makes the whole card one link.'],
 			['media', 'Optional. A picture that runs to the edges.'],
+			['icon', 'Optional. A logo or an icon before the title.'],
 			['aside', 'Optional. A badge or a menu across from the title.'],
 			['children', 'Anything else.'],
 			['actions', 'Optional. Buttons at the bottom right.']
@@ -1528,7 +1530,7 @@ export const components: ComponentDoc[] = [
 			['collapsed', 'Bindable. Leaves only the icons. Save it if you want it to stay.'],
 			['header, footer', 'Optional. Snippets above and below the list. They get whether it is folded.'],
 			['collapseLabel, expandLabel, menuLabel', 'What the buttons are called.'],
-			['hideCollapseLabel', 'Shows only the icon on the button that folds it. The label still names it.'],
+			['hideCollapseLabel', 'Shows only the icon on the button that folds it, on the same row as the footer. The label still names it.'],
 			['children', 'The page itself.']
 		]
 	},

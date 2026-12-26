@@ -10,6 +10,8 @@
 		href?: string;
 		/** A picture or anything else that runs to the edges. */
 		media?: Snippet;
+		/** Sits before the title, like a logo. */
+		icon?: Snippet;
 		/** Sits across from the title, like a badge or a menu. */
 		aside?: Snippet;
 		children?: Snippet;
@@ -17,14 +19,15 @@
 		actions?: Snippet;
 	};
 
-	let { title, text, level = 3, href, media, aside, children, actions }: Props = $props();
+	let { title, text, level = 3, href, media, icon, aside, children, actions }: Props = $props();
 </script>
 
 <article class={['kit-card', { link: href }]}>
 	{#if media}<div class="media">{@render media()}</div>{/if}
 	<div class="body">
-		{#if title || aside}
+		{#if title || icon || aside}
 			<div class="top">
+				{#if icon}<div class="icon">{@render icon()}</div>{/if}
 				{#if title}
 					<svelte:element this={`h${level}`} class="title">
 						{#if href}<a {href}>{title}</a>{:else}{title}{/if}
@@ -103,6 +106,20 @@
 		align-items: center;
 		min-height: 1.5rem;
 		margin-inline-start: auto;
+	}
+
+	.icon {
+		display: flex;
+		flex: none;
+	}
+
+	.top:has(> .icon) {
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.icon + .title {
+		flex: 1;
 	}
 
 	.body > .text {
