@@ -94,7 +94,7 @@
 		}
 
 		.github:hover {
-			background: var(--kit-fill);
+			background: color-mix(in srgb, var(--kit-ink) 5%, transparent);
 		}
 	}
 
