@@ -1513,6 +1513,9 @@ export const components: ComponentDoc[] = [
 		group: 'Content',
 		summary: 'The list of pages at the side of an app. It folds to icons, and becomes a drawer on phones.',
 		motion: 'The page slides over the names and the icons stay where they are.',
+		examples: [
+			{ demo: 'sidebar-quiet', title: 'Only an icon to fold it', text: 'For when the word takes too much attention. Pointing at it shows its name.' }
+		],
 		keys: [
 			['Tab', 'Go from item to item'],
 			['Enter, Space', 'Open a page, or the items inside'],
@@ -1525,6 +1528,7 @@ export const components: ComponentDoc[] = [
 			['collapsed', 'Bindable. Leaves only the icons. Save it if you want it to stay.'],
 			['header, footer', 'Optional. Snippets above and below the list. They get whether it is folded.'],
 			['collapseLabel, expandLabel, menuLabel', 'What the buttons are called.'],
+			['hideCollapseLabel', 'Shows only the icon on the button that folds it. The label still names it.'],
 			['children', 'The page itself.']
 		]
 	},

@@ -34,6 +34,8 @@
 		footer?: Snippet<[collapsed: boolean]>;
 		collapseLabel?: string;
 		expandLabel?: string;
+		/** Shows only the icon on the button that folds it. The label still names it. */
+		hideCollapseLabel?: boolean;
 		/** The button that opens the list on phones. */
 		menuLabel?: string;
 		/** The page itself. */
@@ -49,6 +51,7 @@
 		footer,
 		collapseLabel = 'Collapse',
 		expandLabel = 'Expand',
+		hideCollapseLabel = false,
 		menuLabel = 'Menu',
 		children
 	}: Props = $props();
@@ -177,21 +180,31 @@
 				{#if header}<div class="header">{@render header(collapsed)}</div>{/if}
 				<div class="kit-fade scroll">{@render list(collapsed, 'side')}</div>
 				<div class="end">
-					<button
-						type="button"
-						class="item"
-						aria-expanded={!collapsed}
-						aria-label={collapsed ? expandLabel : collapseLabel}
-						onclick={() => (collapsed = !collapsed)}
-					>
-						<span class="icon">
-							<svg viewBox="0 0 24 24" aria-hidden="true">
-								<path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z" />
-								<path d="M9.5 3L9.5 21M5 7H6M5 10H6" />
-							</svg>
-						</span>
-						<span class="name">{collapseLabel}</span>
-					</button>
+					<Tooltip delay={200} disabled={!hideCollapseLabel && !collapsed}>
+						<TooltipTrigger>
+							{#snippet render({ props })}
+								<button
+									{...props}
+									type="button"
+									class={['item', { alone: hideCollapseLabel }]}
+									aria-expanded={!collapsed}
+									aria-label={collapsed ? expandLabel : collapseLabel}
+									onclick={() => (collapsed = !collapsed)}
+								>
+									<span class="icon">
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z" />
+											<path d="M9.5 3L9.5 21M5 7H6M5 10H6" />
+										</svg>
+									</span>
+									{#if !hideCollapseLabel}<span class="name">{collapseLabel}</span>{/if}
+								</button>
+							{/snippet}
+						</TooltipTrigger>
+						<TooltipContent class="kit-sidebar-tip" side="right" sideOffset={12}>
+							{collapsed ? expandLabel : collapseLabel}
+						</TooltipContent>
+					</Tooltip>
 					{#if footer}<div class="footer">{@render footer(collapsed)}</div>{/if}
 				</div>
 			</div>
@@ -338,6 +351,15 @@
 		width: 100%;
 	}
 
+	.item.alone {
+		width: 2.5rem;
+	}
+
+	.item.alone::before {
+		width: 100%;
+		clip-path: inset(0 round var(--kit-radius-control));
+	}
+
 	.item[aria-current],
 	.item.holds {
 		color: var(--kit-accent-ink);
@@ -443,7 +465,7 @@
 		flex: none;
 	}
 
-	.collapsed aside .item::before {
+	.collapsed aside .item:not(.alone)::before {
 		clip-path: inset(0 calc(100% - 2.5rem) 0 0 round var(--kit-radius-control));
 	}
 
@@ -451,7 +473,7 @@
 		inset: 0 0 0 auto;
 	}
 
-	:global([dir='rtl']) .collapsed aside .item::before {
+	:global([dir='rtl']) .collapsed aside .item:not(.alone)::before {
 		clip-path: inset(0 0 0 calc(100% - 2.5rem) round var(--kit-radius-control));
 	}
 
