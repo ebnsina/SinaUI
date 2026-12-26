@@ -94,7 +94,6 @@
 		display: grid;
 		grid-template-columns: calc(var(--edge) + 13rem) minmax(0, 1fr) calc(var(--edge) + 11rem);
 		gap: 2rem;
-		padding-top: 2rem;
 	}
 
 	/* The page is a quiet gray in light, and the content is a sheet on it, a step lighter in both themes. */
@@ -182,8 +181,11 @@
 		text-decoration: none;
 	}
 
+	/* On one line with the first page on the left. */
 	.here h2 {
 		margin-top: 0;
+		padding-block: 0.3125rem;
+		font-size: 0.875rem;
 	}
 
 	.here a {
@@ -301,7 +303,8 @@
 		.docs {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 1.5rem;
-			padding: 1rem 1.5rem 0;
+			/* With the header's own 1rem, as much above the button as under it. */
+			padding: 0.5rem 1.5rem 0;
 		}
 
 		/* From edge to edge, so the text keeps its width. */

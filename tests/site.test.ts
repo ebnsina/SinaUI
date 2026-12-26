@@ -174,6 +174,29 @@ test('docs content sits on a sheet lighter than the page, with the same space on
 	}
 });
 
+test('the header has the same space above and below, and both docs lists start on one line', async ({ page }) => {
+	// Narrower than this, the list on the right is hidden.
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/docs/changelog');
+	const seen = await page.evaluate(() => {
+		const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+		const row = box('header nav a');
+		const middle = (rect: DOMRect) => rect.top + rect.height / 2;
+		return {
+			above: row.top,
+			below: box('article').top - row.bottom,
+			lists: middle(box('.pages-nav .list a')) - middle(box('.here h2'))
+		};
+	});
+	expect(seen.below).toBeCloseTo(seen.above, 0);
+	expect(Math.abs(seen.lists)).toBeLessThan(1);
+	// Coming from another page, the list on the right is the new page's.
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.locator('.pages-nav').getByRole('link', { name: 'Theming' }).click();
+	await expect(page.locator('h1')).toHaveText('Theming');
+	await expect(page.locator('.here li').first()).toHaveText('Override a token');
+});
+
 test('a color picked in the theme dropdown reaches buttons and is remembered', async ({ page }) => {
 	await page.goto('/docs/theming');
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
