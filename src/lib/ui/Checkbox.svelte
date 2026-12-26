@@ -111,7 +111,7 @@
 		}
 
 		.kit-checkbox:is([data-checked], [data-indeterminate]) {
-			border-color: var(--kit-accent);
+			border-color: var(--kit-accent-edge);
 			background: var(--kit-accent);
 		}
 

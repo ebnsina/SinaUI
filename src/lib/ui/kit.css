@@ -13,6 +13,9 @@
 	--kit-accent: var(--kit-ink);
 	--kit-accent-active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
 	--kit-on-accent: var(--kit-on-ink);
+	/* Where a thin line is all there is to see: borders, progress and the focus ring (3:1).
+	   Only a very light accent needs a darker one. */
+	--kit-accent-edge: var(--kit-accent);
 	/* What is current or chosen: the page you are on, a picked chip, a tag, an avatar. */
 	--kit-accent-fill: var(--kit-fill);
 	--kit-accent-ink: var(--kit-ink);
@@ -24,7 +27,7 @@
 	--kit-control: light-dark(#8f8f8f, #77777c);
 	--kit-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.65));
 	/* Around whatever has keyboard focus, always 2px away from it. */
-	--kit-ring: 2px solid var(--kit-accent);
+	--kit-ring: 2px solid var(--kit-accent-edge);
 	--kit-selection: var(--kit-accent);
 	--kit-on-selection: var(--kit-on-accent);
 	--kit-shadow: 0 12px 32px -8px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.7));
@@ -58,8 +61,8 @@
 	--ui-input: var(--kit-line);
 	--ui-primary: var(--kit-accent);
 	--ui-primary-foreground: var(--kit-on-accent);
-	--ui-ring: var(--kit-accent);
-	--ui-ring-border: var(--kit-accent);
+	--ui-ring: var(--kit-accent-edge);
+	--ui-ring-border: var(--kit-accent-edge);
 	--ui-overlay: var(--kit-overlay);
 	--ui-radius: var(--kit-radius-small);
 }
@@ -88,7 +91,7 @@
 	}
 }
 
-/* Each passes 4.5:1 with its text and 3:1 against every background here, in light and dark. */
+/* Each passes 4.5:1 with its text, and its edge 3:1 against every background here, in light and dark. */
 [data-accent] {
 	--kit-accent-active: color-mix(in srgb, var(--kit-accent) 88%, #000);
 	--kit-on-accent: #ffffff;
@@ -127,8 +130,14 @@
 }
 
 [data-accent='lime'] {
-	--kit-accent: light-dark(#4d7c0f, #a3e635);
-	--kit-on-accent: light-dark(#ffffff, #111111);
+	--kit-accent: #a3e635;
+	--kit-on-accent: #111111;
+	--kit-accent-edge: light-dark(#5a9a00, #a3e635);
+	--kit-accent-fill: light-dark(
+		color-mix(in srgb, var(--kit-accent) 35%, var(--kit-surface)),
+		color-mix(in srgb, var(--kit-accent) 22%, var(--kit-surface))
+	);
+	--kit-accent-ink: light-dark(#2f4a0c, color-mix(in srgb, var(--kit-accent) 50%, #fff));
 }
 
 [data-theme='light'] {

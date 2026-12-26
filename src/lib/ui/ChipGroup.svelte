@@ -216,7 +216,7 @@
 		}
 
 		.kit-chip[data-pressed] {
-			border-color: var(--kit-accent);
+			border-color: var(--kit-accent-edge);
 			background: var(--kit-accent-fill);
 			color: var(--kit-accent-ink);
 

@@ -532,12 +532,12 @@ test('number wheels turn only the digits that change, the short way round', asyn
 	const field = page.getByLabel('Copies', { exact: true });
 	const rows = () =>
 		page
-			.locator('.wheel')
+			.locator('.kit-number .wheel')
 			.evaluateAll((wheels) => wheels.map((el) => Number((el as HTMLElement).style.getPropertyValue('--row'))));
 	const set = async (value: string) => {
 		await field.fill(value);
 		await page.keyboard.press('Enter');
-		await expect(page.locator('.wheel')).toHaveCount(value.length);
+		await expect(page.locator('.kit-number .wheel')).toHaveCount(value.length);
 	};
 
 	await set('18');
@@ -1243,13 +1243,63 @@ test('text field shows the browser error, then yours, tied to the field', async 
 	await expect(email).not.toHaveAttribute('aria-invalid', 'true');
 });
 
-test('a long text field grows with its text and counts it', async ({ page }) => {
-	await page.goto('/docs/text-field');
+test('a text area glides as it grows, counts, and scrolls past its last row', async ({ page }) => {
+	await page.goto('/docs/text-area');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
 	const notes = page.getByLabel('Notes for the scribe');
-	const before = (await notes.boundingBox())!.height;
+	const box = page.locator('.kit-box', { has: notes });
+	const height = async () => Math.round((await box.boundingBox())!.height);
+	const before = await height();
 	await notes.fill('One\nTwo\nThree\nFour\nFive\nSix');
-	expect((await notes.boundingBox())!.height).toBeGreaterThan(before);
-	await expect(page.getByText('27 / 200')).toBeVisible();
+	const running = await box.evaluate((el) =>
+		el.getAnimations({ subtree: true }).map((move) => (move as CSSTransition).transitionProperty)
+	);
+	expect(running).toContain('height');
+	await expect.poll(height).toBe(before + 3 * 24);
+	const field = page.locator('.kit-field', { has: notes });
+	const rows = await field
+		.locator('.wheel')
+		.evaluateAll((wheels) => wheels.map((el) => +(el as HTMLElement).style.getPropertyValue('--row')));
+	expect(rows.map((row) => ((row % 10) + 10) % 10)).toEqual([2, 7]);
+	await notes.fill('Line\n'.repeat(30));
+	await expect.poll(height).toBe(before + 7 * 24);
+	expect(await notes.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+	await expectAccessible(page);
+});
+
+test('text pasted past the limit stays whole, says so, and holds back the form', async ({ page }) => {
+	await page.goto('/docs/text-area');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const summary = page.getByLabel('Summary for the shelf card');
+	const valid = () => summary.evaluate((el: HTMLTextAreaElement) => el.checkValidity());
+	await summary.fill('x'.repeat(95));
+	await expect(summary).toHaveValue('x'.repeat(95));
+	await expect(summary).toHaveAttribute('aria-invalid', 'true');
+	await expect(summary).toHaveAccessibleDescription(/Keep it to 80 characters\./);
+	expect(await valid()).toBe(false);
+	await summary.fill('x'.repeat(79));
+	await expect(summary).not.toHaveAttribute('aria-invalid', 'true');
+	expect(await valid()).toBe(true);
+	await expect(page.getByRole('status').filter({ hasText: '1 character left' })).toHaveCount(1);
+});
+
+test('a text area sends its form from the keyboard, not on Enter or when empty', async ({ page }) => {
+	await page.goto('/docs/text-area');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const message = page.getByLabel('Message to the librarian');
+	const sent = page.getByText('Message sent', { exact: true });
+	await message.focus();
+	await page.keyboard.press('ControlOrMeta+Enter');
+	await expect(message).toHaveAttribute('aria-invalid', 'true');
+	await expect(sent).toHaveCount(0);
+	await page.keyboard.type('Salaam');
+	await page.keyboard.press('Enter');
+	await expect(message).toHaveValue('Salaam\n');
+	await page.keyboard.press('ControlOrMeta+Enter');
+	await expect(sent.first()).toBeVisible();
+	await expect(message).toHaveValue('');
+	await expect(message).toBeFocused();
+	await expect(message).not.toHaveAttribute('aria-invalid', 'true');
 });
 
 test('password shows and hides, warns about Caps Lock and ticks its rules', async ({ page }) => {
@@ -1456,27 +1506,39 @@ test('file drop uploads each file, retries a failed one and says why one was lef
 	await expect(row('corner.png')).toHaveCount(0);
 
 	await input.setInputFiles([{ ...picture, name: 'notes.txt', mimeType: 'text/plain' }]);
-	await expect(page.getByText('notes.txt is a kind of file we can’t take.')).toBeVisible();
+	// The same words are also read out for a moment, so look at the one people see.
+	await expect(demo.locator('.kit-field-error')).toHaveText('notes.txt is a kind of file we can’t take.');
 	await expect(row('lake.jpg')).toBeVisible();
 	await expectAccessible(page);
 });
 
-test('an upload fills its whole row from the left, then clears', async ({ page }) => {
+test('dots fill the whole row from the left as a file uploads, then clear', async ({ page }) => {
 	await page.goto('/docs/file-drop');
 	const card = page.locator('.kit-files-field .card').first();
-	const fill = () =>
+	/** How far across the row there are dots, and how much of its height they cover. */
+	const dots = () =>
 		card.evaluate((row) => {
-			const bar = row.querySelector('.bar')!;
-			const [a, b] = [row, bar].map((element) => element.getBoundingClientRect().height);
-			const shift = parseFloat(getComputedStyle(bar, '::after').translate) || 0;
-			return { short: a - b, shift, opacity: +getComputedStyle(bar).opacity };
+			const canvas = row.querySelector('canvas')!;
+			const { width, height } = canvas;
+			if (!width || !height) return { across: 0, down: 0, short: 0 };
+			const { data } = canvas.getContext('2d')!.getImageData(0, 0, width, height);
+			let [across, down] = [0, 0];
+			for (let i = 3; i < data.length; i += 4) {
+				if (!data[i]) continue;
+				across = Math.max(across, ((i >> 2) % width) / width);
+				down = Math.max(down, Math.floor((i >> 2) / width) / height);
+			}
+			return { across, down, short: row.clientHeight - canvas.clientHeight };
 		});
 	await expect(card).toContainText('Uploading');
-	expect((await fill()).short).toBeLessThanOrEqual(2);
-	const start = (await fill()).shift;
-	await expect.poll(async () => (await fill()).shift).toBeGreaterThan(start);
+	await expect.poll(async () => (await dots()).across).toBeGreaterThan(0.2);
+	const early = await dots();
+	expect(early.short).toBe(0);
+	await expect.poll(async () => (await dots()).across).toBeGreaterThan(early.across);
 	await expect(card).toContainText('Uploaded');
-	await expect.poll(async () => (await fill()).opacity).toBe(0);
+	await expect.poll(async () => (await dots()).across).toBeGreaterThan(0.97);
+	expect((await dots()).down).toBeGreaterThan(0.85);
+	await expect(card.locator('.bar')).toHaveCSS('opacity', '0');
 });
 
 test('on a phone a failed upload still says so in full', async ({ page }) => {
@@ -1637,6 +1699,8 @@ test('hold button needs the whole hold, and a second press from a screen reader'
 	await button.hover();
 	await page.mouse.down();
 	await page.waitForTimeout(400);
+	// Shrinking made its words jump just after the press.
+	expect(await button.evaluate((el) => el.matches(':active') && getComputedStyle(el).scale)).toBe('1');
 	await page.mouse.up();
 	await page.waitForTimeout(1200);
 	await expect(done).toHaveCount(0);
@@ -1896,7 +1960,7 @@ test('a field with an error is red all over: message, border and focus ring', as
 	await expect(box).toHaveCSS('outline', `2px solid ${red}`);
 	await expect(stage.getByText('Add a name first.').first()).toHaveCSS('color', red);
 	await stage.getByRole('textbox').fill('Hunayn');
-	await expect(box).toHaveCSS('outline-color', 'rgb(77, 124, 15)');
+	await expect(box).toHaveCSS('outline-color', 'rgb(90, 154, 0)');
 
 	await page.goto('/docs/code-field');
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);

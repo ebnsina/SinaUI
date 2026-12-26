@@ -122,6 +122,11 @@
 		-webkit-touch-callout: none;
 	}
 
+	/* The fill shows the press. Shrinking too makes the words jump when it settles. */
+	.kit-button.hold:active {
+		scale: 1;
+	}
+
 	.fill {
 		position: absolute;
 		inset: -1px;

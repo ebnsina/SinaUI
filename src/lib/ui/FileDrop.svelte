@@ -13,6 +13,7 @@
 		FileInputTrigger,
 		formatFileSize
 	} from '@ui-sdk/svelte/file-input';
+	import DitherFill from './DitherFill.svelte';
 	import FieldMessage from './FieldMessage.svelte';
 
 	type Reason = 'file-type' | 'file-too-large' | 'file-too-small' | 'too-many-files';
@@ -256,8 +257,9 @@
 									aria-valuenow={state === 'sending' && part !== null
 										? Math.round(part * 100)
 										: undefined}
-									style:--part={part ?? 0}
-								></span>
+								>
+									<DitherFill part={part ?? 0} running={state === 'sending'} />
+								</span>
 							{/if}
 						</div>
 					</div>
@@ -490,7 +492,7 @@
 		gap: 0.375rem;
 	}
 
-	/* Behind the whole row, pushed across as the file goes up. It fades once there is a result. */
+	/* Dots behind the whole row, filling it as the file goes up. They fade once there is a result. */
 	.bar {
 		position: absolute;
 		inset: 0;
@@ -499,20 +501,6 @@
 		border-radius: inherit;
 		opacity: 0;
 		transition: opacity var(--kit-slow) var(--kit-ease) var(--kit-fast);
-
-		&::after {
-			position: absolute;
-			inset: 0;
-			border-inline-end: 2px solid var(--kit-accent);
-			background: var(--kit-accent-fill);
-			content: '';
-			translate: calc((var(--part) - 1) * 100%);
-			transition: translate var(--kit-base) linear;
-		}
-	}
-
-	:global([dir='rtl']) .bar::after {
-		translate: calc((1 - var(--part)) * 100%);
 	}
 
 	.sending .bar {
@@ -520,7 +508,16 @@
 		transition-delay: 0s;
 	}
 
-	/* Gray is too faint on the tint. */
+	/* Gray is too faint on the dots, and the words keep a little clear space around them. */
+	.sending .words {
+		text-shadow:
+			0 0 1px var(--kit-surface),
+			0 0 2px var(--kit-surface),
+			0 0 3px var(--kit-surface),
+			0 0 4px var(--kit-surface),
+			0 0 6px var(--kit-surface);
+	}
+
 	.sending .facts {
 		color: var(--kit-ink);
 	}
@@ -647,7 +644,7 @@
 		}
 
 		.kit-files-zone[data-dragging] {
-			border-color: var(--kit-accent);
+			border-color: var(--kit-accent-edge);
 			background: var(--kit-fill);
 		}
 

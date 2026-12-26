@@ -94,14 +94,14 @@
 		.kit-slider-fill {
 			height: 100%;
 			border-radius: inherit;
-			background: var(--kit-accent);
+			background: var(--kit-accent-edge);
 		}
 
 		.kit-slider-thumb {
 			box-sizing: border-box;
 			width: 1.25rem;
 			height: 1.25rem;
-			border: 2px solid var(--kit-accent);
+			border: 2px solid var(--kit-accent-edge);
 			border-radius: var(--kit-radius-small);
 			background: var(--kit-surface);
 			box-shadow: none;

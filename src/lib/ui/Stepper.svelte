@@ -420,13 +420,13 @@
 		}
 
 		.kit-step.now .kit-step-mark {
-			border-color: var(--kit-accent);
+			border-color: var(--kit-accent-edge);
 			background: var(--kit-accent);
 			color: var(--kit-on-accent);
 		}
 
 		.kit-step.complete .kit-step-mark {
-			border-color: var(--kit-accent);
+			border-color: var(--kit-accent-edge);
 			color: var(--kit-accent-ink);
 			transition-delay: 0s;
 		}
@@ -454,7 +454,7 @@
 		.kit-step-line::after {
 			position: absolute;
 			inset: 0;
-			background: var(--kit-accent);
+			background: var(--kit-accent-edge);
 			scale: 0 1;
 			transform-origin: left;
 			transition: scale var(--kit-slow) var(--kit-ease);
