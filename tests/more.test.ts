@@ -270,6 +270,9 @@ test('a setting in a menu changes without closing it', async ({ page }) => {
 	await page.getByRole('button', { name: 'Maryam Ali' }).click();
 	const theme = page.getByRole('group', { name: 'Theme' });
 	await expect(theme.getByRole('menuitemradio', { name: 'System' })).toBeChecked();
+	const menu = (await page.getByRole('menu').boundingBox())!;
+	const last = (await theme.getByRole('menuitemradio', { name: 'Dark' }).locator('svg').boundingBox())!;
+	expect(last.x + last.width).toBeLessThan(menu.x + menu.width - 8);
 	await theme.getByRole('menuitemradio', { name: 'Dark' }).click();
 	await expect(theme.getByRole('menuitemradio', { name: 'Dark' })).toBeChecked();
 	await expect(theme.getByRole('menuitemradio', { name: 'System' })).not.toBeChecked();

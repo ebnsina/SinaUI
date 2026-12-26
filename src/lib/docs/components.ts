@@ -815,7 +815,8 @@ export const components: ComponentDoc[] = [
 			['description', 'Optional. Read out after the title.'],
 			['open', 'Bindable.'],
 			['actions', 'A snippet for the buttons at the bottom right.'],
-			['alert', 'For a question that needs an answer. ConfirmDialog uses it.']
+			['alert', 'For a question that needs an answer. ConfirmDialog uses it.'],
+			['wide', 'More room, for a longer form with fields side by side.']
 		]
 	},
 	{

@@ -286,6 +286,7 @@
 			place-items: center;
 			width: var(--kit-row);
 			height: var(--kit-row);
+			padding: 0;
 			border-radius: max(0px, var(--kit-radius-layer) - 5px);
 			outline: none;
 			color: var(--kit-ink-muted);
