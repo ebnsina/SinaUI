@@ -146,6 +146,34 @@ test('the color reaches what is current or chosen, not only buttons', async ({ p
 	expect(await seen('multi-select', '.chip', 'background-color')).toBe(near(tint));
 });
 
+test('docs content sits on a sheet lighter than the page, with the same space on every side', async ({ page }) => {
+	for (const colorScheme of ['light', 'dark'] as const) {
+		await page.emulateMedia({ colorScheme });
+		await page.goto('/docs/button');
+		const seen = await page.evaluate(() => {
+			const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+			const gray = (element: Element) => {
+				pixel.fillStyle = getComputedStyle(element).backgroundColor;
+				pixel.fillRect(0, 0, 1, 1);
+				return pixel.getImageData(0, 0, 1, 1).data[0];
+			};
+			const sheet = document.querySelector('article')!;
+			const outer = sheet.getBoundingClientRect();
+			const first = sheet.querySelector('section')!.getBoundingClientRect();
+			const last = sheet.lastElementChild!.getBoundingClientRect();
+			return {
+				page: gray(document.body),
+				sheet: gray(sheet),
+				space: [first.top - outer.top, first.left - outer.left, outer.right - first.right, outer.bottom - last.bottom]
+			};
+		});
+		expect(seen.sheet).toBeGreaterThan(seen.page);
+		if (colorScheme === 'light') expect(seen.sheet).toBe(255);
+		// 3rem and the border.
+		expect(seen.space.map(Math.round)).toEqual([49, 49, 49, 49]);
+	}
+});
+
 test('a color picked in the theme dropdown reaches buttons and is remembered', async ({ page }) => {
 	await page.goto('/docs/theming');
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);

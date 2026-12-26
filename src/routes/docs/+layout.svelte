@@ -93,8 +93,18 @@
 		--edge: max(1.5rem, (100% - 88rem) / 2);
 		display: grid;
 		grid-template-columns: calc(var(--edge) + 13rem) minmax(0, 1fr) calc(var(--edge) + 11rem);
-		gap: 3.5rem;
+		gap: 2rem;
 		padding-top: 2rem;
+	}
+
+	/* The page is a quiet gray in light, and the content is a sheet on it, a step lighter in both themes. */
+	:global(html:has(.docs) body) {
+		background: light-dark(color-mix(in srgb, var(--kit-fill) 70%, var(--kit-bg)), var(--kit-bg));
+	}
+
+	:global(html:has(.docs) footer) {
+		margin-top: 0;
+		background: none;
 	}
 
 	nav {
@@ -187,7 +197,7 @@
 	}
 
 	a[aria-current] {
-		background: var(--kit-accent-fill);
+		background: color-mix(in srgb, var(--kit-ink) 5%, var(--kit-accent-fill));
 		color: var(--kit-accent-ink);
 		font-weight: 500;
 	}
@@ -202,7 +212,13 @@
 		display: grid;
 		gap: 3rem;
 		min-width: 0;
-		padding-bottom: 2rem;
+		/* The gap around the two fades below is the space above and under the content. */
+		padding: 0 3rem;
+		border: 1px solid var(--kit-line);
+		border-radius: var(--kit-radius-panel);
+		background: var(--kit-surface);
+		/* What sits on the sheet, like the ring around an avatar, blends into it. */
+		--kit-bg: var(--kit-surface);
 	}
 
 	/* The page itself fades at the top and bottom of the window. Neither takes any room. */
@@ -217,7 +233,7 @@
 
 	article::before {
 		top: 0;
-		margin-block: -2.5rem -3rem;
+		margin-block: 0 -3rem;
 		background: linear-gradient(var(--kit-bg), transparent);
 	}
 
@@ -266,7 +282,7 @@
 
 	@media (hover: hover) and (pointer: fine) {
 		a:hover {
-			background: var(--kit-fill);
+			background: color-mix(in srgb, var(--kit-ink) 5%, transparent);
 		}
 	}
 
@@ -284,8 +300,16 @@
 	@media (max-width: 56rem) {
 		.docs {
 			grid-template-columns: minmax(0, 1fr);
-			gap: 2.5rem;
+			gap: 1.5rem;
 			padding: 1rem 1.5rem 0;
+		}
+
+		/* From edge to edge, so the text keeps its width. */
+		article {
+			margin-inline: -1.5rem;
+			padding-inline: 1.5rem;
+			border-inline: 0;
+			border-radius: 0;
 		}
 
 		nav {
