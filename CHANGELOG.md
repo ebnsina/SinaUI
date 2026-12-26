@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). A new major version is the only one that changes how a component you already use works.
 
+## [Unreleased]
+
+### Changed
+
+- Badge: `dot="live"` is a small spinner now, not a pulsing dot.
+
 ## [1.0.0] - 2026-12-26
 
 Sixty components, ready to build on. From here on, how they are used stays the same until 2.0.

@@ -1,17 +1,10 @@
+@import '@fontsource-variable/figtree';
 @import '@fontsource-variable/geist-mono';
 @import '@ui-sdk/core/web.css';
 @import './lib/ui/kit.css';
 
-/* Grotesk is the file's default cut. */
-@font-face {
-	font-family: 'Timeless Sans';
-	src: url('/fonts/timeless/TimelessSansVF.woff2') format('woff2');
-	font-weight: 100 900;
-	font-display: swap;
-}
-
 :root {
-	--font: 'Timeless Sans', system-ui, sans-serif;
+	--font: 'Figtree Variable', system-ui, sans-serif;
 	--font-code: 'Geist Mono Variable', ui-monospace, monospace;
 	--ui-font-sans: var(--font);
 	--ui-font-mono: var(--font-code);

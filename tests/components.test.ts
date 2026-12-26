@@ -251,7 +251,7 @@ test('nothing overflows a phone', async ({ page }) => {
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
-test('text is set in Timeless and code in Geist Mono', async ({ page }) => {
+test('text is set in Figtree and code in Geist Mono', async ({ page }) => {
 	const families = await page.evaluate(() => [
 		...new Set(
 			[...document.querySelectorAll('body *')]
@@ -262,7 +262,7 @@ test('text is set in Timeless and code in Geist Mono', async ({ page }) => {
 				.map((el) => getComputedStyle(el).fontFamily)
 		)
 	]);
-	expect(families).toEqual(['"Timeless Sans", system-ui, sans-serif']);
+	expect(families).toEqual(['"Figtree Variable", system-ui, sans-serif']);
 	const code = await page.evaluate(() => {
 		const el = document.body.appendChild(document.createElement('code'));
 		return getComputedStyle(el).fontFamily;
@@ -2132,6 +2132,16 @@ test('the badge after a removed one never jumps', async ({ page }) => {
 	});
 	expect(jumps.moved).toBeGreaterThan(20);
 	expect(jumps.end).toBeLessThan(4);
+});
+
+test('a live badge spins instead of pulsing, slower with reduced motion', async ({ page }) => {
+	await page.goto('/docs/badge');
+	const live = page.locator('.badge', { hasText: 'Being copied' });
+	await expect(live.locator('.dot')).toHaveCount(0);
+	await expect(live.locator('.spinner path')).toHaveCount(8);
+	await expect(live.locator('.spinner')).toHaveCSS('animation-duration', '0.8s');
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(live.locator('.spinner')).toHaveCSS('animation-duration', '3s');
 });
 
 test('a badge with one digit is square', async ({ page }) => {

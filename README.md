@@ -51,12 +51,12 @@ Needs Node 24 and pnpm 11: `pnpm install`, then `pnpm dev`.
 - Components are in `src/lib/ui`, their docs entries in `src/lib/docs/components.ts`, the site in `src/routes`.
 - The `sinaui-cli` package is in `cli/`. It reads components from the live site, so new ones need no new release. Publish it only when the command itself changes: `cd cli && npm publish`.
 - The product name is set in `src/lib/brand.ts`.
-- All text uses [Timeless Sans](https://www.timeless.co/type), which is licensed and not in this repository. Put `TimelessSansVF.woff2` in `static/fonts/timeless/`. Without it, the system font is used.
+- All text uses [Figtree](https://github.com/erikdkennedy/figtree), and code uses Geist Mono. Both come from npm.
 
 ## Deployment
 
-Every push to `main` runs the tests, then publishes the site to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, set Pages to "GitHub Actions" once. The font comes from the repository secrets `TIMELESS_1` to `TIMELESS_7`: the file in base64, cut into 45,000-character parts.
+Every push to `main` runs the tests, then publishes the site to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, set Pages to "GitHub Actions" once.
 
 ## License
 
-[MIT](LICENSE). Timeless Sans, the site's font, has its own license and is not included.
+[MIT](LICENSE).

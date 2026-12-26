@@ -26,8 +26,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-        with:
-          font: ${{ secrets.TIMELESS_1 }}${{ secrets.TIMELESS_2 }}${{ secrets.TIMELESS_3 }}${{ secrets.TIMELESS_4 }}${{ secrets.TIMELESS_5 }}${{ secrets.TIMELESS_6 }}${{ secrets.TIMELESS_7 }}
       - run: pnpm check
       # Uses the Chrome that comes with the runner.
       - run: pnpm test --shard ${{ matrix.part }}/5
@@ -40,8 +38,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-        with:
-          font: ${{ secrets.TIMELESS_1 }}${{ secrets.TIMELESS_2 }}${{ secrets.TIMELESS_3 }}${{ secrets.TIMELESS_4 }}${{ secrets.TIMELESS_5 }}${{ secrets.TIMELESS_6 }}${{ secrets.TIMELESS_7 }}
       - run: pnpm build
         env:
           BASE_PATH: /${{ github.event.repository.name }}
