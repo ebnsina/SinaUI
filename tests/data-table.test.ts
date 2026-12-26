@@ -120,3 +120,10 @@ test('on a phone the table scrolls inside its frame, and the first column stays'
 	await expect.poll(fade).toBe(false);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
+
+test('a row added to the same list shows at once', async ({ page }) => {
+	const scholars = table(page, 'Scholars');
+	await page.getByRole('searchbox', { name: 'Find a scholar' }).fill('Omar Khayyam');
+	await scholars.getByRole('button', { name: 'Add this scholar' }).click();
+	await expect(scholars.locator('tbody')).toContainText('Not known');
+});
