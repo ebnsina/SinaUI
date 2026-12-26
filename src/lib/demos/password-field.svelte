@@ -4,4 +4,4 @@
 	let password = $state('ink-and-paper');
 </script>
 
-<PasswordField label="Password" bind:value={password} />
+<PasswordField label="Password" placeholder="••••••••••" bind:value={password} />

@@ -10,6 +10,8 @@
 	type Props = {
 		label: string;
 		value?: string;
+		/** An example of the length, like "••••••••••". */
+		placeholder?: string;
 		/** For choosing a password. Password managers then offer to make one. */
 		fresh?: boolean;
 		/** What a new password needs. Each one ticks itself off. */
@@ -29,6 +31,7 @@
 	let {
 		label,
 		value = $bindable(''),
+		placeholder,
 		fresh = false,
 		rules = [],
 		hint,
@@ -50,7 +53,7 @@
 		{...rest}
 	>
 		{#snippet children(state)}
-			<PasswordInputControl class="kit-bare" />
+			<PasswordInputControl class="kit-bare" {placeholder} />
 			<span class="caps" role="status">{state.capsLock ? capsLabel : ''}</span>
 			<PasswordInputToggle class="kit-password-eye kit-touch" aria-label={showLabel}>
 				<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

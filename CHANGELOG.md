@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- NumberField: `placeholder` shows an example while it is empty.
+- NumberField, PasswordField: `placeholder` shows an example while it is empty.
 - Sidebar: `hideCollapseLabel` leaves only the icon on the button that folds it, and puts it on the same row as the footer.
 - Card: `icon` puts a logo or an icon before the title.
 - Menu: an item with `choices` is a setting, with one icon for each choice, like a theme.
