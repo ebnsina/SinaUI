@@ -1,5 +1,6 @@
 <script lang="ts" generics="Tab extends { value: string; label: string; disabled?: boolean }">
-	import type { Snippet } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/svelte/tabs';
 	import GlidingHeight from './GlidingHeight.svelte';
 
@@ -19,6 +20,19 @@
 	// Only a tab change glides. Resizing the window must follow at once.
 	let gliding = $state(false);
 
+	let scroller: HTMLElement;
+
+	/** Brings a half hidden tab all the way in. Only the row of tabs scrolls, never the page. */
+	async function reveal() {
+		await tick();
+		const tab = scroller.querySelector<HTMLElement>('[data-selected]');
+		if (!tab) return;
+		const [row, at] = [scroller.getBoundingClientRect(), tab.getBoundingClientRect()];
+		const room = 40;
+		const by = Math.min(0, at.left - row.left - room) || Math.max(0, at.right - row.right + room);
+		scroller.scrollBy({ left: by, behavior: instant || prefersReducedMotion.current ? 'instant' : 'smooth' });
+	}
+
 	function follow(next: string | null) {
 		const place = (value: string | null) => tabs.findIndex((tab) => tab.value === value);
 		direction = place(next) < place(value) ? -1 : 1;
@@ -34,14 +48,20 @@
 		instant = details.source === 'keyboard';
 		gliding = !instant;
 		follow(next);
+		void reveal();
 	}}
 >
-	<TabsList aria-label={label} class="kit-tabs-list">
-		<TabsIndicator class="kit-tabs-indicator" />
-		{#each tabs as tab (tab.value)}
-			<TabsTab value={tab.value} disabled={tab.disabled} class="kit-tab">{tab.label}</TabsTab>
-		{/each}
-	</TabsList>
+	<div class="kit-tabs-frame">
+		<!-- What scrolls sits inside the frame, so the fade never touches the background. -->
+		<div class="kit-tabs-scroll kit-fade" bind:this={scroller}>
+			<TabsList aria-label={label} class="kit-tabs-list">
+				<TabsIndicator class="kit-tabs-indicator" />
+				{#each tabs as tab (tab.value)}
+					<TabsTab value={tab.value} disabled={tab.disabled} class="kit-tab">{tab.label}</TabsTab>
+				{/each}
+			</TabsList>
+		</div>
+	</div>
 	<GlidingHeight bind:gliding>
 		{#each tabs as tab (tab.value)}
 			<TabsPanel value={tab.value} class="kit-tabs-panel">{@render panel(tab)}</TabsPanel>
@@ -58,18 +78,31 @@
 			min-width: 0;
 		}
 
+		.kit-tabs-frame {
+			justify-self: start;
+			min-width: 0;
+			max-width: 100%;
+			border-radius: var(--kit-radius-control);
+			background: var(--kit-fill);
+		}
+
+		.kit-tabs-scroll {
+			border-radius: inherit;
+			scrollbar-width: none;
+		}
+
+		/* As wide as its tabs, so the marker reaches the ones out of view. */
 		.kit-tabs-list {
 			position: relative;
 			display: flex;
 			gap: 0;
-			justify-self: start;
-			max-width: 100%;
+			box-sizing: border-box;
+			width: max-content;
 			height: auto;
 			padding: 3px;
-			overflow-x: auto;
 			border: 0;
-			border-radius: var(--kit-radius-control);
-			background: var(--kit-fill);
+			border-radius: 0;
+			background: none;
 		}
 
 		.kit-tabs-indicator {
@@ -125,7 +158,7 @@
 			outline: none;
 		}
 
-		.kit-tabs-list:has(.kit-tab:focus-visible) {
+		.kit-tabs-frame:has(.kit-tab:focus-visible) {
 			outline: var(--kit-ring);
 			outline-offset: 2px;
 		}

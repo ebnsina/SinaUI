@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
 	import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { components, groups } from '#lib/docs/components.ts';
 	import { searchGroups } from '#lib/docs/search.ts';
+	import EdgeBar from '#lib/site/EdgeBar.svelte';
 	import { link } from '#lib/site/link.ts';
 	import type { LayoutProps } from './$types';
 
@@ -20,19 +20,6 @@
 			(item) => item.href === page.url.pathname
 		)?.label ?? 'All pages'
 	);
-
-	/** The bar at the edge of the window, level with the open page. It only travels once it has a place. */
-	let list: HTMLElement;
-	let listHeight = $state(0);
-	let bar = $state<number>();
-	let moving = $state(false);
-
-	$effect(() => {
-		void [page.url.pathname, listHeight];
-		const open = list.querySelector<HTMLElement>('a[aria-current]');
-		moving = untrack(() => bar) !== undefined;
-		bar = open ? open.offsetTop + open.offsetHeight / 2 : undefined;
-	});
 
 	/** The page's own sections, listed on the right. */
 	let article: HTMLElement;
@@ -63,13 +50,13 @@
 
 <div class="docs">
 	<nav class="pages-nav kit-fade" aria-label="Docs">
-		{#if bar !== undefined}<span class={['bar', { moving }]} style:--at="{bar}px"></span>{/if}
 		<button class="toggle" type="button" aria-expanded={open} aria-controls="docs-pages" onclick={() => (open = !open)}>
 			{here}
 			<HugeiconsIcon icon={ArrowDown01Icon} size={18} />
 		</button>
+		<EdgeBar side="left" current={page.url.pathname} />
 		<div class={['pages', { open }]} id="docs-pages">
-			<div class="list" bind:this={list} bind:clientHeight={listHeight}>
+			<div class="list">
 				<ul>
 					{#each guides as guide (guide.href)}{@render entry(guide.href, guide.label)}{/each}
 				</ul>
@@ -87,6 +74,7 @@
 	<article bind:this={article}>{@render children()}</article>
 	<nav class="here kit-fade" aria-labelledby="on-this-page">
 		<h2 id="on-this-page">On this page</h2>
+		<EdgeBar side="right" current={[current, sections]} />
 		<ul>
 			{#each sections as section (section.id)}
 				<li>
@@ -129,30 +117,16 @@
 		margin-left: auto;
 	}
 
+	/* Mirrors the list on the left: its text and its bar are on the window's side. */
 	.here {
+		margin-right: 0;
+		padding-right: 0;
+		text-align: right;
+	}
+
+	.here > :is(h2, ul) {
+		box-sizing: border-box;
 		width: 11rem;
-	}
-
-	/* Shorter than the row beside it, and flush with the window. */
-	.bar {
-		position: absolute;
-		top: -0.625rem;
-		left: 0;
-		width: 3px;
-		height: 1.25rem;
-		border-radius: 0 var(--kit-radius-mark) var(--kit-radius-mark) 0;
-		background: var(--kit-accent-edge);
-		translate: 0 var(--at);
-	}
-
-	.bar.moving {
-		transition: translate var(--kit-settle) var(--kit-spring);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.bar.moving {
-			transition: none;
-		}
 	}
 
 	.toggle {
@@ -312,11 +286,6 @@
 			grid-template-columns: minmax(0, 1fr);
 			gap: 2.5rem;
 			padding: 1rem 1.5rem 0;
-		}
-
-		/* The list is behind a button here. */
-		.bar {
-			display: none;
 		}
 
 		nav {

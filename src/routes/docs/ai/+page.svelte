@@ -39,13 +39,13 @@
 		Save it as <code>.claude/skills/{brand.slug}/SKILL.md</code>, or wherever your
 		agent keeps its skills.
 	</p>
-	<Code label="agent skill" code={skill} />
+	<Code lang="text" label="agent skill" code={skill} />
 	<p><a href={link('/skill.md')} data-sveltekit-reload>Open the skill as a file</a></p>
 </section>
 
 <section>
 	<h2 id="prompts">Prompts to start from</h2>
-	{#each prompts as prompt, i (prompt)}<Code label="prompt {i + 1}" code={prompt} />{/each}
+	{#each prompts as prompt, i (prompt)}<Code lang="text" label="prompt {i + 1}" code={prompt} />{/each}
 </section>
 
 <style>

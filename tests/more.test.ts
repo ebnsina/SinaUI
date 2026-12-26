@@ -1,0 +1,272 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { settle } from './settle.ts';
+
+async function open(page: Page, slug: string) {
+	await page.goto(`/docs/${slug}`);
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	return page.locator('.stage').first();
+}
+
+const slugs = [
+	'calendar',
+	'card',
+	'carousel',
+	'chart',
+	'divider',
+	'empty-state',
+	'keyboard-key',
+	'navigation-menu',
+	'rating',
+	'sidebar',
+	'spinner',
+	'time-field',
+	'timeline',
+	'toggle',
+	'tree-view'
+];
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	for (const slug of slugs) {
+		test(`${colorScheme}: every example of ${slug} passes axe`, async ({ page }) => {
+			await page.emulateMedia({ colorScheme });
+			await open(page, slug);
+			await settle(page);
+			const axe = new AxeBuilder({ page }).include('.stage');
+			// A folder in a tree is named after itself, yet holds the text of all its children.
+			if (slug === 'tree-view') axe.disableRules('label-content-name-mismatch');
+			const { violations } = await axe.analyze();
+			expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+		});
+	}
+}
+
+for (const slug of slugs) {
+	test(`${slug} does not overflow a small phone`, async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 700 });
+		await open(page, slug);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+	});
+}
+
+test('a calendar picks with the keyboard and goes back to this month', async ({ page }) => {
+	const stage = await open(page, 'calendar');
+	await stage.locator('.kit-calendar-day[data-selected]').first().focus();
+	await page.keyboard.press('ArrowRight');
+	await page.keyboard.press('Enter');
+	await expect(stage.locator('.kit-calendar-day[data-selected]')).toHaveText('29');
+	await page.keyboard.press('PageDown');
+	await expect(stage.locator('.kit-calendar-heading')).toHaveText('January 2027');
+	await stage.getByRole('button', { name: 'Today' }).click();
+	const now = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
+	await expect(stage.locator('.kit-calendar-heading')).toHaveText(now);
+});
+
+test('a calendar range reaches into the next month, and closed days stay closed', async ({ page }) => {
+	await open(page, 'calendar');
+	const range = page.locator('.stage').nth(1);
+	await expect(range.locator('.kit-calendar-grid')).toHaveCount(2);
+	await expect(range.locator('.kit-calendar-day[data-selected]').first()).toBeVisible();
+	const several = page.locator('.stage').nth(2);
+	const friday = several.locator('.kit-calendar-day', { hasText: /^11$/ }).first();
+	await friday.click({ force: true });
+	await expect(friday).not.toHaveAttribute('data-selected');
+});
+
+test('the time field takes typed digits, moves on by itself and says when it is out of range', async ({
+	page
+}) => {
+	const stage = await open(page, 'time-field');
+	const hour = stage.getByRole('spinbutton', { name: 'hour' });
+	await hour.focus();
+	await page.keyboard.type('0245p');
+	await expect(hour).toHaveValue('02');
+	await expect(stage.getByRole('spinbutton', { name: 'minute' })).toHaveValue('45');
+	const visit = page.locator('.stage').nth(1);
+	await expect(visit.getByText('We are closed then.')).toBeVisible();
+	await visit.getByRole('spinbutton', { name: 'hour' }).focus();
+	await page.keyboard.type('0200');
+	await expect(visit.getByText('We are closed then.')).toBeHidden();
+	await expect(visit.getByText('We are open from 9 to 6.')).toBeVisible();
+});
+
+test('the digits of a time are never cut off', async ({ page }) => {
+	await open(page, 'time-field');
+	const cut = await page
+		.locator('.kit-time input')
+		.evaluateAll((all) => all.filter((one) => one.scrollWidth > one.clientWidth).length);
+	expect(cut).toBe(0);
+});
+
+test('stars answer to arrow keys and send one value', async ({ page }) => {
+	const stage = await open(page, 'rating');
+	await stage.getByRole('radio', { checked: true }).focus();
+	await page.keyboard.press('ArrowRight');
+	await expect(stage.getByRole('radio', { checked: true })).toHaveCount(1);
+	await expect(stage.getByRole('radio', { checked: true })).toBeFocused();
+	await expect(page.locator('.stage').nth(2).getByRole('img', { name: /4\.3 out of 5/ })).toBeVisible();
+});
+
+test('a toggle keeps its name and reports whether it is on', async ({ page }) => {
+	const stage = await open(page, 'toggle');
+	const star = stage.getByRole('button', { name: 'Star' });
+	await expect(star).toHaveAttribute('aria-pressed', 'true');
+	await star.focus();
+	await page.keyboard.press('Space');
+	await expect(star).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a tree opens, moves and closes with arrow keys', async ({ page }) => {
+	const stage = await open(page, 'tree-view');
+	const item = (name: string) => stage.getByRole('treeitem', { name, exact: true });
+	await item('Medicine').focus();
+	await page.keyboard.press('ArrowRight');
+	await expect(item('Medicine')).toHaveAttribute('aria-expanded', 'true');
+	await page.keyboard.press('ArrowRight');
+	await expect(item('The Canon of Medicine')).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(item('The Canon of Medicine')).toHaveAttribute('aria-selected', 'true');
+	await page.keyboard.press('ArrowLeft');
+	await page.keyboard.press('ArrowLeft');
+	await expect(item('Medicine')).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('checking the last part of a folder checks the folder', async ({ page }) => {
+	await open(page, 'tree-view');
+	const tree = page.locator('.stage').nth(1);
+	const book = tree.getByRole('treeitem').first();
+	await expect(book).toHaveAttribute('aria-checked', 'mixed');
+	await tree.getByText('Notes in the margin').click();
+	await expect(book).toHaveAttribute('aria-checked', 'true');
+	await page.keyboard.press('Space');
+	await expect(book).toHaveAttribute('aria-checked', 'mixed');
+});
+
+test('the carousel turns by button and bar, and stops at its ends', async ({ page }) => {
+	const stage = await open(page, 'carousel');
+	const back = stage.getByRole('button', { name: 'Previous' });
+	await expect(back).toHaveAttribute('aria-disabled', 'true');
+	await stage.getByRole('button', { name: 'Next' }).click();
+	const bars = stage.locator('.kit-carousel-page');
+	await expect(bars).toHaveCount(4);
+	await expect(bars.nth(1)).toHaveAttribute('data-selected', '');
+	await bars.nth(3).click();
+	await expect(bars.nth(3)).toHaveAttribute('data-selected', '');
+	await expect(stage.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-disabled', 'true');
+});
+
+test('a carousel that turns by itself can be stopped', async ({ page }) => {
+	await open(page, 'carousel');
+	const stage = page.locator('.stage').nth(2);
+	await stage.getByRole('button', { name: 'Pause' }).click();
+	await expect(stage.getByRole('button', { name: 'Play' })).toBeVisible();
+});
+
+test('a chart says its numbers by pointer and key, and never hides its last series', async ({ page }) => {
+	const stage = await open(page, 'chart');
+	const plot = stage.getByRole('img', { name: 'Books lent and returned each month' });
+	await plot.focus();
+	await page.keyboard.press('ArrowRight');
+	await expect(page.locator('.kit-chart-tip')).toContainText('Lent');
+	await page.keyboard.press('Escape');
+	await stage.getByRole('button', { name: 'Returned' }).click();
+	await expect(stage.getByRole('button', { name: 'Returned' })).toHaveAttribute('aria-pressed', 'false');
+	await stage.getByRole('button', { name: 'Lent' }).click();
+	await expect(stage.getByRole('button', { name: 'Lent' })).toHaveAttribute('aria-pressed', 'true');
+	await stage.getByRole('button', { name: 'Show as table' }).click();
+	await expect(stage.getByRole('row', { name: 'Oct 520' })).toBeVisible();
+});
+
+test('a chart fills its box at every width', async ({ page }) => {
+	const stage = await open(page, 'chart');
+	for (const width of [1440, 700]) {
+		await page.setViewportSize({ width, height: 900 });
+		await expect
+			.poll(() =>
+				stage.locator('svg.ts-chart').evaluate((svg: SVGSVGElement) =>
+					Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width)
+				)
+			)
+			.toBeLessThan(1);
+	}
+});
+
+test('one menu panel serves every button, and Escape gives focus back', async ({ page }) => {
+	const stage = await open(page, 'navigation-menu');
+	const button = stage.getByRole('button', { name: 'Collections' });
+	await button.focus();
+	await page.keyboard.press('Enter');
+	await expect(stage.getByRole('link', { name: /Star charts/ })).toBeVisible();
+	await expect(page.locator('.kit-nav-view')).toHaveCount(1);
+	await page.keyboard.press('Escape');
+	await expect(stage.getByRole('link', { name: /Star charts/ })).toBeHidden();
+	await expect(button).toBeFocused();
+});
+
+test('on a phone the menu is a drawer with everything in it', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 800 });
+	const stage = await open(page, 'navigation-menu');
+	await stage.getByRole('button', { name: 'Menu' }).click();
+	const drawer = page.getByRole('dialog', { name: 'Menu' });
+	await expect(drawer.getByRole('link')).toHaveCount(7);
+	await expect(drawer.getByRole('link', { name: 'Lessons' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('a folded sidebar keeps its names for screen readers and its icons in place', async ({ page }) => {
+	const stage = await open(page, 'sidebar');
+	const icon = stage.getByRole('link', { name: 'Home' }).locator('svg');
+	const before = await icon.boundingBox();
+	await stage.getByRole('button', { name: 'Collapse' }).click();
+	await expect(stage.getByRole('button', { name: 'Expand' })).toHaveAttribute('aria-expanded', 'false');
+	await settle(page);
+	expect((await icon.boundingBox())?.x).toBe(before?.x);
+	const news = stage.getByRole('link', { name: 'News' });
+	expect((await news.boundingBox())?.width).toBeLessThan(60);
+	await stage.getByRole('button', { name: 'Books' }).click();
+	await expect(stage.getByRole('link', { name: 'On loan' })).toHaveAttribute('aria-current', 'page');
+	await expect(stage.getByRole('button', { name: 'Collapse' })).toBeVisible();
+});
+
+test('on a phone the sidebar is a drawer, and picking a page closes it', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 800 });
+	const stage = await open(page, 'sidebar');
+	await stage.getByRole('button', { name: 'Menu' }).click();
+	const drawer = page.getByRole('dialog', { name: 'Menu' });
+	await drawer.getByRole('link', { name: 'Readers' }).click();
+	await expect(drawer).toBeHidden();
+});
+
+test('an order moves to its next step', async ({ page }) => {
+	const stage = await open(page, 'timeline');
+	await expect(stage.locator('[aria-current="step"]')).toContainText('A copy is made');
+	await stage.getByRole('button', { name: 'Next step' }).click();
+	await expect(stage.locator('[aria-current="step"]')).toContainText('It is bound');
+});
+
+test('a card that is a link is one link with a short name', async ({ page }) => {
+	await open(page, 'card');
+	const link = page.locator('.stage').nth(1).getByRole('link');
+	await expect(link).toHaveCount(1);
+	await expect(link).toHaveAccessibleName('Gardens of Córdoba');
+});
+
+test('an empty state gives a way back', async ({ page }) => {
+	const stage = await open(page, 'empty-state');
+	await stage.getByRole('button', { name: 'Show all books' }).click();
+	await expect(stage.getByRole('listitem')).toHaveCount(3);
+});
+
+test('quick work never shows a spinner, slow work does', async ({ page }) => {
+	await open(page, 'spinner');
+	const stage = page.locator('.stage').nth(3);
+	await stage.getByRole('button', { name: 'Slow work' }).click();
+	await expect(stage.locator('.room > *')).toBeVisible();
+});
+
+test('a shown key goes down with the real one', async ({ page }) => {
+	const stage = await open(page, 'keyboard-key');
+	await page.keyboard.down('Shift');
+	await expect(stage.locator('kbd > .down')).toHaveCount(1);
+	await page.keyboard.up('Shift');
+	await expect(stage.locator('kbd > .down')).toHaveCount(0);
+});

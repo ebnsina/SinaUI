@@ -21,6 +21,14 @@
 	--kit-accent-ink: var(--kit-ink);
 	/* Something is wrong: the message, the field around it and its focus ring. */
 	--kit-danger: light-dark(#c81e1e, #f87171);
+	/* What kind of news it is, the same in every theme. Each reads at 4.5:1 on its own light tint. */
+	--kit-info: light-dark(#1d4ed8, #8ab4ff);
+	--kit-success: light-dark(#146c38, #62d394);
+	--kit-warning: light-dark(#8a4f00, #f2b84b);
+	/* The lines and bars of a chart, in this order. The third is faint: charts say it in words too. */
+	--kit-series-1: var(--kit-accent-edge);
+	--kit-series-2: var(--kit-control);
+	--kit-series-3: light-dark(#c4c4c4, #55555b);
 	--kit-raised: light-dark(#ffffff, #3d3d42);
 	--kit-line: light-dark(#e6e6e6, #2e2e32);
 	/* Only for empty checkboxes and switches, where the edge is all there is to see (3:1). */
@@ -93,6 +101,7 @@
 
 /* Each passes 4.5:1 with its text, and its edge 3:1 against every background here, in light and dark. */
 [data-accent] {
+	--kit-series-3: var(--kit-ink);
 	--kit-accent-active: color-mix(in srgb, var(--kit-accent) 88%, #000);
 	--kit-on-accent: #ffffff;
 	--kit-accent-fill: light-dark(
@@ -422,6 +431,18 @@
 	initial-value: 0px;
 }
 
+@property --fade-start {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --fade-end {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
 /* Done after 3rem of a range too long to finish: Chrome keeps a finished fade on
    even once the area has grown and no longer scrolls. */
 @keyframes kit-fade-top {
@@ -437,27 +458,59 @@
 	}
 }
 
+@keyframes kit-fade-start {
+	0.1%,
+	to {
+		--fade-start: 2.5rem;
+	}
+}
+
+@keyframes kit-fade-end {
+	from {
+		--fade-end: 2.5rem;
+	}
+}
+
 .kit-fade {
-	overflow-y: auto;
-	/* Keeps the row you move to clear of the fade. */
-	scroll-padding-block: 2.5rem;
+	overflow: auto;
+	/* Keeps what you move to clear of the fade. */
+	scroll-padding: 2.5rem;
 }
 
 @supports (animation-timeline: scroll()) {
 	.kit-fade {
-		mask-image: linear-gradient(
-			transparent,
-			#000 var(--fade-top),
-			#000 calc(100% - var(--fade-bottom)),
-			transparent
-		);
+		--fade-to: right;
+
+		mask-image:
+			linear-gradient(
+				transparent,
+				#000 var(--fade-top),
+				#000 calc(100% - var(--fade-bottom)),
+				transparent
+			),
+			linear-gradient(
+				to var(--fade-to),
+				transparent,
+				#000 var(--fade-start),
+				#000 calc(100% - var(--fade-end)),
+				transparent
+			);
+		mask-composite: intersect;
 		/* Scrolling drives it, but builds turn a missing duration into 0s, which breaks it. */
 		animation:
 			kit-fade-top 1s linear both,
-			kit-fade-bottom 1s linear both;
-		animation-timeline: scroll(self);
+			kit-fade-bottom 1s linear both,
+			kit-fade-start 1s linear both,
+			kit-fade-end 1s linear both;
+		animation-timeline: scroll(self block), scroll(self block), scroll(self inline), scroll(self inline);
 		animation-range:
 			0 3000rem,
+			calc(100% - 3rem) 100%,
+			0 3000rem,
 			calc(100% - 3rem) 100%;
+	}
+
+	[dir='rtl'] .kit-fade {
+		--fade-to: left;
 	}
 }

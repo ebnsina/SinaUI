@@ -138,7 +138,7 @@ async function main() {
 		console.log(`  ${(mine === undefined ? 'added' : 'updated').padEnd(8)}${path}`);
 	}
 	addStyles(options.dir);
-	install(items[0].dependencies, options['no-install']);
+	install(Object.assign({}, ...items.map((item) => item.dependencies)), options['no-install']);
 
 	console.log('\nDone.');
 	if (wanted.length && !options.all)

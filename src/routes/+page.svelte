@@ -2,7 +2,7 @@
 	import { Accordion } from '#lib';
 	import { brand } from '#lib/brand.ts';
 	import { components, groups } from '#lib/docs/components.ts';
-	import Code from '#lib/site/Code.svelte';
+	import Command from '#lib/site/Command.svelte';
 	import Head from '#lib/site/Head.svelte';
 	import HeroSearch from '#lib/site/HeroSearch.svelte';
 	import { link } from '#lib/site/link.ts';
@@ -90,7 +90,7 @@
 	<h2 id="closing">Start with <span>one component</span></h2>
 	<p class="lede">One command adds it to your project, with everything it needs.</p>
 	<div class="command">
-		<Code label="install command" code="{brand.command} add button" />
+		<Command label="install command" kind="run" text="{brand.command.replace('npx ', '')} add button" />
 	</div>
 	<div class="actions">
 		<a class="kit-button solid" href={link('/docs')}>Browse components</a>

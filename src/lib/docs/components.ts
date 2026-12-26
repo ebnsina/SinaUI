@@ -1,4 +1,4 @@
-import { dependencies } from '../../../package.json';
+import { dependencies, devDependencies } from '../../../package.json';
 
 type Row = [name: string, meaning: string];
 
@@ -227,6 +227,31 @@ export const components: ComponentDoc[] = [
 			['area', 'A snippet to right-click or press and hold, instead of a button.'],
 			['align', 'start, center or end of the button. Start by default.'],
 			['class', 'Button looks and sizes, like solid, ghost, small or square.']
+		]
+	},
+	{
+		slug: 'toggle',
+		file: 'Toggle',
+		name: 'Toggle',
+		group: 'Actions',
+		summary: 'A button that stays on until you press it again.',
+		motion: 'The icon dips and fills in. The color follows.',
+		pattern: apg('button'),
+		examples: [
+			{ demo: 'toggle-icon', title: 'Icon alone', text: 'For a row of them, where the shapes speak for themselves.' },
+			{ demo: 'toggle-sizes', title: 'Sizes', text: 'The same three as a button, so they stand in one row.' },
+			{ demo: 'toggle-disabled', title: 'Disabled', text: 'Keeps showing whether it is on.' }
+		],
+		keys: [
+			['Enter, Space', 'Turn it on or off']
+		],
+		props: [
+			['label', 'Stays the same in both states. Screen readers say whether it is on.'],
+			['pressed', 'Bindable.'],
+			['icon', 'Optional. Fills in while it is on.'],
+			['hideLabel', 'Shows the icon alone. The label still names it.'],
+			['size', '"medium" by default, or "small" or "large".'],
+			['disabled', 'Can’t be pressed.']
 		]
 	},
 	{
@@ -674,6 +699,93 @@ export const components: ComponentDoc[] = [
 		]
 	},
 	{
+		slug: 'calendar',
+		file: 'Calendar',
+		name: 'Calendar',
+		group: 'Inputs',
+		summary: 'A month that is always open, for one day, a stretch or several.',
+		motion: 'A new month slides in from the side it lies on. With the keyboard it is there at once.',
+		pattern: apg('dialog-modal/examples/datepicker-dialog'),
+		examples: [
+			{ demo: 'calendar-range', title: 'A stretch of days', text: 'Pick the first and the last. With two months in view, a stay over New Year fits.' },
+			{ demo: 'calendar-multiple', title: 'Several days', text: 'Each press adds a day or takes it away. Fridays are off here.' }
+		],
+		keys: [
+			['Arrow keys', 'Move by a day or a week'],
+			['Page Up, Page Down', 'Move by a month, or a year with Shift'],
+			['Home, End', 'Go to the first or last day of the week'],
+			['Enter, Space', 'Pick the day'],
+			['Escape', 'Drop a range that has only its first day']
+		],
+		props: [
+			['label', 'Names the calendar for screen readers.'],
+			['mode', '"single" by default, or "range" or "multiple".'],
+			['value', 'Bindable. Text like "2026-12-28", or a list of them.'],
+			['months', 'How many stand side by side. They stack when there is no room.'],
+			['min, max', 'The first and last day people can pick.'],
+			['unavailable', 'Days nobody can pick, like { weekday: [0, 6] }, a date, or { from, to }.'],
+			['locale', 'The language of the names. The page’s own by default.'],
+			['todayLabel', 'The button that goes back to this month.'],
+			['disabled', 'Nothing can be picked.']
+		]
+	},
+	{
+		slug: 'time-field',
+		file: 'TimeField',
+		name: 'Time field',
+		group: 'Inputs',
+		summary: 'A time you can type without thinking about colons.',
+		motion: 'The part you are typing in lights up, and the light moves on by itself.',
+		examples: [
+			{ demo: 'time-field-limits', title: 'Opening hours', text: 'Say what is wrong and what works instead.' },
+			{ demo: 'time-field-seconds', title: 'To the second', text: 'With a 24-hour clock, whatever the language.' }
+		],
+		keys: [
+			['0 to 9', 'Fill in the part, then go to the next'],
+			['Up, Down', 'One more or one less'],
+			['Left, Right', 'Go to the part before or after'],
+			['A, P', 'Morning or afternoon'],
+			['Backspace', 'Empty the part']
+		],
+		props: [
+			['label', 'What it is for.'],
+			['value', 'Bindable. Always 24-hour text like "14:30", or null.'],
+			['clock', '12 or 24. The language of the page decides by default.'],
+			['seconds', 'Asks for seconds too.'],
+			['min, max', 'The earliest and latest time, like "09:00".'],
+			['hint, error', 'A line of help, and your own message in its place.'],
+			['locale', 'The language that decides the clock and the order.'],
+			['name, required, disabled', 'As in any form field.']
+		]
+	},
+	{
+		slug: 'rating',
+		file: 'Rating',
+		name: 'Rating',
+		group: 'Inputs',
+		summary: 'A row of stars to give a score, or to show one.',
+		motion: 'Stars fill from the start as the pointer moves over them, and the one you press dips.',
+		pattern: apg('radio/examples/radio-rating'),
+		examples: [
+			{ demo: 'rating-half', title: 'Halves', text: 'Press the first half of a star.' },
+			{ demo: 'rating-readonly', title: 'Only showing', text: 'An average fills the last star part of the way.' }
+		],
+		keys: [
+			['Arrow keys', 'One star more or less'],
+			['Tab', 'Go in and out. The stars are one stop.']
+		],
+		props: [
+			['label', 'The question.'],
+			['hideLabel', 'Keeps the label for screen readers only.'],
+			['value', 'Bindable. null until somebody picks.'],
+			['max', 'How many stars. 5 by default.'],
+			['half', 'Lets people pick halves too.'],
+			['readonly', 'Shows a score instead of asking. Any number works, like 4.3.'],
+			['sayScore', 'Says a score out loud. "4 out of 5" by default.'],
+			['name, required, disabled', 'As in any form field.']
+		]
+	},
+	{
 		slug: 'dialog',
 		file: 'Dialog',
 		name: 'Dialog',
@@ -1025,6 +1137,57 @@ export const components: ComponentDoc[] = [
 		]
 	},
 	{
+		slug: 'data-table',
+		file: 'DataTable',
+		name: 'Data table',
+		group: 'Content',
+		summary: 'Rows to sort, search, choose and page through, from five to many thousands.',
+		motion: 'Click a heading and every row travels to its new place while the arrow turns. The count rolls as you choose.',
+		pattern: apg('table'),
+		examples: [
+			{
+				demo: 'data-table-pages',
+				title: 'Search and pages',
+				text: 'Pass what people typed as search. It finds accents without typing them, and you decide what an empty result says.'
+			},
+			{
+				demo: 'data-table-long',
+				title: 'Very long',
+				text: 'Ten thousand rows. Give it a height and TanStack Virtual draws only the ones in view.'
+			},
+			{
+				demo: 'data-table-server',
+				title: 'From a server',
+				text: 'Give it a total, and your server does the sorting, searching and paging. TanStack Query loads and remembers the pages. TanStack Pacer waits until you stop typing.'
+			}
+		],
+		keys: [
+			['Tab', 'Goes through the headings, checkboxes and pages'],
+			['Enter, Space', 'Sorts by the heading, or ticks the checkbox'],
+			['Up, Down', 'Moves between the checkboxes'],
+			['Shift with a click', 'Ticks every row since the last one'],
+			['Arrow keys', 'Scroll the table when it is taller or wider than its space']
+		],
+		props: [
+			['label', 'Names the table for screen readers.'],
+			['columns', 'A list of { key, label }. Optional: value (what to sort and show), cell (a snippet), number, sortable, width.'],
+			['rows', 'Your data, a list of objects.'],
+			['rowKey', 'The field that tells rows apart.'],
+			['sort', 'Bindable. { key, direction }, with "asc" or "desc".'],
+			['search', 'Shows only the rows that contain this text.'],
+			['selectable', 'Adds a checkbox to every row.'],
+			['selected', 'Bindable. The rowKey of every chosen row, as text.'],
+			['pageSize', 'Splits the rows into pages.'],
+			['page', 'Bindable. Starts at 1.'],
+			['height', 'Any CSS height. The rows scroll under the headings, and only those in view are drawn.'],
+			['total', 'How many rows your server has. Sorting, searching and paging are then up to the server.'],
+			['loading', 'Shows placeholders, or dims the rows that are already there.'],
+			['empty', 'Text or a snippet for when there are no rows.'],
+			['summary', 'The line under the table, from (total, selected).'],
+			['selectLabel, selectAllLabel, clearLabel', 'The other words, for your language.']
+		]
+	},
+	{
 		slug: 'pagination',
 		file: 'Pagination',
 		name: 'Pagination',
@@ -1094,7 +1257,8 @@ export const components: ComponentDoc[] = [
 		examples: [
 			{ demo: 'badge-outline', title: 'Outline', text: 'The quietest look, for several in a row.' },
 			{ demo: 'badge-solid', title: 'Solid', text: 'For the one that matters.' },
-			{ demo: 'badge-status', title: 'Status', text: 'A tone adds its icon, so nobody has to rely on color.' },
+			{ demo: 'badge-primary', title: 'Primary', text: 'The only one in your accent color.' },
+			{ demo: 'badge-status', title: 'Status', text: 'Each kind of news has its own color, the same in every theme, and its icon, so nobody has to rely on color.' },
 			{ demo: 'badge-dot', title: 'Dot', text: 'A live dot pulses while something is going on.' },
 			{ demo: 'badge-count', title: 'Count', text: 'A higher number comes from below, a lower one from above.' },
 			{ demo: 'badge-icon', title: 'With an icon or picture', text: 'Put your own in the icon snippet.' },
@@ -1106,7 +1270,7 @@ export const components: ComponentDoc[] = [
 			['label', 'The words or the number.'],
 			['variant', '"soft" by default, or "outline" or "solid".'],
 			['size', '"medium" by default, or "small".'],
-			['tone', 'Optional. "info", "success", "warning" or "error" adds an icon.'],
+			['tone', 'Sets the color. "primary" is your accent. "info", "success", "warning" and "error" also bring an icon, unless you give a dot or your own. Neutral by default.'],
 			['dot', 'Optional. "still", or "live" for one that pulses.'],
 			['icon', 'Optional. Your own icon or a small picture before the label.'],
 			['onremove', 'Optional. Adds a cross. Take the badge out of your list here.'],
@@ -1167,6 +1331,255 @@ export const components: ComponentDoc[] = [
 			['open', 'Bindable.'],
 			['moreLabel, lessLabel', 'Read more and Read less by default.']
 		]
+	},
+	{
+		slug: 'card',
+		file: 'Card',
+		name: 'Card',
+		group: 'Content',
+		summary: 'One thing, with its picture, its words and what you can do with it.',
+		motion: 'As a link, the picture leans in a little and the card gives when pressed.',
+		examples: [
+			{ demo: 'card-link', title: 'As a link', text: 'The whole card answers, and screen readers hear one link with a short name.' },
+			{ demo: 'card-row', title: 'In a row', text: 'Same height, buttons on one line, however long the text is.' }
+		],
+		keys: [
+			['Enter', 'Open the card when it is a link']
+		],
+		props: [
+			['title', 'Optional. A real heading.'],
+			['text', 'Optional. A line or two under it.'],
+			['level', 'The heading level, 2 to 4. 3 by default.'],
+			['href', 'Makes the whole card one link.'],
+			['media', 'Optional. A picture that runs to the edges.'],
+			['aside', 'Optional. A badge or a menu across from the title.'],
+			['children', 'Anything else.'],
+			['actions', 'Optional. Buttons at the bottom right.']
+		]
+	},
+	{
+		slug: 'empty-state',
+		file: 'EmptyState',
+		name: 'Empty state',
+		group: 'Content',
+		summary: 'For when there is nothing to show: why, and what to do next.',
+		motion: 'When it takes the place of a list, the icon grows in and the words rise after it.',
+		examples: [
+			{ demo: 'empty-state-first', title: 'The first time', text: 'Say what will be here and how to begin.' },
+			{ demo: 'empty-state-error', title: 'Something went wrong', text: 'Say that nothing is lost, if so, and let people try again.' }
+		],
+		keys: [],
+		props: [
+			['title', 'What is missing, in a few words.'],
+			['text', 'Optional. What people can do about it.'],
+			['icon', 'Optional.'],
+			['tone', '"neutral" by default, or "error" when something went wrong.'],
+			['level', 'The heading level, 2 to 4. 3 by default.'],
+			['actions', 'Optional. One way forward, two at most.']
+		]
+	},
+	{
+		slug: 'timeline',
+		file: 'Timeline',
+		name: 'Timeline',
+		group: 'Content',
+		summary: 'What happened, or what happens next, in order.',
+		motion: 'The line draws itself to the next step, and a new event pushes the others down.',
+		examples: [
+			{ demo: 'timeline-history', title: 'A history', text: 'No status, only what happened. A new one takes its place at the top.' },
+			{ demo: 'timeline-icons', title: 'With icons', text: 'Show what kind of thing each one was.' }
+		],
+		keys: [],
+		props: [
+			['label', 'Names the list for screen readers.'],
+			['events', 'A list of { id, title, time, datetime, text, status, icon }. Only id and title are needed.'],
+			['status', 'On an event: "done", "current" or "upcoming". Leave it out for a plain history.'],
+			['statusLabels', 'What the three are called, said after the title.']
+		]
+	},
+	{
+		slug: 'tree-view',
+		file: 'TreeView',
+		name: 'Tree view',
+		group: 'Content',
+		summary: 'Folders in folders, or anything else with parts inside parts.',
+		motion: 'The arrow turns, the folder opens its lid and the rows below make room.',
+		pattern: apg('treeview'),
+		examples: [
+			{ demo: 'tree-view-checks', title: 'With checkboxes', text: 'A folder shows a line while only some of it is checked.' }
+		],
+		keys: [
+			['Up, Down', 'Go from row to row'],
+			['Right', 'Open a folder, then go into it'],
+			['Left', 'Close it, or go to the folder around it'],
+			['Home, End', 'Go to the first or last row'],
+			['Letters', 'Go to a name that starts with them'],
+			['Enter', 'Choose it'],
+			['Space', 'Choose it, or check it when there are checkboxes']
+		],
+		props: [
+			['label', 'Names the tree for screen readers.'],
+			['items', 'A list of { value, label, children, icon, disabled }.'],
+			['value', 'Bindable. The chosen item.'],
+			['expanded', 'Bindable. The open folders.'],
+			['checkable', 'Adds checkboxes. Checking a folder checks all that is in it.'],
+			['checked', 'Bindable. The checked items, without the folders around them.'],
+			['icons', 'Draws a folder or a page before each name. On unless there are checkboxes.'],
+			['onopen', 'Runs when someone presses an item or Enter on it.']
+		]
+	},
+	{
+		slug: 'carousel',
+		file: 'Carousel',
+		name: 'Carousel',
+		group: 'Content',
+		summary: 'Slides one after another, by swipe, button or key.',
+		motion: 'Follows your finger, and the slide you came for steps forward. The bar below fills in.',
+		pattern: apg('carousel'),
+		examples: [
+			{ demo: 'carousel-several', title: 'Several at once', text: 'For cards. The next one peeks in on phones.' },
+			{ demo: 'carousel-autoplay', title: 'By itself', text: 'The bar shows how long is left. It rests while you point at it, and stays still for people who prefer less motion.' }
+		],
+		keys: [
+			['Left, Right', 'Go to the slide before or after'],
+			['Tab', 'Go through the slides, the bars and the buttons']
+		],
+		props: [
+			['label', 'Names the carousel for screen readers.'],
+			['items', 'Your own list, in any shape.'],
+			['slide', 'A snippet that draws one item.'],
+			['page', 'Bindable. Counts from 1.'],
+			['perPage', 'How many fit side by side. Phones get one and a little of the next.'],
+			['loop', 'Goes round.'],
+			['autoplay', 'Turns the page after this many seconds. Adds a button to stop it.'],
+			['pageLabel, previousLabel, nextLabel, playLabel, pauseLabel', 'What the buttons are called.']
+		]
+	},
+	{
+		slug: 'chart',
+		file: 'Chart',
+		name: 'Chart',
+		group: 'Content',
+		summary: 'Lines, areas and bars that say their numbers, by pointer, key or table.',
+		motion: 'Hide a series and the others glide to their new scale.',
+		examples: [
+			{ demo: 'chart-line', title: 'Lines', text: 'To compare things over time. The third is dashed, so nobody has to rely on color.' },
+			{ demo: 'chart-bar', title: 'Bars', text: 'To compare amounts side by side.' },
+			{ demo: 'chart-stacked', title: 'Stacked', text: 'To show a total and what it is made of.' }
+		],
+		keys: [
+			['Tab', 'Go to the chart, then to the names above it'],
+			['Arrow keys', 'Go from point to point and hear each one'],
+			['Escape', 'Close the numbers']
+		],
+		props: [
+			['label', 'Says what the chart shows.'],
+			['data', 'A list of rows, in order.'],
+			['x', 'The key that names a row, written along the bottom.'],
+			['series', 'A list of { key, label, color }. Colors come from --kit-series-1 to 3 unless you give one.'],
+			['kind', '"line" by default, or "area" or "bar".'],
+			['stacked', 'Piles areas or bars up, to show the whole and its parts.'],
+			['height', '260 by default.'],
+			['format', 'Writes a number, like (n) => `${n} km`.'],
+			['tableLabel, chartLabel', 'The button that turns the chart into a table and back.']
+		]
+	},
+	{
+		slug: 'navigation-menu',
+		file: 'NavigationMenu',
+		name: 'Navigation menu',
+		group: 'Content',
+		summary: 'A row of links for the top of a website, with panels for the bigger parts.',
+		motion: 'One panel serves all. It glides to the next button and changes its size on the way.',
+		pattern: apg('disclosure/examples/disclosure-navigation'),
+		keys: [
+			['Tab', 'Go through the buttons, and into an open panel'],
+			['Enter, Space', 'Open or close a panel'],
+			['Arrow keys', 'Go along the row, or down into the panel'],
+			['Escape', 'Close the panel']
+		],
+		props: [
+			['label', 'Names the menu for screen readers, like "Main".'],
+			['items', 'A list of { label, href } for a link, or { label, links } for a panel.'],
+			['links', 'In a panel: a list of { label, href, text, icon }.'],
+			['current', 'The address of the page people are on.'],
+			['menuLabel', 'The button that opens it all where there is no room for a row. "Menu" by default.']
+		]
+	},
+	{
+		slug: 'sidebar',
+		file: 'Sidebar',
+		name: 'Sidebar',
+		group: 'Content',
+		summary: 'The list of pages at the side of an app. It folds to icons, and becomes a drawer on phones.',
+		motion: 'The page slides over the names and the icons stay where they are.',
+		keys: [
+			['Tab', 'Go from item to item'],
+			['Enter, Space', 'Open a page, or the items inside'],
+			['Escape', 'Close the drawer on phones']
+		],
+		props: [
+			['label', 'Names the list for screen readers.'],
+			['groups', 'A list of { title, items }. An item is { label, href, icon, note }, or has items of its own.'],
+			['current', 'The address of the page people are on.'],
+			['collapsed', 'Bindable. Leaves only the icons. Save it if you want it to stay.'],
+			['header, footer', 'Optional. Snippets above and below the list. They get whether it is folded.'],
+			['collapseLabel, expandLabel, menuLabel', 'What the buttons are called.'],
+			['children', 'The page itself.']
+		]
+	},
+	{
+		slug: 'keyboard-key',
+		file: 'KeyboardKey',
+		name: 'Keyboard key',
+		group: 'Content',
+		summary: 'Shows which keys to press, the way they look on your keyboard.',
+		motion: 'Goes down while you hold the real key.',
+		examples: [
+			{ demo: 'keyboard-key-text', title: 'In a sentence', text: 'Small ones keep the lines evenly spaced.' }
+		],
+		keys: [],
+		props: [
+			['keys', 'One key or several, like "enter" or "mod+shift+k". mod is ⌘ on a Mac and Ctrl elsewhere.'],
+			['size', '"medium" by default, or "small" for a line of text.'],
+			['live', 'Goes down while the real key is held.']
+		]
+	},
+	{
+		slug: 'spinner',
+		file: 'Spinner',
+		name: 'Spinner',
+		group: 'Content',
+		summary: 'Something is going on, and it won’t take long.',
+		motion: 'Grows in as it starts to turn.',
+		examples: [
+			{ demo: 'spinner-sizes', title: 'Sizes', text: 'Small fits a line of text.' },
+			{ demo: 'spinner-words', title: 'With words', text: 'Say what you are waiting for whenever you can.' },
+			{ demo: 'spinner-delay', title: 'Only when it is slow', text: 'Quick work never flashes a spinner.' }
+		],
+		keys: [],
+		props: [
+			['label', 'Said by screen readers. "Loading" by default. Leave it empty beside words that say it.'],
+			['size', '"medium" by default, or "small" or "large".'],
+			['delay', 'Waits this many milliseconds before it shows.']
+		]
+	},
+	{
+		slug: 'divider',
+		file: 'Divider',
+		name: 'Divider',
+		group: 'Content',
+		summary: 'A thin line between two things, with a word in it if you like.',
+		motion: 'None. It is there to be still.',
+		examples: [
+			{ demo: 'divider-plain', title: 'Plain', text: 'Between two parts of a text.' },
+			{ demo: 'divider-vertical', title: 'Upright', text: 'As tall as the row it stands in.' }
+		],
+		keys: [],
+		props: [
+			['label', 'Optional. A word or two in the middle.'],
+			['vertical', 'Stands between things in a row.']
+		]
 	}
 ];
 
@@ -1212,13 +1625,30 @@ export const helperFile = (name: string) => (name.includes('.') ? name : `${name
 
 /** Small files that several components import. */
 export const helpers = [
+	{ name: 'CalendarMonths.svelte', text: 'The months, the arrows and the days in the calendar and the date picker.' },
 	{ name: 'glide', text: 'Moves the highlight in the button group, menu, select and command palette.' },
 	{ name: 'DitherFill.svelte', text: 'The dots that fill a row in the file drop while it uploads.' },
 	{ name: 'FieldMessage.svelte', text: 'The hint and error under every field.' },
-	{ name: 'RollingNumber.svelte', text: 'Rolls the digits in the number field and the text area count.' },
-	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer.' },
+	{ name: 'RollingNumber.svelte', text: 'Rolls the digits in the number field and the counts under the text area and data table.' },
+	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer, and wide tables.' },
 	{ name: 'GlidingHeight.svelte', text: 'Lets the page below tabs, steps and chips glide when they get taller or shorter.' }
 ].map((helper) => ({ ...helper, source: read(sources, `../ui/${helperFile(helper.name)}`) }));
 
-/** What the components run on, in the exact versions they are tested with. */
-export const packages = dependencies;
+/** The exact version of every package the components and examples are tested with. */
+export const versions: Record<string, string> = Object.fromEntries(
+	Object.entries({ ...devDependencies, ...dependencies }).map(([name, version]) => [name, version.replace('^', '')])
+);
+/** The packages some code imports, like "@tanstack/svelte-table". */
+export const packagesIn = (code: string) =>
+	[...new Set([...code.matchAll(/from '(@[\w-]+\/[\w-]+)/g)].map((match) => match[1]))].filter((name) => versions[name]);
+
+/** Everything to copy for a component: its file, the ones it imports and the styles. */
+export const filesOf = (doc: ComponentDoc) => [
+	{ name: `${doc.file}.svelte`, content: sourceOf(doc) },
+	...needs(doc).map((name) => ({ name: helperFile(name), content: read(sources, `../ui/${helperFile(name)}`) })),
+	{ name: 'kit.css', content: tokens }
+];
+/** What those files run on. The styles build on the core package. */
+export const packagesOf = (doc: ComponentDoc) => [
+	...new Set(['@ui-sdk/core', '@ui-sdk/svelte', ...filesOf(doc).flatMap(({ content }) => packagesIn(content))])
+];

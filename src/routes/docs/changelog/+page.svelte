@@ -16,7 +16,7 @@
 <section>
 	<h1>Changelog</h1>
 	<p class="lede">
-		What is new in each version. Before 1.0, a new version can change how a component is used.
+		What is new in each version. Only a new major version changes how a component you already use works.
 	</p>
 </section>
 

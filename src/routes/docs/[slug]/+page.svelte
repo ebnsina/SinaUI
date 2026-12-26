@@ -1,20 +1,14 @@
 <script lang="ts">
-	import { brand } from '#lib/brand.ts';
-	import { components, exampleOf, helperFile, needs, sourceOf } from '#lib/docs/components.ts';
+	import { exampleOf } from '#lib/docs/components.ts';
 	import Code from '#lib/site/Code.svelte';
 	import Head from '#lib/site/Head.svelte';
+	import Install from '#lib/site/Install.svelte';
 	import { link } from '#lib/site/link.ts';
 	import Demo from '../Demo.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const doc = $derived(data.doc);
-
-	/** Where to find another file this component imports. */
-	function sourcePage(name: string) {
-		const other = components.find(({ file }) => name === `${file}.svelte`);
-		return link(other ? `/docs/${other.slug}#source` : `/docs/install#${name}`);
-	}
 </script>
 
 {#snippet rows(title: string, list: [string, string][], code: boolean)}
@@ -46,7 +40,7 @@
 
 	<section>
 		<h2 id="install">Install</h2>
-		<Code label="install command" code="{brand.command} add {doc.slug}" />
+		<Install {doc} />
 	</section>
 
 	<section>
@@ -73,19 +67,7 @@
 	</p>
 {/if}
 
-<section>
-	<h2 id="source">Source</h2>
-	<p>
-		To add it by hand, save it as <code>src/lib/ui/{doc.file}.svelte</code>.
-		{#if needs(doc).length}
-			It also needs
-			{#each needs(doc) as name, i (name)}
-				{i ? ', ' : ''}<a href={sourcePage(name)}>{helperFile(name)}</a>{/each}.
-		{/if}
-	</p>
-	{#key doc.slug}<Code label="component source" code={sourceOf(doc)} />{/key}
-	<p><a href={link(`/docs/${doc.slug}.md`)} data-sveltekit-reload>Read this page as Markdown</a></p>
-</section>
+<p><a href={link(`/docs/${doc.slug}.md`)} data-sveltekit-reload>Read this page as Markdown</a></p>
 
 <style>
 	.stage {

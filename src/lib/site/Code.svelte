@@ -1,14 +1,28 @@
 <script lang="ts">
-	import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
+	import { ArrowDown01Icon, FileCodeIcon } from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
+	import type { Snippet } from 'svelte';
 	import { Button, CopyButton } from '#lib';
+	import { packagesIn } from '#lib/docs/components.ts';
+	import { highlight, type Language } from './highlight.ts';
+	import Packages from './Packages.svelte';
 
-	type Props = { code: string; label: string };
-	let { code, label }: Props = $props();
+	type Props = {
+		code: string;
+		label: string;
+		lang?: Language;
+		/** Where the code goes, shown above it. */
+		file?: string;
+		/** Something else to show above it. */
+		head?: Snippet;
+	};
+	let { code, label, lang = 'svelte', file, head }: Props = $props();
 
 	const uid = $props.id();
-	const lines = $derived(code.trimEnd().split('\n'));
-	const long = $derived(lines.length > 6);
+	const lines = $derived(code.trimEnd().split('\n').length);
+	const long = $derived(lines > 6);
+	/** Every package this code imports, named with its version. */
+	const uses = $derived(lang === 'svelte' || lang === 'ts' ? packagesIn(code) : []);
 	let open = $state(false);
 	/** The code at full size. It is always laid out; closed, the block only shows its start. */
 	let height = $state(0);
@@ -26,19 +40,33 @@
 	}
 </script>
 
+{#snippet copy()}
+	<div class="copy">
+		<CopyButton text={code} label="Copy {label}" variant="ghost" size="small" square class="kit-touch" />
+	</div>
+{/snippet}
+
 <div class={['code', { long, open }]} style:--full="{height}px" bind:this={block}>
+	{#if head || file || uses.length}
+		<div class="head">
+			{@render head?.()}
+			{#if file}<span class="file"><HugeiconsIcon icon={FileCodeIcon} size={16} />{file}</span>{/if}
+			{#if uses.length}<Packages names={uses} />{/if}
+			{@render copy()}
+		</div>
+	{/if}
 	<div class="window">
 		<!-- Scrollable, so it has to be reachable from the keyboard. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<pre
 			id="{uid}-code"
-			class={['kit-fade', { numbered: lines.length > 3 }]}
+			class={['kit-fade', { numbered: lines > 3, shell: lang === 'shell' }]}
 			tabindex={long && !open ? undefined : 0}
 			role="region"
 			aria-label={label}
 			bind:this={pre}
 			bind:offsetHeight={height}><code
-				>{#each lines as line, i (i)}<span class="line">{line}{'\n'}</span>{/each}</code
+				>{@html highlight(code.trimEnd(), lang)}</code
 			></pre>
 	</div>
 	{#if long}
@@ -56,9 +84,7 @@
 			</Button>
 		</div>
 	{/if}
-	<div class="copy">
-		<CopyButton text={code} label="Copy {label}" variant="ghost" size="small" square class="kit-touch" />
-	</div>
+	{#if !(head || file || uses.length)}{@render copy()}{/if}
 </div>
 
 <style>
@@ -69,11 +95,84 @@
 		border-radius: var(--kit-radius-layer);
 	}
 
+	.head {
+		position: relative;
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: 0.375rem;
+		box-sizing: border-box;
+		min-height: 3.25rem;
+		padding: 0.5rem 3.5rem 0.5rem 1rem;
+		border: 1px solid var(--kit-line);
+		border-bottom: 0;
+		border-radius: var(--kit-radius-layer) var(--kit-radius-layer) 0 0;
+		background: var(--kit-surface);
+	}
+
+	/* A control brings its own space. */
+	.head > :global(.kit-segments) {
+		margin-left: -0.5rem;
+	}
+
+	.file {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-width: 0;
+		font-family: 'Geist Mono Variable', monospace;
+		font-size: 0.8125rem;
+		overflow-wrap: anywhere;
+	}
+
+	.file :global(svg) {
+		flex: none;
+		color: var(--kit-ink-muted);
+	}
+
+	.shell :global(.line)::before {
+		content: '$ ';
+		color: var(--kit-ink-muted);
+	}
+
+	/* Every color reads at 4.5:1 on the block, in light and dark. */
+	pre {
+		--comment: var(--kit-ink-muted);
+		--word: light-dark(#7a2ea0, #d3a6f5);
+		--text: light-dark(#0b6b43, #86d6a6);
+		--name: light-dark(#1f4fc4, #93b7ff);
+		--field: light-dark(#0a6076, #86d0e2);
+		--value: light-dark(#a33a06, #ffb28a);
+	}
+
+	pre :global(.t-comment) {
+		color: var(--comment);
+	}
+
+	pre :global(:is(.t-keyword, .t-operator, .t-type)) {
+		color: var(--word);
+	}
+
+	pre :global(.t-string) {
+		color: var(--text);
+	}
+
+	pre :global(:is(.t-tag, .t-function, .t-selector, .t-command)) {
+		color: var(--name);
+	}
+
+	pre :global(:is(.t-attr, .t-property, .t-variable)) {
+		color: var(--field);
+	}
+
+	pre :global(:is(.t-number, .t-literal)) {
+		color: var(--value);
+	}
+
 	pre {
 		max-height: 32rem;
 		margin: 0 3rem 0 0;
 		padding: 1rem;
-		overflow: auto;
 		font-size: 0.8125rem;
 		line-height: 1.65;
 		tab-size: 2;
@@ -156,7 +255,7 @@
 	}
 
 	/* Drawn, not typed, so selecting the code leaves the numbers behind. */
-	.numbered .line::before {
+	.numbered :global(.line)::before {
 		content: counter(line);
 		counter-increment: line;
 		display: inline-block;
@@ -181,5 +280,12 @@
 		position: absolute;
 		top: 0.5rem;
 		right: 0.5rem;
+	}
+
+	.head .copy {
+		top: 0;
+		bottom: 0;
+		display: grid;
+		align-content: center;
 	}
 </style>

@@ -7,8 +7,8 @@
 		label: string;
 		variant?: 'soft' | 'outline' | 'solid';
 		size?: 'medium' | 'small';
-		/** Adds the icon for a status. */
-		tone?: 'info' | 'success' | 'warning' | 'error';
+		/** What kind of news it is. Sets the color, and a status brings its icon. Primary is your accent. */
+		tone?: 'primary' | 'info' | 'success' | 'warning' | 'error';
 		/** A dot before the label. A live one pulses. */
 		dot?: 'still' | 'live';
 		/** Your own icon or a small picture before the label. */
@@ -31,7 +31,7 @@
 	}: Props = $props();
 
 	// Shapes from Hugeicons, written out so the component needs no icon package.
-	const icons = {
+	const icons: Record<string, string[]> = {
 		info: ['M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z', 'M12 16V12', 'M12 8.25V8.24'],
 		success: ['M5 14L8.5 17.5L19 6.5'],
 		warning: [
@@ -112,7 +112,7 @@
 			{#key `${tone} ${label}`}
 				<span class="content">
 					{#if dot}<span class={['dot', dot]}></span>{/if}
-					{#if tone}
+					{#if tone && tone !== 'primary' && !dot && !icon}
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							{#each icons[tone] as path (path)}<path d={path} />{/each}
 						</svg>
@@ -179,27 +179,58 @@
 		outline-offset: 2px;
 	}
 
+	/* The type sets the color, the variant how much of it. Without a type it is neutral. */
+	.badge {
+		--ink: var(--kit-ink);
+		--tint: var(--kit-fill);
+		--full: var(--kit-ink);
+		--on-full: var(--kit-on-ink);
+	}
+
+	.primary {
+		--ink: var(--kit-accent-ink);
+		--tint: var(--kit-accent-fill);
+		--full: var(--kit-accent);
+		--on-full: var(--kit-on-accent);
+	}
+
+	.info,
+	.success,
+	.warning,
+	.error {
+		--ink: var(--full);
+		--tint: color-mix(in srgb, var(--full) 12%, var(--kit-surface));
+	}
+
+	.info {
+		--full: var(--kit-info);
+	}
+
+	.success {
+		--full: var(--kit-success);
+	}
+
+	.warning {
+		--full: var(--kit-warning);
+	}
+
+	.error {
+		--full: var(--kit-danger);
+	}
+
 	.soft {
-		background: var(--kit-accent-fill);
-		color: var(--kit-accent-ink);
+		background: var(--tint);
+		color: var(--ink);
 	}
 
 	.outline {
 		border-color: var(--kit-line);
-		color: var(--kit-ink);
+		color: var(--ink);
 	}
 
 	.solid {
-		background: var(--kit-accent);
-		color: var(--kit-on-accent);
-	}
-
-	.error:not(.solid) {
-		color: var(--kit-danger);
-	}
-
-	.error.soft {
-		background: color-mix(in srgb, var(--kit-danger) 10%, var(--kit-surface));
+		background: var(--full);
+		color: var(--on-full);
 	}
 
 	/* Hides words that no longer fit. Reaches to the edge, so the pulse of a dot isn't cut. */

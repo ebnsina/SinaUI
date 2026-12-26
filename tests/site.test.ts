@@ -32,7 +32,7 @@ test('every component file has a demo, a page and a Markdown twin', async ({ req
 	// These two are parts of other components, listed with the helpers on the install page.
 	const components = readdirSync('src/lib/ui').filter(
 		(file) =>
-			file.endsWith('.svelte') && !['DitherFill.svelte', 'FieldMessage.svelte', 'GlidingHeight.svelte', 'RollingNumber.svelte'].includes(file)
+			file.endsWith('.svelte') && !['CalendarMonths.svelte', 'DitherFill.svelte', 'FieldMessage.svelte', 'GlidingHeight.svelte', 'RollingNumber.svelte'].includes(file)
 	);
 	expect(slugs).toHaveLength(components.length);
 	expect(demos.toSorted()).toEqual([...slugs, ...found('demo')].toSorted());
@@ -49,7 +49,7 @@ test('every component file has a demo, a page and a Markdown twin', async ({ req
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-	for (const path of ['/', '/docs/morph-select', '/docs/install', '/docs/theming', '/docs/ai', '/docs/changelog']) {
+	for (const path of ['/', '/docs/morph-select', '/docs/install', '/docs/theming', '/docs/ai', '/docs/changelog', '/docs/data-table', '/docs/badge']) {
 		test(`${colorScheme}: ${path} passes axe and fits a phone`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme });
 			await page.goto(path);
@@ -138,7 +138,10 @@ test('the color reaches what is current or chosen, not only buttons', async ({ p
 	expect(await seen('avatar', '.kit-avatar', 'background-color')).toBe(near(tint));
 	expect(await seen('avatar', '.status', 'background-color')).toBe('rgb(37, 99, 235)');
 	expect(await seen('avatar-group', '.count', 'background-color')).toBe('rgb(37, 99, 235)');
-	expect(await seen('badge', '.badge', 'background-color')).toBe(near(tint));
+	// Only a primary badge follows the accent. The others say what kind of news it is, or nothing.
+	expect(await seen('badge', '.badge.primary', 'background-color')).toBe(near(tint));
+	expect(await seen('badge', '.badge.outline:not(.error)', 'color')).toBe('rgb(17, 17, 17)');
+	expect(await seen('badge', '.badge.warning', 'color')).toBe('rgb(138, 79, 0)');
 	expect(await seen('tag-field', '.kit-tag, .tag', 'background-color')).toBe(near(tint));
 	expect(await seen('multi-select', '.chip', 'background-color')).toBe(near(tint));
 });
@@ -236,7 +239,7 @@ test('every corner keeps its shape at any radius', async ({ page }) => {
 		expect(box.radius).toBeLessThanOrEqual(box.height / 4);
 		// Nested corners share a center with the one around them.
 		for (const [outer, inner, gap] of [
-			['.kit-tabs-list', '.kit-tab', 3],
+			['.kit-tabs-frame', '.kit-tab', 3],
 			['.kit-group', '.kit-group-item', 4],
 			['.kit-switch', '.kit-switch-thumb', 4]
 		] as const)
@@ -385,7 +388,7 @@ test('each button variant has its own section, and the list on the right follows
 	await page.goto('/docs/button');
 	const list = page.getByRole('navigation', { name: 'On this page' });
 	await expect(list.getByRole('link')).toHaveText([
-		'Install', 'Example', 'Outline', 'Soft', 'Ghost', 'Link', 'With an icon', 'Sizes', 'Waiting', 'Disabled', 'Props', 'Keyboard', 'Source'
+		'Install', 'Example', 'Outline', 'Soft', 'Ghost', 'Link', 'With an icon', 'Sizes', 'Waiting', 'Disabled', 'Props', 'Keyboard'
 	]);
 	await list.getByRole('link', { name: 'Ghost' }).click();
 	await expect(list.locator('[aria-current]')).toHaveText('Ghost');
@@ -430,19 +433,21 @@ test('long code starts closed, opens in place, and copies without its line numbe
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
 	const code = page.getByRole('region', { name: 'example', exact: true });
 	const block = page.locator('.code').filter({ has: code });
-	const height = () => block.evaluate((element) => element.clientHeight);
+	/** The code itself, without the line above it that names the packages. */
+	const head = await block.locator('.head').evaluate((element: HTMLElement) => element.offsetHeight);
+	const height = () => block.evaluate((element, head) => element.clientHeight - head, head);
 	/** Presses the button and collects every height the block passes through. */
 	const press = async (name: string) => {
-		const heights = block.evaluate(async (element) => {
+		const heights = block.evaluate(async (element, head) => {
 			const seen: number[] = [];
 			await new Promise((resolve) => element.addEventListener('click', resolve, { once: true }));
 			const start = performance.now();
 			while (performance.now() - start < 700) {
-				seen.push(element.clientHeight);
+				seen.push(element.clientHeight - head);
 				await new Promise(requestAnimationFrame);
 			}
 			return seen;
-		});
+		}, head);
 		await page.getByRole('button', { name: `${name} code: example`, exact: true }).click();
 		return heights;
 	};
@@ -493,26 +498,44 @@ test('nothing that scrolls in a column can vanish in Safari', () => {
 	}
 });
 
-test('the bar at the edge of the window springs to the page you open', async ({ page }) => {
+test('the bars at the edges of the window spring to the open page and to the section in view', async ({ page }) => {
 	await page.goto('/docs/button');
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
-	const bar = page.locator('.pages-nav .bar');
-	/** Its distance from the window's edge and from the middle of the open page's row, and its share of that row. */
-	const place = () =>
+	const left = page.getByRole('navigation', { name: 'Docs' }).locator('.edge-bar');
+	const right = page.getByRole('navigation', { name: 'On this page' }).locator('.edge-bar');
+	/** Its distance from the window's edge and from the middle of the current row, and whether it is the shorter one. */
+	const place = (bar: typeof left) =>
 		bar.evaluate((el) => {
 			const mark = el.getBoundingClientRect();
-			const row = document.querySelector('.pages-nav a[aria-current]')!.getBoundingClientRect();
-			return [mark.left, Math.round(mark.top + mark.height / 2 - row.top - row.height / 2), mark.height < row.height];
+			const row = el.closest('nav')!.querySelector('a[aria-current]')!.getBoundingClientRect();
+			const gap = el.classList.contains('left') ? mark.left : document.documentElement.clientWidth - mark.right;
+			return [gap, Math.abs(Math.round(mark.top + mark.height / 2 - row.top - row.height / 2)), mark.height < row.height];
 		});
-	for (const width of [1000, 1280, 1920]) {
+	for (const width of [1000, 1300, 1920]) {
 		await page.setViewportSize({ width, height: 900 });
-		await expect.poll(place).toEqual([0, 0, true]);
+		await expect.poll(() => place(left)).toEqual([0, 0, true]);
+		if (width > 1280) await expect.poll(() => place(right)).toEqual([0, 0, true]);
 	}
-	await bar.evaluate((el) => el.addEventListener('transitionrun', () => (el.dataset.ran = '')));
-	await page.locator('.pages-nav').getByRole('link', { name: 'Hold button' }).click();
+	// The heading and the links under it end on one line.
+	const ends = await page.locator('.here').evaluate((nav) =>
+		[...nav.querySelectorAll('h2, a')].map((el) => {
+			const text = document.createRange();
+			text.selectNodeContents(el);
+			return Math.round(text.getBoundingClientRect().right);
+		})
+	);
+	expect(Math.max(...ends) - Math.min(...ends)).toBeLessThanOrEqual(1);
+	expect(await right.evaluate((el) => el.offsetWidth)).toBeLessThan(await left.evaluate((el) => el.offsetWidth));
+	for (const bar of [left, right])
+		await bar.evaluate((el) => el.addEventListener('transitionrun', () => (el.dataset.ran = '')));
+	await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Sizes' }).click();
+	await expect(right).toHaveAttribute('data-ran');
+	await expect.poll(() => place(right)).toEqual([0, 0, true]);
+	await page.getByRole('navigation', { name: 'Docs' }).getByRole('link', { name: 'Hold button' }).click();
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hold button');
-	await expect(bar).toHaveAttribute('data-ran');
-	await expect.poll(place).toEqual([0, 0, true]);
+	await expect(left).toHaveAttribute('data-ran');
+	await expect.poll(() => place(left)).toEqual([0, 0, true]);
+	await expect.poll(() => place(right)).toEqual([0, 0, true]);
 });
 
 test('the changelog page shows every version, the newest being the one people install', async ({ page }) => {
@@ -523,4 +546,65 @@ test('the changelog page shows every version, the newest being the one people in
 	await page.goto('/docs/changelog');
 	await expect(page.locator('article h2')).toHaveText(written);
 	await expect(page.locator('article time').first()).toHaveText(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
+});
+
+test('install shows the command and every step by hand, for the package manager you pick', async ({ page }) => {
+	await page.goto('/docs/data-table');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const command = page.getByRole('region', { name: 'install command' });
+	await expect(command).toHaveText('npx sinaui-cli add data-table');
+	await page.getByRole('radio', { name: 'pnpm' }).click();
+	await expect(command).toHaveText('pnpm dlx sinaui-cli add data-table');
+
+	await page.getByRole('tab', { name: 'By hand' }).click();
+	const { version } = JSON.parse(readFileSync('node_modules/@tanstack/svelte-table/package.json', 'utf8'));
+	const packages = page.getByRole('region', { name: 'packages command' });
+	await expect(packages).toContainText('pnpm add -E');
+	await expect(packages).toContainText(`@tanstack/svelte-table@${version}`);
+	const source = page.getByRole('region', { name: 'DataTable.svelte' });
+	expect((await source.textContent())!.trim()).toBe(readFileSync('src/lib/ui/DataTable.svelte', 'utf8').trim());
+	await page.getByRole('tab', { name: 'kit.css' }).click();
+	await expect(page.getByText('src/lib/ui/kit.css')).toBeVisible();
+	const { violations } = await new AxeBuilder({ page }).exclude('.kit-tabs-list').exclude('.kit-segments').analyze();
+	expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+
+	// The choice stays, and code names what it uses.
+	await page.goto('/docs/install');
+	await expect(page.getByRole('region', { name: 'install command' })).toHaveText('pnpm dlx sinaui-cli add button');
+});
+
+test('the versions in the docs are the ones installed', async ({ request }) => {
+	const markdown = await (await request.get('/docs/install.md')).text();
+	const named = [...markdown.matchAll(/\*\*(@[\w-]+\/[\w-]+) (\S+)\*\*/g)];
+	expect(named.length).toBeGreaterThan(6);
+	for (const [, name, version] of named)
+		expect(JSON.parse(readFileSync(`node_modules/${name}/package.json`, 'utf8')).version, name).toBe(version);
+});
+
+test('everything that scrolls uses the shared fade', () => {
+	const folder = new URL('../src/', import.meta.url);
+	const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.svelte'));
+	const own = files.filter((name) => /overflow(-[xy])?: (auto|scroll)/.test(readFileSync(new URL(name, folder), 'utf8')));
+	expect(own).toEqual([]);
+});
+
+test('tabs that do not fit fade on the side with more, and the marker reaches the last one', async ({ page }) => {
+	await page.goto('/docs/data-table');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.getByRole('tab', { name: 'By hand' }).click();
+	const list = page.getByRole('tablist', { name: 'Files' });
+	const row = page.locator('.kit-tabs-scroll', { has: list }).last();
+	const fades = () =>
+		row.evaluate((el) =>
+			['--fade-start', '--fade-end'].map((side) => parseFloat(getComputedStyle(el).getPropertyValue(side)) > 0)
+		);
+	await expect.poll(fades).toEqual([false, true]);
+	await list.getByRole('tab', { name: 'kit.css' }).click();
+	await expect.poll(fades).toEqual([true, false]);
+	// The marker is painted behind the tab only if its box is as wide as all tabs together.
+	const [marker, last] = await Promise.all([
+		list.locator('.kit-tabs-indicator').boundingBox(),
+		list.getByRole('tab', { name: 'kit.css' }).boundingBox()
+	]);
+	expect(marker!.x + marker!.width).toBeGreaterThanOrEqual(last!.x + last!.width);
 });

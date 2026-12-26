@@ -4,11 +4,11 @@ Accessible Svelte 5 components that feel finished, for people who want to own th
 
 **[See every component live](https://ebnsina.github.io/SinaUI/)**
 
-Early preview: 44 components.
+60 components: forms, menus, dialogs, tables, charts, navigation and more.
 
 ## Features
 
-- Actions, inputs, layers and content: from a button group to a command palette
+- Actions, inputs, layers and content: from a button to a data table, charts and an app sidebar
 - A docs site with live examples, plus Markdown pages, `llms.txt` and an agent skill for AI tools
 - Keyboard and screen reader behavior based on WAI-ARIA patterns, through [ui-sdk](https://github.com/vercel-labs/ui)
 - Light and dark themes and seven ready accent colors, with corners and speed set in one stylesheet

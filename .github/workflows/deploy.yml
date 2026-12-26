@@ -21,8 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
-    name: test (${{ matrix.part }} of 3)
+        part: [1, 2, 3, 4, 5]
+    name: test (${{ matrix.part }} of 5)
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -30,7 +30,7 @@ jobs:
           font: ${{ secrets.TIMELESS_1 }}${{ secrets.TIMELESS_2 }}${{ secrets.TIMELESS_3 }}${{ secrets.TIMELESS_4 }}${{ secrets.TIMELESS_5 }}${{ secrets.TIMELESS_6 }}${{ secrets.TIMELESS_7 }}
       - run: pnpm check
       # Uses the Chrome that comes with the runner.
-      - run: pnpm test --shard ${{ matrix.part }}/3
+      - run: pnpm test --shard ${{ matrix.part }}/5
 
   build:
     if: github.ref == 'refs/heads/main'
