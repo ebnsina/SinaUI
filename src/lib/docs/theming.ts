@@ -48,6 +48,7 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 		title: 'Size',
 		tokens: [
 			['--kit-height', 'Buttons, fields and tabs. 40px with a mouse, 44px for fingers.'],
+			['--kit-field-text', 'What people type. 16px. Set it on :root for a denser app. With a finger it stays 16px, or iPhones zoom in.'],
 			['--kit-row', 'Rows in menus and lists. 36px with a mouse, 44px for fingers.']
 		]
 	},

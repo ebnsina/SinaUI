@@ -251,7 +251,7 @@
 			box-shadow: none;
 			color: var(--kit-ink);
 			font: inherit;
-			font-size: 1rem;
+			font-size: var(--kit-field-text);
 		}
 
 		.kit-command-input::placeholder {

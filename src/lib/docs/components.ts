@@ -659,6 +659,9 @@ export const components: ComponentDoc[] = [
 		group: 'Inputs',
 		summary: 'Type a number or step it with buttons.',
 		motion: 'Each digit is a small wheel. Only the ones that change turn, and always the short way round.',
+		examples: [
+			{ demo: 'number-field-locale', title: 'Grouped as people there read it', text: 'Set a locale when its way of grouping digits differs from the page’s language.' }
+		],
 		pattern: apg('spinbutton'),
 		keys: [
 			['Up, Down', 'Change by one step'],
@@ -670,6 +673,7 @@ export const components: ComponentDoc[] = [
 			['value', 'Bindable. A number, or null when empty.'],
 			['min, max, step', 'Optional limits.'],
 			['format', 'Optional Intl.NumberFormat options, for currency or units.'],
+			['locale', 'Optional. How digits group, like "en-IN" for 4,20,000. The page’s language unless set.'],
 			['name, disabled', 'Optional.']
 		]
 	},
@@ -1522,7 +1526,7 @@ export const components: ComponentDoc[] = [
 		summary: 'The list of pages at the side of an app. It folds to icons, and becomes a drawer on phones.',
 		motion: 'The page slides over the names and the icons stay where they are.',
 		examples: [
-			{ demo: 'sidebar-quiet', title: 'Only an icon to fold it', text: 'For when the word takes too much attention. Pointing at it shows its name.' }
+			{ demo: 'sidebar-quiet', title: 'Quieter', text: 'Muted names, and only an icon to fold it, for when the list takes too much attention. Pointing at the icon shows its name.' }
 		],
 		keys: [
 			['Tab', 'Go from item to item'],
@@ -1537,6 +1541,7 @@ export const components: ComponentDoc[] = [
 			['header, footer', 'Optional. Snippets above and below the list. They get whether it is folded.'],
 			['collapseLabel, expandLabel, menuLabel', 'What the buttons are called.'],
 			['hideCollapseLabel', 'Shows only the icon on the button that folds it, on the same row as the footer. The label still names it.'],
+			['muted', 'Smaller, softer names, so the page stands out more than the list. The current page keeps its color.'],
 			['children', 'The page itself.']
 		]
 	},

@@ -77,7 +77,7 @@
 			background: transparent;
 			box-shadow: none;
 			font: inherit;
-			font-size: 1rem;
+			font-size: var(--kit-field-text);
 			font-variant-numeric: tabular-nums;
 		}
 

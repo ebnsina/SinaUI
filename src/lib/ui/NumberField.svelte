@@ -17,6 +17,8 @@
 		max?: number;
 		step?: number;
 		format?: Intl.NumberFormatOptions;
+		/** How digits group, like "en-IN" for 4,20,000. The page's language unless set. */
+		locale?: string;
 		name?: string;
 		disabled?: boolean;
 		/** An example, shown while it is empty. */
@@ -99,7 +101,7 @@
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
-		font-size: 1rem;
+		font-size: var(--kit-field-text);
 		visibility: hidden;
 		pointer-events: none;
 	}
@@ -149,7 +151,7 @@
 			box-shadow: none;
 			color: var(--kit-ink);
 			font: inherit;
-			font-size: 1rem;
+			font-size: var(--kit-field-text);
 			font-variant-numeric: tabular-nums;
 			/* Same as the wheels, so nothing shifts when they hand over. */
 			line-height: 1.25rem;

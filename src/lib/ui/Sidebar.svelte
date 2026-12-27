@@ -36,6 +36,8 @@
 		expandLabel?: string;
 		/** Shows only the icon on the button that folds it. The label still names it. */
 		hideCollapseLabel?: boolean;
+		/** Smaller, softer names, so the page stands out more than the list. */
+		muted?: boolean;
 		/** The button that opens the list on phones. */
 		menuLabel?: string;
 		/** The page itself. */
@@ -52,6 +54,7 @@
 		collapseLabel = 'Collapse',
 		expandLabel = 'Expand',
 		hideCollapseLabel = false,
+		muted = false,
 		menuLabel = 'Menu',
 		children
 	}: Props = $props();
@@ -194,7 +197,7 @@
 	</nav>
 {/snippet}
 
-<div class="kit-sidebar">
+<div class={['kit-sidebar', { muted }]}>
 	<div class={['frame', { collapsed }]}>
 		<div class="phone">
 			{@render header?.(false)}
@@ -419,8 +422,16 @@
 		clip-path: inset(0 round var(--kit-radius-control));
 	}
 
-	.item[aria-current],
-	.item.holds {
+	.muted .item {
+		color: var(--kit-ink-muted);
+		font-size: 0.8125rem;
+	}
+
+	.muted :is(.title, .note) {
+		font-size: 0.75rem;
+	}
+
+	.kit-sidebar .item:is([aria-current], .holds) {
 		color: var(--kit-accent-ink);
 		font-weight: 500;
 	}
@@ -539,6 +550,10 @@
 	@media (hover: hover) and (pointer: fine) {
 		.item:hover:not([aria-current], .holds)::before {
 			background: var(--kit-fill);
+		}
+
+		.muted .item:hover:not([aria-current], .holds) {
+			color: var(--kit-ink);
 		}
 	}
 
