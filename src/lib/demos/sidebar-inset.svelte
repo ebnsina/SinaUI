@@ -9,6 +9,9 @@
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { Avatar, Sidebar } from '#lib';
 
+	import type { SidebarItem } from '#lib/ui/Sidebar.svelte';
+
+	const icons: Record<string, typeof Home01Icon> = { Home: Home01Icon, Books: BookOpen01Icon, Readers: UserGroupIcon, News: Notification01Icon, Settings: Settings01Icon };
 	let current = $state('/docs/sidebar?inset=loans');
 	/** Only for this example. In an app the address says which page is open. */
 	const hold = (event: MouseEvent) => {
@@ -19,11 +22,7 @@
 	};
 </script>
 
-{#snippet home()}<HugeiconsIcon icon={Home01Icon} />{/snippet}
-{#snippet books()}<HugeiconsIcon icon={BookOpen01Icon} />{/snippet}
-{#snippet readers()}<HugeiconsIcon icon={UserGroupIcon} />{/snippet}
-{#snippet news()}<HugeiconsIcon icon={Notification01Icon} />{/snippet}
-{#snippet settings()}<HugeiconsIcon icon={Settings01Icon} />{/snippet}
+{#snippet mark({ label }: SidebarItem)}<HugeiconsIcon icon={icons[label]} />{/snippet}
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="app" onclickcapture={hold}>
@@ -36,23 +35,23 @@
 		groups={[
 			{
 				items: [
-					{ label: 'Home', href: '/docs/sidebar?inset=home', icon: home },
+					{ label: 'Home', href: '/docs/sidebar?inset=home', icon: mark },
 					{
 						label: 'Books',
-						icon: books,
+						icon: mark,
 						items: [
 							{ label: 'All books', href: '/docs/sidebar?inset=books' },
 							{ label: 'On loan', href: '/docs/sidebar?inset=loans' }
 						]
 					},
-					{ label: 'Readers', href: '/docs/sidebar?inset=readers', icon: readers }
+					{ label: 'Readers', href: '/docs/sidebar?inset=readers', icon: mark }
 				]
 			},
 			{
 				title: 'You',
 				items: [
-					{ label: 'News', href: '/docs/sidebar?inset=news', icon: news, note: '3' },
-					{ label: 'Settings', href: '/docs/sidebar?inset=settings', icon: settings }
+					{ label: 'News', href: '/docs/sidebar?inset=news', icon: mark, note: '3' },
+					{ label: 'Settings', href: '/docs/sidebar?inset=settings', icon: mark }
 				]
 			}
 		]}
