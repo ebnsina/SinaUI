@@ -79,17 +79,17 @@
 </section>
 
 <section>
-	<h2 id="spacing">Spacing</h2>
+	<h2 id="size">Size</h2>
 	<p>
 		Put <code>data-density</code> on the <code>html</code> element with one of these:
-		{#each densities as name, i (name)}{i ? ', ' : ''}<code>{name}</code>{/each}. Heights, padding, gaps
-		and the text people type change together. Compact suits a dashboard full of forms and tables. With a
-		finger, everything keeps a size that is easy to press.
+		{#each densities as name, i (name)}{i ? ', ' : ''}<code>{name}</code>{/each}. Text, icons, fields,
+		padding and gaps change together, by 6% down or 12% up. So does everything of your own that is
+		sized in <code>rem</code>. With a finger, compact stays normal, so everything is easy to press.
 	</p>
-	<Code lang="html" label="spacing example" code={'<html lang="en" data-density="compact">'} />
+	<Code lang="html" label="size example" code={'<html lang="en" data-density="compact">'} />
 	<p>
-		It works on any element too. Put <code>data-density="normal"</code> on a part that should not follow
-		the rest.
+		To change only the fields and buttons, set <code>--kit-height</code>, <code>--kit-pad</code> and
+		<code>--kit-gap</code>, below.
 	</p>
 </section>
 

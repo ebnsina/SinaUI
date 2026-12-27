@@ -48,6 +48,15 @@
 	--kit-radius-layer: min(var(--kit-radius), 14px);
 	--kit-radius-panel: min(var(--kit-radius) * 1.25, 20px);
 
+	/* Buttons, fields and rows. Both grow for fingers, below. */
+	--kit-height: 2.5rem;
+	--kit-row: 2.25rem;
+	/* Beside the words in a field, a button or a row, and between them and an icon or a label. */
+	--kit-pad: 0.75rem;
+	--kit-gap: 0.5rem;
+	/* What people type, the same as in a select. With a finger it is 16px: smaller, and iPhones zoom in. */
+	--kit-field-text: 0.875rem;
+
 	--kit-ease: cubic-bezier(0.23, 1, 0.32, 1);
 	/* Passes its target by a hair, then settles. Used for anything that moves. */
 	--kit-spring: cubic-bezier(0.25, 1.15, 0.4, 1);
@@ -71,34 +80,16 @@
 	--ui-radius: var(--kit-radius-small);
 }
 
-/* How close together things sit. Put data-density="compact" or "roomy" on the html element, or "normal" on a part that
-   should not follow it. */
-:root,
-[data-density='normal'] {
-	/* Buttons, fields and rows. Both grow for fingers, below. */
-	--kit-height: 2.5rem;
-	--kit-row: 2.25rem;
-	/* Beside the words in a field, a button or a row, and between them and an icon or a label. */
-	--kit-pad: 0.75rem;
-	--kit-gap: 0.5rem;
-	/* What people type. With a finger it is always 16px: smaller, and iPhones zoom in. */
-	--kit-field-text: 1rem;
+/* How big everything is. Every size here is in rem, so one text size moves them all: text, icons, fields and gaps.
+   Put data-density="compact" or "roomy" on the html element. Fingers get no compact: things would be hard to press. */
+@media not (pointer: coarse) {
+	html[data-density='compact'] {
+		font-size: 93.75%;
+	}
 }
 
-[data-density='compact'] {
-	--kit-height: 2.25rem;
-	--kit-row: 2rem;
-	--kit-pad: 0.625rem;
-	--kit-gap: 0.375rem;
-	--kit-field-text: 0.875rem;
-}
-
-[data-density='roomy'] {
-	--kit-height: 3rem;
-	--kit-row: 2.75rem;
-	--kit-pad: 1rem;
-	--kit-gap: 0.625rem;
-	--kit-field-text: 1rem;
+html[data-density='roomy'] {
+	font-size: 112.5%;
 }
 
 /* The true spring. Browsers from before 2024 keep the curve above, or they'd drop the animation. */
@@ -112,8 +103,7 @@
 }
 
 @media (pointer: coarse) {
-	:root,
-	[data-density] {
+	:root {
 		--kit-height: 2.75rem;
 		--kit-row: 2.75rem;
 		--kit-field-text: 1rem !important;

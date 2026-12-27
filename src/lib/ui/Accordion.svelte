@@ -24,7 +24,7 @@
 			<AccordionHeader class="kit-accordion-header">
 				<AccordionTrigger class="kit-accordion-trigger">
 					{item.title}
-					<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+					<svg viewBox="0 0 16 16" width="1rem" height="1rem" aria-hidden="true">
 						<path d="M3 8h10" />
 						<path class="stem" d="M8 3v10" />
 					</svg>

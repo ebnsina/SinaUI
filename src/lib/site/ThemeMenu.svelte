@@ -94,7 +94,7 @@
 				</div>
 			</fieldset>
 			<fieldset onchange={() => theme.saveDensity()}>
-				<legend>Spacing</legend>
+				<legend>Size</legend>
 				<div class="modes">
 					{#each spaces as { value, label, gap } (value)}
 						<label>

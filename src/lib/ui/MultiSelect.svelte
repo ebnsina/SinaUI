@@ -445,8 +445,8 @@
 
 	.mark svg {
 		grid-area: 1 / 1;
-		width: 14px;
-		height: 14px;
+		width: 0.875rem;
+		height: 0.875rem;
 		stroke-width: 2.5;
 		opacity: 0;
 		transition: opacity var(--kit-press) var(--kit-ease);

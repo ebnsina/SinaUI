@@ -71,8 +71,8 @@
 		.message > .kit-field-error::before {
 			position: absolute;
 			inset: 1px auto auto 0;
-			width: 18px;
-			height: 18px;
+			width: 1.125rem;
+			height: 1.125rem;
 			background: currentColor;
 			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8V12'/%3E%3Cpath d='M12 16h.01' stroke-width='2'/%3E%3C/svg%3E")
 				center / contain no-repeat;

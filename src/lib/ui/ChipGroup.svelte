@@ -85,7 +85,7 @@
 						disabled={option.disabled}
 						class={['kit-chip', option.icon && 'with-icon']}
 					>
-						<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="0.875rem" height="0.875rem" aria-hidden="true">
 							<path pathLength="1" d="M5 14L8.5 17.5L19 6.5" />
 						</svg>
 						{#if option.icon}
@@ -145,15 +145,15 @@
 	.icon {
 		display: grid;
 		flex: none;
-		width: 14px;
+		width: 0.875rem;
 		transition:
 			opacity var(--kit-fast) var(--kit-ease),
 			scale var(--kit-settle) var(--kit-spring);
 	}
 
 	.icon :global(svg) {
-		width: 14px;
-		height: 14px;
+		width: 0.875rem;
+		height: 0.875rem;
 	}
 
 	.count {
@@ -175,9 +175,9 @@
 		}
 
 		.kit-chip {
-			/* The check and its gap are 18px. The words move over by half, so the chip keeps its width. */
+			/* The check and its gap are 1.125rem. The words move over by half, so the chip keeps its width. */
 			--pad: 1.125rem;
-			--shift: 9px;
+			--shift: 0.5625rem;
 			position: relative;
 			box-sizing: border-box;
 			display: inline-flex;

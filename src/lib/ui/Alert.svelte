@@ -48,8 +48,8 @@
 					<svg
 						class={tone}
 						viewBox="0 0 24 24"
-						width="20"
-						height="20"
+						width="1.25rem"
+						height="1.25rem"
 						aria-hidden="true"
 						in:scale={{ start: 0.6, duration }}
 					>
@@ -72,7 +72,7 @@
 						aria-label={dismissLabel}
 						onclick={() => (open = false)}
 					>
-						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true">
 							<path d="M18.9991 19L5 5.00098M19 5L5.00092 18.999" />
 						</svg>
 					</button>

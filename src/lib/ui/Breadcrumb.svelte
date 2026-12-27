@@ -35,7 +35,7 @@
 		{#each shown as crumb, index (crumb.href)}
 			<li in:fly={{ x: -8, duration }} out:fly={{ x: -8, duration: duration / 1.5 }}>
 				{#if index}
-					<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="0.875rem" height="0.875rem" aria-hidden="true">
 						<path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" />
 					</svg>
 				{/if}
@@ -45,7 +45,7 @@
 			</li>
 			{#if folded && index === 0}
 				<li>
-					<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="0.875rem" height="0.875rem" aria-hidden="true">
 						<path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" />
 					</svg>
 					<button type="button" class="kit-touch" aria-label={moreLabel} onclick={unfold}>…</button>
