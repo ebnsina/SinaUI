@@ -46,7 +46,7 @@
 <section>
 	<h2 id="corners">Corners</h2>
 	<p>
-		Set <code>--kit-radius</code> and every size takes its share. Small parts stop early, so a checkbox
+		Set <code>--kit-radius</code> and every size takes its share: a small button gets a smaller corner than a large one. Small parts stop early, so a checkbox
 		never turns into a circle.
 	</p>
 	<p>Open <strong>Theme</strong> at the top right to try it on the whole site.</p>

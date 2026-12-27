@@ -190,7 +190,7 @@
 			margin: 0;
 			padding: 0 var(--pad);
 			border: 1px solid var(--kit-line);
-			border-radius: var(--kit-radius-control);
+			border-radius: calc(var(--kit-radius-control) * 0.8);
 			background: var(--kit-surface);
 			color: var(--kit-ink);
 			font: inherit;

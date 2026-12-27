@@ -395,7 +395,8 @@ test('the corners tile on the landing page and the header menu are one setting',
 	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
 	const tile = page.getByRole('radiogroup', { name: 'Corners' });
 	await tile.getByRole('radio', { name: 'Soft' }).check({ force: true });
-	await expect(page.locator('.closing .kit-button').first()).toHaveCSS('border-top-left-radius', '8px');
+	// 8px on a button of the usual height. This one is small, so it gets 0.7 of it, not a pill's corner.
+	await expect(page.locator('.closing .kit-button').first()).toHaveCSS('border-top-left-radius', '5.6px');
 	await page.getByRole('button', { name: 'Theme', exact: true }).click();
 	await expect(page.getByRole('dialog', { name: 'Theme' }).getByRole('radio', { name: 'Soft' })).toBeChecked();
 });

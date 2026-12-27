@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - What people type in a field is 14px, the same as in a select and on a button. With a finger it stays 16px. Set `--kit-field-text` for another size.
+- Corners follow the height: small buttons, badges, chips and ConfirmMorph get a smaller share of `--kit-radius`, large buttons a larger one, so none of them turns into a pill.
 - Badge: `dot="live"` is a small spinner now, not a pulsing dot.
 
 ### Fixed
