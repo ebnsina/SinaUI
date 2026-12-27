@@ -78,7 +78,7 @@
 
 {#snippet content()}
 	{#if done}
-		<svg viewBox="0 0 24 24" width="18" height="18">
+		<svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem">
 			<path pathLength="1" d="M5 14L8.5 17.5L19 6.5" />
 		</svg>
 	{:else}

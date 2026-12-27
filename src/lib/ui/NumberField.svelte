@@ -60,7 +60,7 @@
 		<FieldLabel class="kit-label">{label}</FieldLabel>
 		<NumberInputGroup class="kit-number-group">
 			<NumberInputDecrement class="kit-number-step" aria-label="Decrease {label}">
-				<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+				<svg viewBox="0 0 16 16" width="1rem" height="1rem" aria-hidden="true">
 					<path d="M3 8h10" />
 				</svg>
 			</NumberInputDecrement>
@@ -72,7 +72,7 @@
 				</div>
 			</div>
 			<NumberInputIncrement class="kit-number-step" aria-label="Increase {label}">
-				<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+				<svg viewBox="0 0 16 16" width="1rem" height="1rem" aria-hidden="true">
 					<path d="M3 8h10M8 3v10" />
 				</svg>
 			</NumberInputIncrement>

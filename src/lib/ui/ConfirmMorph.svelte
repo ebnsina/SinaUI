@@ -122,7 +122,7 @@
 			<span class="text">{pendingLabel}</span>
 		{/snippet}
 		{#snippet done()}
-			<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true">
 				<path pathLength="1" d="M5 14L8.5 17.5L19 6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5" />
 			</svg>
 			<span class="text">{doneLabel}</span>
@@ -288,8 +288,8 @@
 	}
 
 	.spinner {
-		width: 14px;
-		height: 14px;
+		width: 0.875rem;
+		height: 0.875rem;
 		border: 2px solid var(--kit-control);
 		border-top-color: var(--kit-accent-edge);
 		border-radius: 50%;

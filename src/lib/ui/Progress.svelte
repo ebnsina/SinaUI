@@ -24,7 +24,7 @@
 	{#if value !== null}
 		<span class="value">
 			{#if value >= max}
-				<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+				<svg viewBox="0 0 24 24" width="1rem" height="1rem" aria-hidden="true">
 					<path
 						d="M5 14L8.5 17.5L19 6.5"
 						in:draw={{ delay: 200, duration: prefersReducedMotion.current ? 0 : 300 }}

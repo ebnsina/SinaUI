@@ -119,7 +119,7 @@
 					{disabled}
 					onclick={() => remove(tag)}
 				>
-					<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="0.875rem" height="0.875rem" aria-hidden="true">
 						<path d="M18.9991 19L5 5.00098M19 5L5.00092 18.999" />
 					</svg>
 				</button>

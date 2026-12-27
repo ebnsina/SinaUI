@@ -88,7 +88,7 @@
 				{@render trigger()}
 			{:else}
 				{@render icon?.()}{label}
-				<svg class="kit-menu-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+				<svg class="kit-menu-arrow" viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true">
 					<path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" />
 				</svg>
 			{/if}

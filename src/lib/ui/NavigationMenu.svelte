@@ -150,8 +150,8 @@
 	}
 
 	svg {
-		width: 16px;
-		height: 16px;
+		width: 1rem;
+		height: 1rem;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.5;
@@ -362,8 +362,8 @@
 		}
 
 		.kit-nav-icon > svg {
-			width: 18px;
-			height: 18px;
+			width: 1.125rem;
+			height: 1.125rem;
 		}
 
 		.kit-nav-link .kit-nav-words {

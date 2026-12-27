@@ -206,7 +206,7 @@
 
 	:global {
 		.kit-toasts {
-			--gap: 10px;
+			--gap: 0.625rem;
 			box-sizing: border-box;
 			width: min(22rem, calc(100vw - 2rem));
 			height: var(--toast-front-height);

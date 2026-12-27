@@ -58,7 +58,7 @@
 		{#if !alert}
 			<!-- Last, so opening lands on the first field or button instead. -->
 			<DialogClose class="kit-dialog-close kit-touch" aria-label="Close">
-				<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+				<svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true">
 					<path d="M18.9991 19L5 5.00098M19 5L5.00092 18.999" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5" />
 				</svg>
 			</DialogClose>

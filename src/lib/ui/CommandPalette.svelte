@@ -125,8 +125,8 @@
 
 	.field svg {
 		flex: none;
-		width: 18px;
-		height: 18px;
+		width: 1.125rem;
+		height: 1.125rem;
 		fill: none;
 		stroke: var(--kit-ink-muted);
 		stroke-width: 1.5;

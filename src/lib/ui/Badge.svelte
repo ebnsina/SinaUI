@@ -261,8 +261,8 @@
 	svg,
 	.content :global(:is(svg, img)) {
 		flex: none;
-		width: 14px;
-		height: 14px;
+		width: 0.875rem;
+		height: 0.875rem;
 	}
 
 	.content :global(img) {
@@ -272,8 +272,8 @@
 
 	.small svg,
 	.small .content :global(:is(svg, img)) {
-		width: 12px;
-		height: 12px;
+		width: 0.75rem;
+		height: 0.75rem;
 	}
 
 	svg {
@@ -330,8 +330,8 @@
 	}
 
 	button svg {
-		width: 12px;
-		height: 12px;
+		width: 0.75rem;
+		height: 0.75rem;
 	}
 
 	/* The ring goes around the badge. Around the cross it would cover the last letters. */

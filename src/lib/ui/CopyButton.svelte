@@ -53,7 +53,7 @@
 		<span class="faces">
 			{#each faces as face (face.name)}
 				<span class="face" data-face={face.name} data-on={state === face.name || undefined}>
-					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true">
 						<path d={face.path} />
 					</svg>
 					{#if !square}{face.label}{/if}

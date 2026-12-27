@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { settle } from './settle.ts';
@@ -278,36 +279,41 @@ test('a radio group can show a check, and only in the chosen option', async ({ p
 	await expect(page.getByRole('radiogroup', { name: 'Shipping' }).locator('.kit-radio-check')).toHaveCount(0);
 });
 
-test('spacing changes height, padding, gaps and text together, and stays easy to press for fingers', async ({ browser }) => {
+test('size changes text, icons, fields and gaps together, and compact never shrinks what fingers press', async ({ browser }) => {
 	const sizes = async (density: string, hasTouch: boolean) => {
 		const context = await browser.newContext({ hasTouch, isMobile: hasTouch });
 		const page = await context.newPage();
-		await open(page, 'text-field');
+		await open(page, 'combobox');
 		await page.evaluate((value) => (document.documentElement.dataset.density = value), density);
-		const box = page.locator('.stage .kit-box').first();
-		const got = await box.evaluate((element) => {
-			const { height, paddingLeft } = getComputedStyle(element);
-			return [height, paddingLeft, getComputedStyle(element.closest('.kit-field')!).rowGap, getComputedStyle(element.querySelector('.kit-bare')!).fontSize];
+		const got = await page.locator('.stage .kit-field').first().evaluate((field) => {
+			const box = field.querySelector('.kit-box')!;
+			const px = (element: Element, name: 'height' | 'paddingLeft' | 'fontSize' | 'rowGap' | 'width') => parseFloat(getComputedStyle(element)[name]);
+			return [px(box, 'height'), px(box, 'paddingLeft'), px(field, 'rowGap'), px(field.querySelector('.kit-label')!, 'fontSize'), px(box.querySelector('.kit-bare')!, 'fontSize'), px(box.querySelector('svg')!, 'width')];
 		});
 		await context.close();
 		return got;
 	};
-	expect(await sizes('compact', false)).toEqual(['36px', '10px', '6px', '14px']);
-	expect(await sizes('normal', false)).toEqual(['40px', '12px', '8px', '16px']);
-	expect(await sizes('roomy', false)).toEqual(['48px', '16px', '10px', '16px']);
-	expect(await sizes('compact', true)).toEqual(['44px', '10px', '6px', '16px']);
+	const normal = await sizes('normal', false);
+	expect(normal).toEqual([40, 12, 8, 14, 14, 18]);
+	const times = (by: number) => normal.map((size) => expect.closeTo(size * by, 1));
+	expect(await sizes('compact', false)).toEqual(times(0.9375));
+	expect(await sizes('roomy', false)).toEqual(times(1.125));
+	const [height, , , , text] = await sizes('compact', true);
+	expect([height, text]).toEqual([44, 16]);
 });
 
-test('the Theme menu keeps the spacing people pick, and a part can opt out', async ({ page }) => {
+test('no component has a size that would not follow the text', () => {
+	for (const name of readdirSync('src/lib/ui').filter((file) => file.endsWith('.svelte')))
+		expect(readFileSync(`src/lib/ui/${name}`, 'utf8'), name).not.toMatch(/\b(width|height|font-size): \d{2,}px|\b(width|height)="\d+"/);
+});
+
+test('the Theme menu keeps the size people pick', async ({ page }) => {
 	await open(page, 'text-field');
 	await page.getByRole('button', { name: 'Theme' }).click();
 	await page.getByRole('radio', { name: 'Compact' }).check({ force: true });
 	await page.reload();
 	await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
-	const box = page.locator('.stage .kit-box').first();
-	await expect(box).toHaveCSS('height', '36px');
-	await box.evaluate((element) => ((element.closest('.stage') as HTMLElement).dataset.density = 'normal'));
-	await expect(box).toHaveCSS('height', '40px');
+	await expect(page.locator('html')).toHaveCSS('font-size', '15px');
 });
 
 test('a muted sidebar is smaller and softer, and the current page keeps its color', async ({ page }) => {
@@ -350,6 +356,8 @@ test('a setting in a menu changes without closing it', async ({ page }) => {
 	await page.getByRole('button', { name: 'Maryam Ali' }).click();
 	const theme = page.getByRole('group', { name: 'Theme' });
 	await expect(theme.getByRole('menuitemradio', { name: 'System' })).toBeChecked();
+	// Measured while it still grew, the two boxes came from different moments.
+	await settle(page);
 	const menu = (await page.getByRole('menu').boundingBox())!;
 	const last = (await theme.getByRole('menuitemradio', { name: 'Dark' }).locator('svg').boundingBox())!;
 	expect(last.x + last.width).toBeLessThan(menu.x + menu.width - 8);

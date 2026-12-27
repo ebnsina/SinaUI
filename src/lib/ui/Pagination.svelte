@@ -41,7 +41,7 @@
 </script>
 
 {#snippet arrow(path: string)}
-	<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={path} /></svg>
+	<svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true"><path d={path} /></svg>
 {/snippet}
 
 <div class="room">

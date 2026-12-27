@@ -314,8 +314,8 @@
 										<svg
 											class={{ up: sort?.key === key && sort.direction === 'asc' }}
 											viewBox="0 0 24 24"
-											width="16"
-											height="16"
+											width="1rem"
+											height="1rem"
 											aria-hidden="true"
 										>
 											<path d="M12 18.502V5.00195" />

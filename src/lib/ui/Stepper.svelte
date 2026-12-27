@@ -154,11 +154,11 @@
 					>
 						<StepperIndicator class="kit-step-mark">
 							<span class="number" id="{uid}-{index}-number">{index + 1}</span>
-							<svg class="tick" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+							<svg class="tick" viewBox="0 0 24 24" width="1rem" height="1rem" aria-hidden="true">
 								<path pathLength="1" d="M5 14L8.5 17.5L19 6.5" />
 							</svg>
 							<!-- The middle of the alert circle, drawn larger. -->
-							<svg class="alert" viewBox="5 5 14 14" width="16" height="16" aria-hidden="true">
+							<svg class="alert" viewBox="5 5 14 14" width="1rem" height="1rem" aria-hidden="true">
 								<path d="M12 8V12" /><path d="M12 16H12.009" />
 							</svg>
 						</StepperIndicator>
