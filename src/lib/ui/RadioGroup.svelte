@@ -17,6 +17,8 @@
 		value?: string | null;
 		/** Puts each option in a card. */
 		cards?: boolean;
+		/** What shows the chosen one: a radio button, or only a check at its end. A check suits cards. */
+		mark?: 'dot' | 'check';
 		name?: string;
 		required?: boolean;
 		disabled?: boolean;
@@ -27,17 +29,20 @@
 		options,
 		value = $bindable(null),
 		cards = false,
+		mark = 'dot',
 		...rest
 	}: Props = $props();
 </script>
 
 <Field class="kit-field">
 	<FieldLabel class="kit-label">{label}</FieldLabel>
-	<RadioGroup bind:value class={['kit-radio-options', cards && 'cards']} {...rest}>
+	<RadioGroup bind:value class={['kit-radio-options', cards && 'cards', mark === 'check' && 'checks']} {...rest}>
 		{#each options as option (option.value)}
 			<label>
 				<Radio value={option.value} disabled={option.disabled} class="kit-radio">
-					<RadioIndicator keepMounted class="kit-radio-dot" />
+					<RadioIndicator keepMounted class={mark === 'check' ? 'kit-radio-check' : 'kit-radio-dot'}>
+						{#if mark === 'check'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{/if}
+					</RadioIndicator>
 				</Radio>
 				<span class="words">
 					{option.label}
@@ -171,14 +176,45 @@
 			transition: scale var(--kit-settle) var(--kit-spring);
 		}
 
-		.kit-radio:not([data-checked]) .kit-radio-dot {
+		.kit-radio-check {
+			display: block;
+			visibility: visible;
+			width: 0.75rem;
+			height: 0.75rem;
+			opacity: 1;
+			transition: scale var(--kit-settle) var(--kit-spring);
+
+			svg {
+				display: block;
+				width: 100%;
+				height: 100%;
+				fill: none;
+				stroke: var(--kit-on-accent);
+				stroke-width: 2.25;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+			}
+		}
+
+		/* Nothing but the check: no empty circles beside the others. */
+		.checks .kit-radio {
+			order: 1;
+		}
+
+		.checks .kit-radio:not([data-checked]) {
+			border-color: transparent;
+			background: none;
+		}
+
+		.kit-radio:not([data-checked]) :is(.kit-radio-dot, .kit-radio-check) {
 			scale: 0;
 			transition: none;
 		}
 
 		@media (prefers-reduced-motion: reduce) {
 			.kit-radio,
-			.kit-radio-dot {
+			.kit-radio-dot,
+			.kit-radio-check {
 				transition: none;
 			}
 

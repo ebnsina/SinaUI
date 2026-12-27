@@ -266,6 +266,18 @@ test('an app can make field text smaller, but never for fingers', async ({ brows
 	}
 });
 
+test('a radio group can show a check, and only in the chosen option', async ({ page }) => {
+	await open(page, 'radio-group');
+	const cards = page.getByRole('radiogroup', { name: 'Payment' });
+	const scales = () => cards.locator('.kit-radio-check').evaluateAll((marks) => marks.map((mark) => getComputedStyle(mark).scale));
+	expect(await scales()).toEqual(['none', '0', '0']);
+	await cards.getByText('Card').click();
+	await expect(cards.getByRole('radio', { name: 'Card' })).toBeChecked();
+	await expect.poll(scales).toEqual(['0', 'none', '0']);
+	// The others keep their dot.
+	await expect(page.getByRole('radiogroup', { name: 'Shipping' }).locator('.kit-radio-check')).toHaveCount(0);
+});
+
 test('spacing changes height, padding, gaps and text together, and stays easy to press for fingers', async ({ browser }) => {
 	const sizes = async (density: string, hasTouch: boolean) => {
 		const context = await browser.newContext({ hasTouch, isMobile: hasTouch });

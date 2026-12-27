@@ -486,13 +486,18 @@ export const components: ComponentDoc[] = [
 		name: 'Radio group',
 		group: 'Inputs',
 		summary: 'Choose one of a few options, all in view.',
-		motion: 'The dot springs into the option you pick.',
+		motion: 'The dot, or the check, springs into the option you pick.',
 		pattern: apg('radio'),
 		examples: [
 			{
 				demo: 'radio-group-cards',
 				title: 'As cards',
 				text: 'For choices that need a line of detail. The whole card can be pressed.'
+			},
+			{
+				demo: 'radio-group-check',
+				title: 'With a check',
+				text: 'The chosen card has a check at its end, and the others have no empty circle.'
 			}
 		],
 		keys: [
@@ -504,6 +509,7 @@ export const components: ComponentDoc[] = [
 			['options', 'A list of { value, label, note?, end?, disabled? }.'],
 			['value', 'Bindable. The chosen value, or null.'],
 			['cards', 'Puts each option in a card.'],
+			['mark', '"dot" by default, or "check" for only a check at the end of the chosen one. Use it with cards.'],
 			['name, required, disabled', 'Optional.']
 		]
 	},
