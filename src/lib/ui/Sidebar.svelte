@@ -38,6 +38,8 @@
 		hideCollapseLabel?: boolean;
 		/** Smaller, softer names, so the page stands out more than the list. */
 		muted?: boolean;
+		/** The page is a rounded panel on a gray frame. */
+		inset?: boolean;
 		/** The button that opens the list on phones. */
 		menuLabel?: string;
 		/** The page itself. */
@@ -55,6 +57,7 @@
 		expandLabel = 'Expand',
 		hideCollapseLabel = false,
 		muted = false,
+		inset = false,
 		menuLabel = 'Menu',
 		children
 	}: Props = $props();
@@ -197,7 +200,7 @@
 	</nav>
 {/snippet}
 
-<div class={['kit-sidebar', { muted }]}>
+<div class={['kit-sidebar', { muted, inset }]}>
 	<div class={['frame', { collapsed }]}>
 		<div class="phone">
 			{@render header?.(false)}
@@ -242,7 +245,10 @@
 				</div>
 			</div>
 		</aside>
-		<div class="page" bind:this={page}>{@render children()}</div>
+		<div class="page" bind:this={page}>
+			{@render children()}
+			{#if inset}<div class="edge" aria-hidden="true"></div>{/if}
+		</div>
 	</div>
 </div>
 
@@ -345,6 +351,47 @@
 		background: var(--kit-bg);
 		/* The script reads its timing from here. */
 		transition: translate var(--kit-slow) var(--kit-ease);
+	}
+
+	/* The page still scrolls with the window, so going back finds its place. The edge stays put and hides what passes under it. */
+	.inset {
+		--frame: color-mix(in srgb, var(--kit-fill) 55%, var(--kit-bg));
+
+		background: var(--frame);
+	}
+
+	.inset .page {
+		/* Something sticky in the page starts here. */
+		--kit-page-top: 0.5rem;
+
+		position: relative;
+		margin-block: 0.5rem;
+		margin-inline-end: 0.5rem;
+		border: 0;
+	}
+
+	.edge {
+		position: absolute;
+		inset: 0;
+		z-index: 40;
+		pointer-events: none;
+	}
+
+	.edge::before {
+		position: sticky;
+		top: 0.5rem;
+		display: block;
+		height: min(100%, 100dvh - 1rem);
+		border-radius: var(--kit-radius-panel);
+		box-shadow:
+			0 0 0 1px var(--kit-line),
+			0 0 0 2rem var(--frame);
+		clip-path: inset(-0.5rem -0.5rem -0.5rem -1px);
+		content: '';
+	}
+
+	:global([dir='rtl']) .edge::before {
+		clip-path: inset(-0.5rem -1px -0.5rem -0.5rem);
 	}
 
 	ul {
@@ -583,6 +630,16 @@
 
 		.page {
 			border: 0;
+		}
+
+		.inset .page {
+			--kit-page-top: 0px;
+
+			margin: 0;
+		}
+
+		.edge {
+			display: none;
 		}
 	}
 
