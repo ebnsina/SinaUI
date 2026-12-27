@@ -275,6 +275,8 @@ test('a radio group can show a check, and only in the chosen option', async ({ p
 	await cards.getByText('Card').click();
 	await expect(cards.getByRole('radio', { name: 'Card' })).toBeChecked();
 	await expect.poll(scales).toEqual(['0', 'none', '0']);
+	// Nothing behind the check but the circle, or a part with its own accent shows a disc in the page's.
+	await expect(cards.locator('.kit-radio-check').nth(1)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 	// The others keep their dot.
 	await expect(page.getByRole('radiogroup', { name: 'Shipping' }).locator('.kit-radio-check')).toHaveCount(0);
 });
