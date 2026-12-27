@@ -62,9 +62,9 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		height: calc(var(--kit-height) - 6px);
-		padding: 0 0.75rem;
+		padding: 0 var(--kit-pad);
 		border: 0;
 		border-radius: max(0px, var(--kit-radius-control) - 4px);
 		background: transparent;

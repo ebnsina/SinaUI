@@ -142,7 +142,7 @@
 			box-sizing: border-box;
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
-			gap: 0.5rem;
+			gap: var(--kit-gap);
 			max-width: none;
 			padding: 0.75rem;
 			/* Holds the month while it slides. */

@@ -247,7 +247,7 @@
 			align-items: center;
 			gap: 0.625rem;
 			min-height: var(--kit-row);
-			padding: 0 0.625rem;
+			padding: 0 calc(var(--kit-pad) - 0.125rem);
 			border-radius: max(0px, var(--kit-radius-layer) - 5px);
 			background: transparent;
 			color: var(--kit-ink);
@@ -271,7 +271,7 @@
 			align-items: center;
 			gap: 2px;
 			min-height: var(--kit-row);
-			padding-inline-start: 0.625rem;
+			padding-inline-start: calc(var(--kit-pad) - 0.125rem);
 			font-size: 0.875rem;
 		}
 

@@ -130,7 +130,7 @@
 			position: relative;
 			height: calc(var(--kit-height) - 6px);
 			margin: 0;
-			padding: 0 0.875rem;
+			padding: 0 calc(var(--kit-pad) + 0.125rem);
 			border: 0;
 			border-radius: max(0px, var(--kit-radius-control) - 3px);
 			background: transparent;

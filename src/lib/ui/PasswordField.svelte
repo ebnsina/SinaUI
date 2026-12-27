@@ -132,7 +132,7 @@
 	li {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		transition: color var(--kit-base) ease;
 	}
 

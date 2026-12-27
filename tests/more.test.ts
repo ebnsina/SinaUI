@@ -266,6 +266,38 @@ test('an app can make field text smaller, but never for fingers', async ({ brows
 	}
 });
 
+test('spacing changes height, padding, gaps and text together, and stays easy to press for fingers', async ({ browser }) => {
+	const sizes = async (density: string, hasTouch: boolean) => {
+		const context = await browser.newContext({ hasTouch, isMobile: hasTouch });
+		const page = await context.newPage();
+		await open(page, 'text-field');
+		await page.evaluate((value) => (document.documentElement.dataset.density = value), density);
+		const box = page.locator('.stage .kit-box').first();
+		const got = await box.evaluate((element) => {
+			const { height, paddingLeft } = getComputedStyle(element);
+			return [height, paddingLeft, getComputedStyle(element.closest('.kit-field')!).rowGap, getComputedStyle(element.querySelector('.kit-bare')!).fontSize];
+		});
+		await context.close();
+		return got;
+	};
+	expect(await sizes('compact', false)).toEqual(['36px', '10px', '6px', '14px']);
+	expect(await sizes('normal', false)).toEqual(['40px', '12px', '8px', '16px']);
+	expect(await sizes('roomy', false)).toEqual(['48px', '16px', '10px', '16px']);
+	expect(await sizes('compact', true)).toEqual(['44px', '10px', '6px', '16px']);
+});
+
+test('the Theme menu keeps the spacing people pick, and a part can opt out', async ({ page }) => {
+	await open(page, 'text-field');
+	await page.getByRole('button', { name: 'Theme' }).click();
+	await page.getByRole('radio', { name: 'Compact' }).check({ force: true });
+	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
+	const box = page.locator('.stage .kit-box').first();
+	await expect(box).toHaveCSS('height', '36px');
+	await box.evaluate((element) => ((element.closest('.stage') as HTMLElement).dataset.density = 'normal'));
+	await expect(box).toHaveCSS('height', '40px');
+});
+
 test('a muted sidebar is smaller and softer, and the current page keeps its color', async ({ page }) => {
 	await open(page, 'sidebar');
 	const look = (stage: number, name: string) =>

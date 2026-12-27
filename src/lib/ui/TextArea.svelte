@@ -161,9 +161,9 @@
 		box-sizing: border-box;
 		display: block;
 		height: auto;
-		min-height: calc(var(--rows) * 1.5rem + 1.25rem);
-		max-height: calc(var(--max-rows) * 1.5rem + 1.25rem);
-		padding: 0.625rem 0.75rem;
+		min-height: calc(var(--rows) * 1.5rem + (var(--kit-gap) + 0.125rem) * 2);
+		max-height: calc(var(--max-rows) * 1.5rem + (var(--kit-gap) + 0.125rem) * 2);
+		padding: calc(var(--kit-gap) + 0.125rem) var(--kit-pad);
 		line-height: 1.5rem;
 		resize: none;
 	}

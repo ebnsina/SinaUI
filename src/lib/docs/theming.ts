@@ -47,9 +47,11 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 	{
 		title: 'Size',
 		tokens: [
-			['--kit-height', 'Buttons, fields and tabs. 40px with a mouse, 44px for fingers.'],
-			['--kit-field-text', 'What people type. 16px. Set it on :root for a denser app. With a finger it stays 16px, or iPhones zoom in.'],
-			['--kit-row', 'Rows in menus and lists. 36px with a mouse, 44px for fingers.']
+			['--kit-height', 'Buttons, fields and tabs. 40px with a mouse, 36px in compact, 48px in roomy, always 44px for fingers.'],
+			['--kit-row', 'Rows in menus and lists. 36px with a mouse, 32px in compact, always 44px for fingers.'],
+			['--kit-pad', 'Beside the words in a field, a button, a row or a table cell. 12px, 10px in compact, 16px in roomy.'],
+			['--kit-gap', 'Between a label and its field, and between words and an icon. 8px, 6px in compact, 10px in roomy.'],
+			['--kit-field-text', 'What people type. 16px, 14px in compact. With a finger it stays 16px, or iPhones zoom in.']
 		]
 	},
 	{
@@ -65,6 +67,9 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 		]
 	}
 ];
+
+/** How close together things sit. */
+export const densities = ['compact', 'normal', 'roomy'];
 
 /** The colors kit.css has ready. */
 export const accents = ['blue', 'violet', 'pink', 'orange', 'emerald', 'sky', 'lime'];

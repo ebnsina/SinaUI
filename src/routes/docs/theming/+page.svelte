@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Checkbox, MorphSelect, NumberField, Switch, Tabs } from '#lib';
-	import { accents, themeExample, themeTokens } from '#lib/docs/theming.ts';
+	import { accents, densities, themeExample, themeTokens } from '#lib/docs/theming.ts';
 	import Code from '#lib/site/Code.svelte';
 	import Head from '#lib/site/Head.svelte';
 
@@ -76,6 +76,21 @@
 		<Checkbox label="Rule the margins" checked />
 		<Switch label="Page numbers" checked />
 	</div>
+</section>
+
+<section>
+	<h2 id="spacing">Spacing</h2>
+	<p>
+		Put <code>data-density</code> on the <code>html</code> element with one of these:
+		{#each densities as name, i (name)}{i ? ', ' : ''}<code>{name}</code>{/each}. Heights, padding, gaps
+		and the text people type change together. Compact suits a dashboard full of forms and tables. With a
+		finger, everything keeps a size that is easy to press.
+	</p>
+	<Code lang="html" label="spacing example" code={'<html lang="en" data-density="compact">'} />
+	<p>
+		It works on any element too. Put <code>data-density="normal"</code> on a part that should not follow
+		the rest.
+	</p>
 </section>
 
 {#each themeTokens as group (group.title)}

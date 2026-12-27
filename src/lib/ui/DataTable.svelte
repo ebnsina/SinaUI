@@ -493,7 +493,7 @@
 		width: 100%;
 		height: 100%;
 		min-height: var(--kit-height);
-		padding: 0 1rem;
+		padding: 0 calc(var(--kit-pad) + 0.25rem);
 	}
 
 	button {
@@ -588,7 +588,7 @@
 
 	.cell {
 		box-sizing: border-box;
-		padding: 0.5rem 1rem;
+		padding: var(--kit-gap) calc(var(--kit-pad) + 0.25rem);
 		overflow-wrap: break-word;
 	}
 
@@ -705,7 +705,7 @@
 		align-items: center;
 		gap: 0.25rem;
 		min-height: var(--kit-height);
-		padding-inline-start: 1rem;
+		padding-inline-start: calc(var(--kit-pad) + 0.25rem);
 		color: var(--kit-ink-muted);
 		font-variant-numeric: tabular-nums;
 	}
