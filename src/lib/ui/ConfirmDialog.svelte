@@ -11,6 +11,8 @@
 		description: string;
 		confirmLabel: string;
 		cancelLabel?: string;
+		/** Something is deleted for good: the button is red. */
+		danger?: boolean;
 		/** Return a promise and the dialog waits. Reject it and the dialog stays, showing `failedLabel`. */
 		onconfirm: () => void | Promise<void>;
 		failedLabel?: string;
@@ -23,6 +25,7 @@
 		description,
 		confirmLabel,
 		cancelLabel = 'Cancel',
+		danger = false,
 		onconfirm,
 		failedLabel = 'That didn’t work. Please try again.',
 		open = $bindable(false)
@@ -47,7 +50,7 @@
 				<div class="failed" role="alert" data-on={state.error ? '' : undefined}>
 					<p>{state.error ? failedLabel : ''}</p>
 				</div>
-				<Button {...props}>{confirmLabel}</Button>
+				<Button {...props} variant={danger ? 'danger' : 'solid'}>{confirmLabel}</Button>
 			{/snippet}
 		</DialogClose>
 	{/snippet}

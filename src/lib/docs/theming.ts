@@ -8,6 +8,7 @@ export const themeTokens: { title: string; tokens: Token[] }[] = [
 			['--kit-surface', 'Fields, menus, dialogs and drawers.'],
 			['--kit-fill', 'Highlights, tab lists and quiet buttons.'],
 			['--kit-danger', 'Something is wrong: the message, the field around it and its focus ring. Red in every theme.'],
+			['--kit-on-danger', 'Text on a red button, the one that deletes.'],
 			['--kit-info', 'Good to know, on badges. Blue in every theme.'],
 			['--kit-success', 'It worked, on badges. Green in every theme.'],
 			['--kit-warning', 'Needs a look, on badges. Amber in every theme.'],

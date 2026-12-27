@@ -440,7 +440,7 @@ test('each button variant has its own section, and the list on the right follows
 	await page.goto('/docs/button');
 	const list = page.getByRole('navigation', { name: 'On this page' });
 	await expect(list.getByRole('link')).toHaveText([
-		'Install', 'Example', 'Outline', 'Soft', 'Ghost', 'Link', 'With an icon', 'Sizes', 'Waiting', 'Disabled', 'Props', 'Keyboard'
+		'Install', 'Example', 'Outline', 'Soft', 'Danger', 'Ghost', 'Link', 'With an icon', 'Sizes', 'Waiting', 'Disabled', 'Props', 'Keyboard'
 	]);
 	await list.getByRole('link', { name: 'Ghost' }).click();
 	await expect(list.locator('[aria-current]')).toHaveText('Ghost');

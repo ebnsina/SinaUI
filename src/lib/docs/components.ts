@@ -34,6 +34,7 @@ export const components: ComponentDoc[] = [
 		examples: [
 			{ demo: 'button-outline', title: 'Outline', text: 'For the choice next to the main one.' },
 			{ demo: 'button-soft', title: 'Soft', text: 'For actions that sit among other content.' },
+			{ demo: 'button-danger', title: 'Danger', text: 'For the button that deletes. Ask first when it can’t be undone.' },
 			{ demo: 'button-ghost', title: 'Ghost', text: 'For the quietest choice, like Cancel.' },
 			{
 				demo: 'button-link',
@@ -59,7 +60,7 @@ export const components: ComponentDoc[] = [
 		],
 		keys: [['Enter, Space', 'Press the button. A link answers to Enter only']],
 		props: [
-			['variant', 'solid, outline, soft, ghost or link. Solid by default.'],
+			['variant', 'solid, outline, soft, danger, ghost or link. Solid by default.'],
 			['size', 'small, medium or large. Medium by default.'],
 			['square', 'For a single icon. Add an aria-label to name it.'],
 			['href', 'Renders a real link that looks the same.'],
@@ -861,7 +862,8 @@ export const components: ComponentDoc[] = [
 		props: [
 			['trigger, title', 'The button’s text and the question.'],
 			['description', 'What happens, and whether it can be undone.'],
-			['confirmLabel, cancelLabel', 'Name the action, like Delete all 12. Cancel by default.'],
+			['confirmLabel, cancelLabel', 'Name the action, like Delete. Cancel by default.'],
+			['danger', 'Makes the button red, for deleting something for good.'],
 			['onconfirm', 'Return a promise to make the dialog wait. Reject it to show failedLabel.'],
 			['failedLabel', 'What to say when it fails.'],
 			['open', 'Bindable.']
