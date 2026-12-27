@@ -5,7 +5,8 @@
 		label: string;
 		/** Leave it out when the item opens `items` instead. */
 		href?: string;
-		icon?: Snippet;
+		/** Gets the item, so one snippet can draw them all. */
+		icon?: Snippet<[SidebarItem]>;
 		/** A short count or word at the end, like "3". */
 		note?: string;
 		items?: { label: string; href: string }[];
@@ -125,7 +126,7 @@
 
 {#snippet inside(item: SidebarItem)}
 	<span class="icon" aria-hidden="true">
-		{#if item.icon}{@render item.icon()}{:else}<span class="letter">{item.label[0]}</span>{/if}
+		{#if item.icon}{@render item.icon(item)}{:else}<span class="letter">{item.label[0]}</span>{/if}
 	</span>
 	<span class="name">{item.label}</span>
 	{#if item.note}<span class="note">{item.note}</span>{/if}
