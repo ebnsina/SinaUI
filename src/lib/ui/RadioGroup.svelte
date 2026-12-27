@@ -181,6 +181,8 @@
 			visibility: visible;
 			width: 0.75rem;
 			height: 0.75rem;
+			/* ui-sdk fills it with the page's own accent, which shows where a part has another. */
+			background: none;
 			opacity: 1;
 			transition: scale var(--kit-settle) var(--kit-spring);
 
