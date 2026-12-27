@@ -1538,7 +1538,8 @@ export const components: ComponentDoc[] = [
 		summary: 'The list of pages at the side of an app. It folds to icons, and becomes a drawer on phones.',
 		motion: 'The page slides over the names and the icons stay where they are.',
 		examples: [
-			{ demo: 'sidebar-quiet', title: 'Quieter', text: 'Muted names, and only an icon to fold it, for when the list takes too much attention. Pointing at the icon shows its name.' }
+			{ demo: 'sidebar-quiet', title: 'Quieter', text: 'Muted names, and only an icon to fold it, for when the list takes too much attention. Pointing at the icon shows its name.' },
+			{ demo: 'sidebar-inset', title: 'Inset', text: 'The page is a rounded panel on a gray frame. It still scrolls with the window, so going back finds its place.' }
 		],
 		keys: [
 			['Tab', 'Go from item to item'],
@@ -1554,6 +1555,7 @@ export const components: ComponentDoc[] = [
 			['collapseLabel, expandLabel, menuLabel', 'What the buttons are called.'],
 			['hideCollapseLabel', 'Shows only the icon on the button that folds it, on the same row as the footer. The label still names it.'],
 			['muted', 'Smaller, softer names, so the page stands out more than the list. The current page keeps its color.'],
+			['inset', 'Puts the page in a rounded panel on a gray frame. Stick things in the page to var(--kit-page-top, 0px).'],
 			['children', 'The page itself.']
 		]
 	},

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Sidebar: `inset` puts the page in a rounded panel on a gray frame.
 - Radio group: `grid` puts cards side by side where there is room.
 - Radio group: `mark="check"` shows only a check at the end of the chosen option, with no empty circles beside the others.
 - Size: `data-density="compact"` or `"roomy"` on the `html` element makes everything smaller or larger together: text, icons, fields, padding and gaps. With a finger, compact stays normal.

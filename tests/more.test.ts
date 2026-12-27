@@ -453,3 +453,22 @@ test('small parts keep the shape of large ones on a round theme, and never turn 
 		expect(Math.min(...shares), name).toBeGreaterThan(0.25);
 	}
 });
+
+test('an inset page keeps its rounded edge in view while the window scrolls, and fills the width on a phone', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 600 });
+	await open(page, 'sidebar');
+	const inset = page.locator('.kit-sidebar.inset');
+	const panel = inset.locator('.page').first();
+	await inset.evaluate((sidebar) => ((sidebar.querySelector('.page') as HTMLElement).style.height = '1500px'));
+	const [frame, sheet] = [(await inset.boundingBox())!, (await panel.boundingBox())!];
+	expect([sheet.y - frame.y, frame.x + frame.width - sheet.x - sheet.width]).toEqual([8, 8]);
+	await page.evaluate((y) => scrollBy(0, y + 300), sheet.y);
+	const edge = () => inset.locator('.edge').evaluate((element) => {
+		const { position, top, height } = getComputedStyle(element, '::before');
+		return { position, top, height };
+	});
+	expect(await edge()).toEqual({ position: 'sticky', top: '8px', height: '584px' });
+	await page.setViewportSize({ width: 390, height: 800 });
+	await expect(inset.locator('.edge')).toBeHidden();
+	await expect(panel).toHaveCSS('margin-top', '0px');
+});
