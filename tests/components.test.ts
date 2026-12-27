@@ -1453,17 +1453,38 @@ test('combobox filters, says when nothing matches, keeps the choice and clears i
 	await city.fill('zzz');
 	await expect(page.getByText('Nothing matches that.').first()).toBeVisible();
 	await page.keyboard.press('Escape');
-	await page.getByRole('button', { name: 'Clear', exact: true }).click();
+	await page.getByRole('button', { name: 'Clear', exact: true }).first().click();
 	await expect(city).toHaveValue('');
 	await expect(city).toBeFocused();
-	await page.getByRole('button', { name: 'Show all' }).click();
+	await page.getByRole('button', { name: 'Show all' }).first().click();
 	await settle(page);
 	// The list is as wide as the whole field, not only its text.
 	const [box, list] = await Promise.all(
-		['.kit-box', '.kit-combobox'].map((part) => page.locator(part).boundingBox())
+		['.kit-box', '.kit-combobox'].map((part) => page.locator(part).first().boundingBox())
 	);
 	expect(Math.abs(box!.width - list!.width)).toBeLessThan(1);
 	expect(Math.abs(box!.x - list!.x)).toBeLessThan(1);
+});
+
+test('a combobox asks the server while people type, and keeps the name of what they chose', async ({ page }) => {
+	await page.goto('/docs/combobox');
+	const reader = page.getByRole('combobox', { name: 'Reader' });
+	// The chosen one is named before anything is asked.
+	await expect(reader).toHaveValue('Reader 4,120');
+	await reader.click();
+	await expect(page.getByRole('option').first()).toHaveText(/Reader 1\s*$/);
+	await reader.fill('zzz');
+	await expect(page.getByText('Nothing matches that.').first()).toBeVisible();
+	await reader.fill('487');
+	await expect(page.getByRole('option').first()).toHaveText(/Reader 487\s*$/);
+	await expectAccessible(page);
+	await page.keyboard.press('Enter');
+	await expect(reader).toHaveValue('Reader 487');
+	// Opened again it shows everyone, and the choice stays.
+	await page.getByRole('button', { name: 'Show all' }).last().click();
+	await expect(page.getByRole('option').first()).toHaveText(/Reader 1\s*$/);
+	await page.keyboard.press('Escape');
+	await expect(reader).toHaveValue('Reader 487');
 });
 
 test('popover is named, passes axe and returns focus', async ({ page }) => {
