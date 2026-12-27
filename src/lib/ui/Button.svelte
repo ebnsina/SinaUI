@@ -3,7 +3,8 @@
 	import type { ComponentProps, Snippet } from 'svelte';
 
 	type Props = Omit<ComponentProps<typeof Button>, 'children' | 'render' | 'class'> & {
-		variant?: 'solid' | 'outline' | 'soft' | 'ghost' | 'link';
+		/** `danger` is for the button that deletes. */
+		variant?: 'solid' | 'outline' | 'soft' | 'ghost' | 'link' | 'danger';
 		size?: 'small' | 'medium' | 'large';
 		/** For a single icon. Name it with `aria-label`. */
 		square?: boolean;

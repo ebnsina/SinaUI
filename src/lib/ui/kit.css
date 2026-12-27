@@ -21,6 +21,7 @@
 	--kit-accent-ink: var(--kit-ink);
 	/* Something is wrong: the message, the field around it and its focus ring. */
 	--kit-danger: light-dark(#c81e1e, #f87171);
+	--kit-on-danger: var(--kit-on-ink);
 	/* What kind of news it is, the same in every theme. Each reads at 4.5:1 on its own light tint. */
 	--kit-info: light-dark(#1d4ed8, #8ab4ff);
 	--kit-success: light-dark(#146c38, #62d394);
@@ -240,6 +241,12 @@ html[data-density='roomy'] {
 	color: var(--kit-on-accent);
 }
 
+.kit-button.danger {
+	border-color: transparent;
+	background: var(--kit-danger);
+	color: var(--kit-on-danger);
+}
+
 .kit-button.soft {
 	border-color: transparent;
 	background: var(--kit-accent-fill);
@@ -313,6 +320,10 @@ html[data-density='roomy'] {
 
 	&.solid {
 		--active: var(--kit-accent-active);
+	}
+
+	&.danger {
+		--active: color-mix(in srgb, var(--kit-danger) 86%, var(--kit-ink));
 	}
 
 	&.soft {

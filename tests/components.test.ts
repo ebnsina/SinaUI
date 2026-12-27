@@ -942,6 +942,19 @@ test('confirm dialog waits, refuses to close meanwhile, and can try again', asyn
 	await expect(dialog).toHaveCount(0);
 });
 
+test('a button that deletes is red, reads well in both themes, and still starts on the safe choice', async ({ page }) => {
+	for (const colorScheme of ['light', 'dark'] as const) {
+		await page.emulateMedia({ colorScheme });
+		await page.goto('/docs/confirm-dialog');
+		await page.getByRole('button', { name: 'Empty trash' }).click();
+		const dialog = page.getByRole('alertdialog', { name: 'Empty the trash?' });
+		await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+		await expect(dialog.getByRole('button', { name: 'Delete' })).toHaveCSS('background-color', colorScheme === 'light' ? 'rgb(200, 30, 30)' : 'rgb(248, 113, 113)');
+		await settle(page);
+		await expectAccessible(page);
+	}
+});
+
 test('the dialog cross sits top right, level with the title, however styles load', async ({ page }) => {
 	await page.goto('/docs/dialog');
 	await page.getByRole('button', { name: 'Rename chapter' }).click();

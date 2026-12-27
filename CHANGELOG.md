@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Button: `variant="danger"` is red, for the button that deletes. `--kit-on-danger` is its text.
+- Confirm dialog: `danger` makes its button red.
 - Combobox: `find` asks your server for what was typed, for lists too long to send.
 - Sidebar: an item's `icon` snippet gets the item, so one snippet can draw every icon.
 - Sidebar: `inset` puts the page in a rounded panel on a gray frame.
