@@ -46,7 +46,7 @@
 	.content {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		transition:
 			opacity var(--kit-fast) var(--kit-ease),
 			scale var(--kit-settle) var(--kit-spring);

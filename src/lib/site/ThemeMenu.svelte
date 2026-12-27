@@ -35,6 +35,13 @@
 		{ value: 'lime', label: 'Lime' }
 	];
 
+	/** How far apart the lines of each picture are. */
+	const spaces = [
+		{ value: 'compact', label: 'Compact', gap: 3 },
+		{ value: 'normal', label: 'Normal', gap: 5 },
+		{ value: 'roomy', label: 'Roomy', gap: 7 }
+	];
+
 	let open = $state(false);
 
 	onMount(() => theme.restore());
@@ -82,6 +89,18 @@
 								<span style:border-top-left-radius="{corner.radius}px"></span>
 							</span>
 							{corner.label}
+						</label>
+					{/each}
+				</div>
+			</fieldset>
+			<fieldset onchange={() => theme.saveDensity()}>
+				<legend>Spacing</legend>
+				<div class="modes">
+					{#each spaces as { value, label, gap } (value)}
+						<label>
+							<input type="radio" name="theme-density" {value} bind:group={theme.density} />
+							<span class="lines" style:gap="{gap}px" aria-hidden="true"><i></i><i></i><i></i></span>
+							{label}
 						</label>
 					{/each}
 				</div>
@@ -188,6 +207,18 @@
 		height: 100%;
 		border: solid var(--kit-ink);
 		border-width: 2px 0 0 2px;
+	}
+
+	.lines {
+		display: grid;
+		align-content: center;
+		width: 1.125rem;
+		height: 1.25rem;
+	}
+
+	.lines i {
+		height: 2px;
+		background: var(--kit-ink);
 	}
 
 	a {

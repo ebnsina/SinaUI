@@ -164,7 +164,7 @@
 <style>
 	.field {
 		display: grid;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		width: 100%;
 	}
 
@@ -186,9 +186,9 @@
 		display: flex;
 		flex: none;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		height: calc(var(--kit-height) - 2px);
-		padding: 0 0.75rem;
+		padding: 0 var(--kit-pad);
 	}
 
 	.top::after {
@@ -209,7 +209,7 @@
 	.choice {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		min-width: 0;
 		transition:
 			opacity var(--kit-base) var(--kit-ease),
@@ -300,11 +300,11 @@
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 0.5rem;
+			gap: var(--kit-gap);
 			width: 100%;
 			min-width: 0;
 			height: var(--kit-height);
-			padding: 0 0.75rem;
+			padding: 0 var(--kit-pad);
 			border: 1px solid var(--kit-line);
 			border-radius: var(--kit-radius-control);
 			background: var(--kit-surface);
@@ -456,9 +456,9 @@
 			position: relative;
 			display: flex;
 			align-items: center;
-			gap: 0.5rem;
+			gap: var(--kit-gap);
 			min-height: var(--kit-row);
-			padding: 0 0.5rem;
+			padding: 0 calc(var(--kit-pad) - 0.25rem);
 			border-radius: max(0px, var(--kit-radius-layer) - 5px);
 			background: transparent;
 			color: var(--kit-ink);

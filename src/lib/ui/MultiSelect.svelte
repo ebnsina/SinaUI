@@ -231,7 +231,7 @@
 	.field {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		width: 100%;
 		min-width: 0;
 	}
@@ -387,9 +387,9 @@
 		display: flex;
 		flex: none;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--kit-gap);
 		height: var(--kit-height);
-		padding: 0 0.875rem;
+		padding: 0 calc(var(--kit-pad) + 0.125rem);
 		border-bottom: 1px solid var(--kit-line);
 		color: var(--kit-ink-muted);
 	}
@@ -486,7 +486,7 @@
 			min-width: 0;
 			height: var(--kit-height);
 			margin: 0;
-			padding: 0 0.75rem;
+			padding: 0 var(--kit-pad);
 			border: 1px solid var(--kit-line);
 			border-radius: var(--kit-radius-control);
 			background: var(--kit-surface);

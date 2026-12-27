@@ -7,12 +7,14 @@ class Theme {
 	/** One of the presets in kit.css, or nothing for black. */
 	accent = $state('');
 	radius = $state('0');
+	density = $state('normal');
 
 	/** app.html has already applied these before the first paint. This only reads which are picked. */
 	restore() {
 		this.mode = localStorage.getItem('theme') ?? 'system';
 		this.accent = localStorage.getItem('accent') ?? '';
 		this.radius = localStorage.getItem('radius') ?? '0';
+		this.density = localStorage.getItem('density') ?? 'normal';
 		this.#tintBar();
 	}
 
@@ -41,6 +43,11 @@ class Theme {
 	saveRadius() {
 		document.documentElement.style.setProperty('--kit-radius', `${this.radius}px`);
 		localStorage.setItem('radius', this.radius);
+	}
+
+	saveDensity() {
+		document.documentElement.dataset.density = this.density;
+		localStorage.setItem('density', this.density);
 	}
 
 	#tintBar() {

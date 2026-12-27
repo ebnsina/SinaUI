@@ -87,7 +87,7 @@
 	}
 
 	:global(.cards) label {
-		padding: 0.75rem 0.875rem;
+		padding: var(--kit-pad) calc(var(--kit-pad) + 0.125rem);
 		border: 1px solid var(--kit-line);
 		border-radius: var(--kit-radius-control);
 		background: var(--kit-surface);

@@ -117,7 +117,7 @@
 	:global {
 		.kit-number [data-slot='number-input'] {
 			display: grid;
-			gap: 0.5rem;
+			gap: var(--kit-gap);
 			justify-items: start;
 		}
 

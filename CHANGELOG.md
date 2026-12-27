@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- `--kit-field-text` sets the size of what people type, for denser apps. With a finger it stays 16px.
+- Spacing: `data-density="compact"` or `"roomy"` on the `html` element changes heights, padding, gaps and the text in fields together, in every component. For your own sizes, set `--kit-height`, `--kit-row`, `--kit-pad`, `--kit-gap` and `--kit-field-text`. With a finger, things stay easy to press and the text stays 16px.
 - NumberField: `locale` sets how digits group, like 4,20,000 with "en-IN".
 - NumberField, PasswordField: `placeholder` shows an example while it is empty.
 - Sidebar: `muted` makes the names smaller and softer, so the page stands out more than the list.
