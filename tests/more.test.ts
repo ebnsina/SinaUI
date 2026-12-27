@@ -18,6 +18,7 @@ const slugs = [
 	'keyboard-key',
 	'navigation-menu',
 	'rating',
+	'number-field',
 	'sidebar',
 	'spinner',
 	'time-field',
@@ -241,6 +242,41 @@ test('a sidebar can fold with an icon alone, and still says its name', async ({ 
 	await fold.click();
 	await expect(quiet.getByRole('button', { name: 'Expand' })).toHaveAttribute('aria-expanded', 'false');
 	await expect(page.locator('.stage').first().getByRole('button', { name: 'Collapse' })).toHaveText('Collapse');
+});
+
+test('a number groups its digits the way its locale does, typed or stepped', async ({ page }) => {
+	await open(page, 'number-field');
+	const field = page.getByRole('textbox', { name: 'Budget' });
+	await expect(field).toHaveValue('4,20,000');
+	await field.fill('1234000');
+	await field.blur();
+	await expect(field).toHaveValue('12,34,000');
+	await field.press('ArrowUp');
+	await expect(field).toHaveValue('12,35,000');
+});
+
+test('an app can make field text smaller, but never for fingers', async ({ browser }) => {
+	for (const [hasTouch, size] of [[false, '14px'], [true, '16px']] as const) {
+		const context = await browser.newContext({ hasTouch, isMobile: hasTouch });
+		const page = await context.newPage();
+		await open(page, 'number-field');
+		await page.addStyleTag({ content: ':root { --kit-field-text: 0.875rem; }' });
+		await expect(page.getByRole('textbox', { name: 'Budget' })).toHaveCSS('font-size', size);
+		await context.close();
+	}
+});
+
+test('a muted sidebar is smaller and softer, and the current page keeps its color', async ({ page }) => {
+	await open(page, 'sidebar');
+	const look = (stage: number, name: string) =>
+		page.locator('.stage').nth(stage).getByRole('link', { name }).evaluate((item) => {
+			const { color, fontSize } = getComputedStyle(item);
+			return { color, size: parseFloat(fontSize) };
+		});
+	const [normal, muted] = [await look(0, 'Home'), await look(1, 'Home')];
+	expect(muted.size).toBeLessThan(normal.size);
+	expect(muted.color).not.toBe(normal.color);
+	expect((await look(1, 'On loan')).color).not.toBe(muted.color);
 });
 
 test('what a sidebar item opens is scrolled into view, and so is the current page', async ({ page }) => {

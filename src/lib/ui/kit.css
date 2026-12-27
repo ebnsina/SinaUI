@@ -51,6 +51,8 @@
 	/* Buttons, fields and rows. Both grow for fingers, below. */
 	--kit-height: 2.5rem;
 	--kit-row: 2.25rem;
+	/* What people type. With a finger it is always 16px: smaller, and iPhones zoom in. */
+	--kit-field-text: 1rem;
 
 	--kit-ease: cubic-bezier(0.23, 1, 0.32, 1);
 	/* Passes its target by a hair, then settles. Used for anything that moves. */
@@ -89,6 +91,7 @@
 	:root {
 		--kit-height: 2.75rem;
 		--kit-row: 2.75rem;
+		--kit-field-text: 1rem !important;
 	}
 }
 
@@ -336,7 +339,7 @@
 	background: var(--kit-surface);
 	color: var(--kit-ink);
 	font: inherit;
-	font-size: 1rem;
+	font-size: var(--kit-field-text);
 	font-weight: 400;
 }
 
@@ -402,8 +405,7 @@
 	box-shadow: none;
 	color: inherit;
 	font: inherit;
-	/* Smaller than this and iPhones zoom in. */
-	font-size: 1rem;
+	font-size: var(--kit-field-text);
 	text-overflow: ellipsis;
 
 	&::placeholder {

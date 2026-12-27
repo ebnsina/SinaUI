@@ -30,6 +30,7 @@
 	<Sidebar
 		label="Library, quiet"
 		hideCollapseLabel
+		muted
 		{current}
 		groups={[
 			{
