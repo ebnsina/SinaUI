@@ -150,6 +150,8 @@
 
 <style>
 	.morph {
+		/* It is lower than a button, so its corner is smaller too. */
+		--corner: calc(var(--kit-radius-control) * 0.7);
 		position: relative;
 		max-width: 100%;
 	}
@@ -162,7 +164,7 @@
 	.ring {
 		position: absolute;
 		inset: 0 auto 0 0;
-		border-radius: var(--kit-radius-control);
+		border-radius: var(--corner);
 		pointer-events: none;
 	}
 
@@ -183,7 +185,7 @@
 	}
 
 	.surface[data-ready] {
-		clip-path: inset(0 calc(100% - var(--width)) 0 0 round var(--kit-radius-control));
+		clip-path: inset(0 calc(100% - var(--width)) 0 0 round var(--corner));
 		transition: clip-path var(--kit-settle) var(--kit-spring);
 	}
 
@@ -242,7 +244,7 @@
 		height: calc(var(--kit-height) - 8px);
 		padding: 0 0.75rem;
 		border: 0;
-		border-radius: var(--kit-radius-control);
+		border-radius: var(--corner);
 		background: transparent;
 		color: inherit;
 		font: inherit;

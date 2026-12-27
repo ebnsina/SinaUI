@@ -147,7 +147,7 @@
 <style>
 	.badge {
 		--pad: 0.5rem;
-		--corner: min(var(--kit-radius-small), 0.75rem);
+		--corner: calc(var(--kit-radius-small) * 0.8);
 		box-sizing: border-box;
 		display: inline-flex;
 		align-items: center;
@@ -174,6 +174,7 @@
 		height: 1.25rem;
 		min-width: 1.25rem;
 		--pad: 0.375rem;
+		--corner: calc(var(--kit-radius-small) * 0.65);
 		font-size: 0.75rem;
 	}
 

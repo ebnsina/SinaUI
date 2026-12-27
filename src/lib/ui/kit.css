@@ -263,12 +263,15 @@ html[data-density='roomy'] {
 .kit-button.small {
 	height: calc(var(--kit-height) - 0.5rem);
 	padding: 0 var(--kit-pad);
+	/* The same corner on less height would make a pill of it. */
+	border-radius: calc(var(--kit-radius-control) * 0.7);
 	font-size: 0.8125rem;
 }
 
 .kit-button.large {
 	height: calc(var(--kit-height) + 0.5rem);
 	padding: 0 calc(var(--kit-pad) + 0.5rem);
+	border-radius: calc(var(--kit-radius-control) * 1.15);
 	font-size: 1rem;
 }
 

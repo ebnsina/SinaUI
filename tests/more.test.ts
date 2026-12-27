@@ -437,3 +437,19 @@ test('an empty password shows its placeholder', async ({ page }) => {
 	await field.fill('');
 	await expect(field).toHaveAttribute('placeholder', '••••••••••');
 });
+
+test('small parts keep the shape of large ones on a round theme, and never turn into pills', async ({ page }) => {
+	const round = async (name: string, selector: string) => {
+		await open(page, name);
+		return page.locator('main').evaluate((main, selector) => {
+			for (const [key, value] of [['radius', '14px'], ['height', '2.25rem'], ['row', '2rem']]) document.documentElement.style.setProperty(`--kit-${key}`, value);
+			return [...main.querySelectorAll<HTMLElement>(selector)].filter((part) => part.offsetHeight).map((part) => parseFloat(getComputedStyle(part).borderTopLeftRadius) / part.offsetHeight);
+		}, selector);
+	};
+	for (const [name, selector] of [['button', '.kit-button:not(.square)'], ['badge', '.badge'], ['chip-group', '.kit-chip'], ['confirm-morph', '.morph button']]) {
+		const shares = await round(name, selector);
+		expect(shares.length, name).toBeGreaterThan(0);
+		expect(Math.max(...shares), name).toBeLessThan(0.41);
+		expect(Math.min(...shares), name).toBeGreaterThan(0.25);
+	}
+});
