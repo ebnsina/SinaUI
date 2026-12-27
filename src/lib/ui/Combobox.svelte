@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useAsyncOptions } from '@ui-sdk/svelte/async-options';
 	import {
 		Combobox,
 		ComboboxClear,
@@ -23,10 +24,16 @@
 	};
 	type Props = {
 		label: string;
-		options: Option[];
+		/** With `find`, only the ones known from the start, like the chosen one. */
+		options?: Option[];
+		/** Asks your server for what was typed, for lists too long to send. Starts with an empty text. */
+		find?: (query: string, signal: AbortSignal) => Promise<Option[]>;
 		value?: string | null;
 		placeholder?: string;
 		emptyLabel?: string;
+		/** While `find` looks, and when it fails. */
+		findingLabel?: string;
+		failedLabel?: string;
 		/** Names the cross. */
 		clearLabel?: string;
 		/** Names the arrow. */
@@ -37,10 +44,13 @@
 
 	let {
 		label,
-		options,
+		options = [],
+		find,
 		value = $bindable(null),
 		placeholder = 'Search',
 		emptyLabel = 'Nothing matches that.',
+		findingLabel = 'Searching…',
+		failedLabel = 'The search didn’t work. Type again to retry.',
 		clearLabel = 'Clear',
 		showLabel = 'Show all',
 		name,
@@ -48,15 +58,25 @@
 	}: Props = $props();
 
 	let box = $state<HTMLElement>();
+
+	const server = useAsyncOptions((query, { signal }) => find?.(query, signal) ?? Promise.resolve([]), { debounce: 200 });
+	const shown = $derived(find ? server.state.items : options);
+	/** The chosen one keeps its name after a new search leaves it out. */
+	let kept = $state.raw<Option>();
+	const labelOf = (value: string) => [...options, ...shown, ...(kept ? [kept] : [])].find((option) => option.value === value)?.label ?? '';
 </script>
 
 <div class="kit-field">
 	<Combobox
-		bind:value
+		bind:value={() => value, (next) => ((kept = shown.find((option) => option.value === next) ?? kept), (value = next))}
 		{name}
 		{disabled}
 		autoHighlight
-		itemToLabel={(value: string) => options.find((option) => option.value === value)?.label ?? value}
+		itemToLabel={(value: string) => labelOf(value) || value}
+		filter={find ? false : 'contains'}
+		status={find && server.state.status}
+		onOpenChange={(open, { reason }) => find && open && reason !== 'input-change' && server.setQuery('')}
+		onQueryChange={(query, details) => find && details.reason === 'input-change' && server.setQuery(query, details)}
 	>
 		<ComboboxLabel class="kit-label">{label}</ComboboxLabel>
 		<div class="kit-box box" bind:this={box}>
@@ -73,11 +93,11 @@
 			</ComboboxTrigger>
 		</div>
 		<ComboboxContent class="kit-combobox" anchor={box} sideOffset={6} align="start">
-			<ComboboxEmpty class="kit-combobox-empty">{emptyLabel}</ComboboxEmpty>
+			<ComboboxEmpty class="kit-combobox-empty">{!find ? emptyLabel : server.state.status === 'error' ? failedLabel : server.state.status === 'loading' ? findingLabel : emptyLabel}</ComboboxEmpty>
 			<ComboboxList class="kit-combobox-list kit-fade">
 				<div class="items">
 					<span class="highlight" aria-hidden="true" {@attach glide('[data-highlighted]')}></span>
-					{#each options as option (option.value)}
+					{#each shown as option (option.value)}
 						<ComboboxItem
 							value={option.value}
 							label={option.label}

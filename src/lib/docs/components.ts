@@ -466,6 +466,7 @@ export const components: ComponentDoc[] = [
 		summary: 'Type to find one option in a long list.',
 		motion: 'The list drops out of the field and one highlight travels between results.',
 		pattern: apg('combobox'),
+		examples: [{ demo: 'combobox-server', title: 'From your server', text: 'For lists too long to send. It asks while people type, and only the newest answer counts.' }],
 		keys: [
 			['Down', 'Opens the list'],
 			['Up, Down', 'Move between results'],
@@ -475,7 +476,9 @@ export const components: ComponentDoc[] = [
 		props: [
 			['label', 'The visible label.'],
 			['options', 'A list of { value, label, note?, disabled? }.'],
+			['find', 'Instead of sending a long list: gets what was typed and a signal, and returns a promise of the options that match. `options` then only has to name the chosen one.'],
 			['value', 'Bindable. The chosen value, or null.'],
+			['findingLabel, failedLabel', 'What the list says while `find` looks, and when it fails.'],
 			['clearLabel, showLabel', 'Names for the cross and the arrow.'],
 			['placeholder, emptyLabel, name, disabled', 'Optional.']
 		]

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Combobox: `find` asks your server for what was typed, for lists too long to send.
 - Sidebar: an item's `icon` snippet gets the item, so one snippet can draw every icon.
 - Sidebar: `inset` puts the page in a rounded panel on a gray frame.
 - Radio group: `grid` puts cards side by side where there is room.
