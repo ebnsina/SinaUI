@@ -17,6 +17,8 @@
 		value?: string | null;
 		/** Puts each option in a card. */
 		cards?: boolean;
+		/** Cards stand side by side where there is room, for longer lists. */
+		grid?: boolean;
 		/** What shows the chosen one: a radio button, or only a check at its end. A check suits cards. */
 		mark?: 'dot' | 'check';
 		name?: string;
@@ -29,6 +31,7 @@
 		options,
 		value = $bindable(null),
 		cards = false,
+		grid = false,
 		mark = 'dot',
 		...rest
 	}: Props = $props();
@@ -36,7 +39,7 @@
 
 <Field class="kit-field">
 	<FieldLabel class="kit-label">{label}</FieldLabel>
-	<RadioGroup bind:value class={['kit-radio-options', cards && 'cards', mark === 'check' && 'checks']} {...rest}>
+	<RadioGroup bind:value class={['kit-radio-options', cards && 'cards', cards && grid && 'grid', mark === 'check' && 'checks']} {...rest}>
 		{#each options as option (option.value)}
 			<label>
 				<Radio value={option.value} disabled={option.disabled} class="kit-radio">
@@ -125,6 +128,10 @@
 
 		.kit-radio-options.cards {
 			gap: 0.5rem;
+		}
+
+		.kit-radio-options.grid {
+			grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
 		}
 
 		/* Always round, so it never reads as a checkbox. */

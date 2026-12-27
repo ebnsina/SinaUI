@@ -498,6 +498,11 @@ export const components: ComponentDoc[] = [
 				demo: 'radio-group-check',
 				title: 'With a check',
 				text: 'The chosen card has a check at its end, and the others have no empty circle.'
+			},
+			{
+				demo: 'radio-group-grid',
+				title: 'Side by side',
+				text: 'For more than a few cards. They stand in columns where there is room, and in one on a phone.'
 			}
 		],
 		keys: [
@@ -509,6 +514,7 @@ export const components: ComponentDoc[] = [
 			['options', 'A list of { value, label, note?, end?, disabled? }.'],
 			['value', 'Bindable. The chosen value, or null.'],
 			['cards', 'Puts each option in a card.'],
+			['grid', 'Cards stand side by side where there is room.'],
 			['mark', '"dot" by default, or "check" for only a check at the end of the chosen one. Use it with cards.'],
 			['name, required, disabled', 'Optional.']
 		]
