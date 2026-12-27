@@ -1515,6 +1515,20 @@ test('popover is named, passes axe and returns focus', async ({ page }) => {
 	await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
+test('an icon-only popover keeps its name, and a wide one fits a phone', async ({ page }) => {
+	await page.goto('/docs/popover');
+	const trigger = page.getByRole('button', { name: 'Notifications', exact: true });
+	await expect(trigger).toHaveText('');
+	const box = (await trigger.boundingBox())!;
+	expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+	await trigger.click();
+	const popover = page.getByRole('dialog', { name: 'Notifications' });
+	await expect.poll(async () => (await popover.boundingBox())?.width).toBe(416);
+	await expectAccessible(page);
+	await page.setViewportSize({ width: 360, height: 700 });
+	await expect.poll(async () => (await popover.boundingBox())!.width).toBe(328);
+});
+
 test('a date can be typed or picked, and blocked days cannot', async ({ page }) => {
 	await page.goto('/docs/date-picker');
 	const field = page.getByRole('textbox', { name: 'Pick it up on' });

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Popover: `iconOnly` hides the button's text but keeps it as the name, and `wide` gives a list more room.
 - Button: `variant="danger"` is red, for the button that deletes. `--kit-on-danger` is its text.
 - Confirm dialog: `danger` makes its button red.
 - Combobox: `find` asks your server for what was typed, for lists too long to send.
@@ -32,6 +33,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- A button with only an icon is square at the normal size too. It was 8px narrower than it was tall.
 - Timeline: the dot of a plain event sits in line with its title.
 - Sidebar: items that open near the bottom scroll into view, and the list starts at the current page.
 - Data table: a row added to the same list, or changed in it, shows at once. Before, only a whole new list did.

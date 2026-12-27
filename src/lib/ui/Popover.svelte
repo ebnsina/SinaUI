@@ -13,12 +13,16 @@
 		trigger: string;
 		/** Sits before the trigger's text. */
 		icon?: Snippet;
+		/** Shows only the icon. The trigger's text still names the button. */
+		iconOnly?: boolean;
 		title: string;
 		description?: string;
 		side?: 'top' | 'right' | 'bottom' | 'left';
 		align?: 'start' | 'center' | 'end';
 		/** Looks for the trigger, like "ghost small". */
 		class?: string;
+		/** More room, for a list. */
+		wide?: boolean;
 		open?: boolean;
 		/** Use `PopoverClose` for a button that closes it. */
 		children?: Snippet;
@@ -27,19 +31,23 @@
 	let {
 		trigger,
 		icon,
+		iconOnly = false,
 		title,
 		description,
 		side = 'bottom',
 		align = 'start',
 		class: className = '',
+		wide = false,
 		open = $bindable(false),
 		children
 	}: Props = $props();
 </script>
 
 <Popover bind:open>
-	<PopoverTrigger class="kit-button {className}">{@render icon?.()}{trigger}</PopoverTrigger>
-	<PopoverContent class="kit-popover" {side} {align} sideOffset={6}>
+	<PopoverTrigger class={['kit-button', className, { square: iconOnly }]} aria-label={iconOnly ? trigger : undefined}>
+		{@render icon?.()}{#if !iconOnly}{trigger}{/if}
+	</PopoverTrigger>
+	<PopoverContent class={['kit-popover', { wide }]} {side} {align} sideOffset={6}>
 		<div class="content kit-fade" {@attach reachable}>
 			<header>
 				<PopoverTitle class="kit-popover-title">{title}</PopoverTitle>
@@ -88,6 +96,10 @@
 				opacity var(--kit-fast) var(--kit-ease),
 				translate var(--kit-settle) var(--kit-spring),
 				scale var(--kit-settle) var(--kit-spring);
+		}
+
+		.kit-popover.wide {
+			width: min(26rem, calc(100vw - 2rem));
 		}
 
 		.kit-popover:has(> .content:focus-visible) {

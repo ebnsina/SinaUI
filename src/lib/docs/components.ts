@@ -940,6 +940,11 @@ export const components: ComponentDoc[] = [
 				demo: 'popover-note',
 				title: 'A short explanation',
 				text: 'For words that would crowd the page. It works on phones, where tooltips don’t.'
+			},
+			{
+				demo: 'popover-list',
+				title: 'A list behind an icon',
+				text: 'A wide one has room for news. A long list scrolls inside it.'
 			}
 		],
 		keys: [
@@ -950,6 +955,8 @@ export const components: ComponentDoc[] = [
 		props: [
 			['trigger, title', 'The button’s text and the panel’s name.'],
 			['icon', 'Optional. Sits before the button’s text.'],
+			['iconOnly', 'Shows only the icon. The text still names the button.'],
+			['wide', 'More room, for a list.'],
 			['description', 'Optional.'],
 			['side, align', '"bottom" and "start" by default.'],
 			['class', 'Looks for the button, like "ghost small".'],
