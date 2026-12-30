@@ -9,6 +9,7 @@
 		NumberInputIncrement
 	} from '@ui-sdk/svelte/number-input';
 	import RollingNumber from './RollingNumber.svelte';
+	import { words } from './words';
 
 	type Props = {
 		label: string;
@@ -59,7 +60,7 @@
 	>
 		<FieldLabel class="kit-label">{label}</FieldLabel>
 		<NumberInputGroup class="kit-number-group">
-			<NumberInputDecrement class="kit-number-step" aria-label="Decrease {label}">
+			<NumberInputDecrement class="kit-number-step" aria-label={words.take(label)}>
 				<svg viewBox="0 0 16 16" width="1rem" height="1rem" aria-hidden="true">
 					<path d="M3 8h10" />
 				</svg>
@@ -71,7 +72,7 @@
 					<RollingNumber {text} {rolling} />
 				</div>
 			</div>
-			<NumberInputIncrement class="kit-number-step" aria-label="Increase {label}">
+			<NumberInputIncrement class="kit-number-step" aria-label={words.add(label)}>
 				<svg viewBox="0 0 16 16" width="1rem" height="1rem" aria-hidden="true">
 					<path d="M3 8h10M8 3v10" />
 				</svg>

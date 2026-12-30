@@ -8,6 +8,7 @@
 	} from '@ui-sdk/svelte/date-picker';
 	import type { ComponentProps } from 'svelte';
 	import CalendarMonths from './CalendarMonths.svelte';
+	import { words } from './words';
 
 	type Props = {
 		label: string;
@@ -37,7 +38,7 @@
 		range,
 		endLabels = ['First day', 'Last day'],
 		placeholder,
-		todayLabel = 'Today',
+		todayLabel = words.today,
 		disabled = false,
 		...rest
 	}: Props = $props();

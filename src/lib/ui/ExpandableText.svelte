@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { words } from './words';
 
 	type Props = {
 		children: Snippet;
@@ -14,8 +15,8 @@
 		children,
 		lines = 3,
 		open = $bindable(false),
-		moreLabel = 'Read more',
-		lessLabel = 'Read less'
+		moreLabel = words.readMore,
+		lessLabel = words.readLess
 	}: Props = $props();
 
 	const uid = $props.id();

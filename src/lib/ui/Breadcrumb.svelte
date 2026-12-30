@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { fly } from 'svelte/transition';
+	import { words } from './words';
 
 	type Crumb = { label: string; href: string };
 	type Props = {
@@ -13,7 +14,7 @@
 		moreLabel?: string;
 	};
 
-	let { crumbs, max = 4, label = 'Breadcrumb', moreLabel = 'Show the whole path' }: Props = $props();
+	let { crumbs, max = 4, label = words.breadcrumb, moreLabel = words.breadcrumbMore }: Props = $props();
 
 	const duration = $derived(prefersReducedMotion.current ? 0 : 240);
 	let unfolded = $state(false);

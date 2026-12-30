@@ -34,7 +34,8 @@ test('the command adds a component with every file, the styles and the exact pac
 		'Menu.svelte',
 		'SplitButton.svelte',
 		'glide.ts',
-		'kit.css'
+		'kit.css',
+		'words.ts'
 	]);
 	expect(read('src/lib/ui/Button.svelte')).toBe(readFileSync('src/lib/ui/Button.svelte', 'utf8'));
 	expect(said).toMatch(/pnpm add -E @ui-sdk\/core@[\d.]+\S* @ui-sdk\/svelte@[\d.]+/);

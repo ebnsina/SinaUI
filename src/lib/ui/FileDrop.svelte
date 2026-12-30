@@ -15,6 +15,7 @@
 	} from '@ui-sdk/svelte/file-input';
 	import DitherFill from './DitherFill.svelte';
 	import FieldMessage from './FieldMessage.svelte';
+	import { words } from './words';
 
 	type Reason = 'file-type' | 'file-too-large' | 'file-too-small' | 'too-many-files';
 	type State = 'sending' | 'done' | 'failed';
@@ -56,27 +57,15 @@
 	let {
 		label,
 		value = $bindable([]),
-		chooseLabel = 'Add files',
-		prompt = 'Drop, paste or browse',
+		chooseLabel = words.addFiles,
+		prompt = words.dropFiles,
 		hint,
 		error,
-		refuse = (file, reason) =>
-			({
-				'file-type': `${file.name} is a kind of file we can’t take.`,
-				'file-too-large': `${file.name} is too big.`,
-				'file-too-small': `${file.name} is too small.`,
-				'too-many-files': `${file.name} is one too many.`
-			})[reason],
+		refuse = (file, reason) => words.refused[reason](file.name),
 		upload,
 		status = (state, percent) =>
-			state === 'done'
-				? 'Uploaded'
-				: state === 'failed'
-					? 'Upload failed'
-					: percent === null
-						? 'Uploading'
-						: `Uploading ${percent}%`,
-		retryLabel = 'Retry',
+			state === 'done' ? words.uploaded : state === 'failed' ? words.uploadFailed : words.uploading(percent),
+		retryLabel = words.retryUpload,
 		disabled = false,
 		...rest
 	}: Props = $props();

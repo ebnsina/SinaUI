@@ -5,6 +5,7 @@
 	import { scale } from 'svelte/transition';
 	import { Toggle, ToggleGroup } from '@ui-sdk/svelte/toggle';
 	import GlidingHeight from './GlidingHeight.svelte';
+	import { words } from './words';
 
 	type Option = {
 		value: string;
@@ -38,8 +39,8 @@
 		value = $bindable([]),
 		multiple = true,
 		max = Infinity,
-		moreLabel = (count) => `+${count} more`,
-		lessLabel = 'Show less',
+		moreLabel = words.more,
+		lessLabel = words.showLess,
 		name,
 		disabled = false
 	}: Props = $props();

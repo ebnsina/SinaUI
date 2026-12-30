@@ -43,6 +43,7 @@
 	import Pagination from './Pagination.svelte';
 	import { reachable } from './reachable';
 	import RollingNumber from './RollingNumber.svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** Names the table for screen readers. */
@@ -77,8 +78,6 @@
 		clearLabel?: string;
 	};
 
-	const number = new Intl.NumberFormat('en-US');
-
 	let {
 		label,
 		columns,
@@ -94,14 +93,11 @@
 		height,
 		loading = false,
 		onopen,
-		empty = 'Nothing to show',
-		summary = (total, selected) =>
-			selected
-				? `${number.format(selected)} of ${number.format(total)} selected`
-				: `${number.format(total)} ${total === 1 ? 'row' : 'rows'}`,
-		selectLabel = (name) => `Select ${name}`,
-		selectAllLabel = 'Select all',
-		clearLabel = 'Clear'
+		empty = words.nothing,
+		summary = words.rows,
+		selectLabel = words.select,
+		selectAllLabel = words.selectAll,
+		clearLabel = words.clear
 	}: Props = $props();
 
 	const uid = $props.id();
@@ -421,7 +417,7 @@
 			{/if}
 		</div>
 		{#if pages > 1}
-			<div class="pages"><Pagination count={pages} bind:page label="{label}, pages" /></div>
+			<div class="pages"><Pagination count={pages} bind:page label={words.pagesOf(label)} /></div>
 		{/if}
 	</div>
 	<span class="spoken" role="status">

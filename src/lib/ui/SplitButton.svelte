@@ -2,6 +2,7 @@
 	import type { ComponentProps, Snippet } from 'svelte';
 	import Button from './Button.svelte';
 	import Menu from './Menu.svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** The main action. */
@@ -25,7 +26,7 @@
 		onclick,
 		items,
 		onaction,
-		moreLabel = 'More options',
+		moreLabel = words.moreOptions,
 		variant = 'solid',
 		size = 'medium'
 	}: Props = $props();

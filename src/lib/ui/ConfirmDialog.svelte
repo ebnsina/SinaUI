@@ -2,6 +2,7 @@
 	import { DialogClose } from '@ui-sdk/svelte/dialog';
 	import Button from './Button.svelte';
 	import Dialog from './Dialog.svelte';
+	import { words } from './words';
 
 	type Props = {
 		trigger: string;
@@ -24,10 +25,10 @@
 		title,
 		description,
 		confirmLabel,
-		cancelLabel = 'Cancel',
+		cancelLabel = words.cancel,
 		danger = false,
 		onconfirm,
-		failedLabel = 'That didn’t work. Please try again.',
+		failedLabel = words.failed,
 		open = $bindable(false)
 	}: Props = $props();
 

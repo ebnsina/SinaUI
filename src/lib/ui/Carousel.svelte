@@ -11,6 +11,7 @@
 		CarouselViewport
 	} from '@ui-sdk/svelte/carousel';
 	import type { Snippet } from 'svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** Names the carousel for screen readers. */
@@ -39,11 +40,11 @@
 		perPage = 1,
 		loop = false,
 		autoplay,
-		previousLabel = 'Previous',
-		nextLabel = 'Next',
-		playLabel = 'Play',
-		pauseLabel = 'Pause',
-		pageLabel = (page) => `Page ${page}`
+		previousLabel = words.previous,
+		nextLabel = words.next,
+		playLabel = words.play,
+		pauseLabel = words.pause,
+		pageLabel = words.page
 	}: Props = $props();
 </script>
 

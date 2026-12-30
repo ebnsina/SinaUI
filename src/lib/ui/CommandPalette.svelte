@@ -20,6 +20,7 @@
 		DialogTrigger
 	} from '@ui-sdk/svelte/dialog';
 	import { glide } from './glide';
+	import { words } from './words';
 
 	type Entry = {
 		value: string;
@@ -50,8 +51,8 @@
 		title,
 		groups,
 		onselect,
-		placeholder = 'Search',
-		emptyLabel = 'Nothing matches that.',
+		placeholder = words.search,
+		emptyLabel = words.noMatch,
 		shortcut,
 		open = $bindable(false),
 		children

@@ -58,3 +58,4 @@ export { default as ToastStack } from './ui/ToastStack.svelte';
 export { default as Toggle } from './ui/Toggle.svelte';
 export { default as Tooltip } from './ui/Tooltip.svelte';
 export { default as TreeView } from './ui/TreeView.svelte';
+export { words } from './ui/words.ts';

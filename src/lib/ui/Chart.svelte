@@ -17,6 +17,7 @@
 	import { Chart } from '@tanstack/charts/svelte';
 	import { tooltip } from '@tanstack/charts/tooltip';
 	import { reachable } from './reachable';
+	import { words } from './words';
 
 	type Point = { id: string; at: string; series: string; value: number };
 	type Props = {
@@ -47,8 +48,8 @@
 		stacked = false,
 		height = 260,
 		format = (value) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value),
-		tableLabel = 'Show as table',
-		chartLabel = 'Show as chart'
+		tableLabel = words.showAsTable,
+		chartLabel = words.showAsChart
 	}: Props = $props();
 
 	let hidden = $state<string[]>([]);

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps } from 'svelte';
 	import Button from './Button.svelte';
+	import { words } from './words';
 
 	type State = 'idle' | 'copied' | 'failed';
 	type Props = Pick<ComponentProps<typeof Button>, 'variant' | 'size' | 'square' | 'class'> & {
@@ -13,9 +14,9 @@
 
 	let {
 		text,
-		label = 'Copy',
-		copiedLabel = 'Copied',
-		failedLabel = 'Failed',
+		label = words.copy,
+		copiedLabel = words.copied,
+		failedLabel = words.copyFailed,
 		variant = 'outline',
 		size,
 		square = false,

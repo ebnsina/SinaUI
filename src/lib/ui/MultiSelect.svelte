@@ -20,6 +20,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { scale } from 'svelte/transition';
 	import { glide } from './glide';
+	import { words } from './words';
 
 	type Option = {
 		value: string;
@@ -52,11 +53,11 @@
 		label,
 		options,
 		value = $bindable([]),
-		placeholder = 'Choose any',
+		placeholder = words.chooseAny,
 		search,
-		emptyLabel = 'Nothing found',
+		emptyLabel = words.noOptions,
 		allLabel,
-		clearLabel = 'Clear',
+		clearLabel = words.clear,
 		name,
 		disabled = false
 	}: Props = $props();

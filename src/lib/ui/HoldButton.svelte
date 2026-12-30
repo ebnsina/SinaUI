@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** The button, like "Hold to delete". */
@@ -19,7 +20,7 @@
 		label,
 		icon,
 		doneLabel,
-		againLabel = 'Press again to confirm',
+		againLabel = words.pressAgain,
 		time = 1200,
 		onheld,
 		disabled = false

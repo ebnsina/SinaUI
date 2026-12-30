@@ -14,6 +14,7 @@
 		ComboboxTrigger
 	} from '@ui-sdk/svelte/combobox';
 	import { glide } from './glide';
+	import { words } from './words';
 
 	type Option = {
 		value: string;
@@ -47,12 +48,12 @@
 		options = [],
 		find,
 		value = $bindable(null),
-		placeholder = 'Search',
-		emptyLabel = 'Nothing matches that.',
-		findingLabel = 'Searching…',
-		failedLabel = 'The search didn’t work. Type again to retry.',
-		clearLabel = 'Clear',
-		showLabel = 'Show all',
+		placeholder = words.search,
+		emptyLabel = words.noMatch,
+		findingLabel = words.searching,
+		failedLabel = words.searchFailed,
+		clearLabel = words.clear,
+		showLabel = words.showAll,
 		name,
 		disabled = false
 	}: Props = $props();

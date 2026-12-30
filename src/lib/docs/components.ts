@@ -1682,6 +1682,7 @@ export const helpers = [
 	{ name: 'FieldMessage.svelte', text: 'The hint and error under every field.' },
 	{ name: 'RollingNumber.svelte', text: 'Rolls the digits in the number field and the counts under the text area and data table.' },
 	{ name: 'reachable', text: 'Lets the keyboard scroll long text in the dialog and drawer, and wide tables.' },
+	{ name: 'words', text: 'Every word the components say on their own, in one place to translate.' },
 	{ name: 'GlidingHeight.svelte', text: 'Lets the page below tabs, steps and chips glide when they get taller or shorter.' }
 ].map((helper) => ({ ...helper, source: read(sources, `../ui/${helperFile(helper.name)}`) }));
 

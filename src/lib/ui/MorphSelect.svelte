@@ -17,6 +17,7 @@
 	} from '@ui-sdk/svelte/select';
 	import type { Snippet } from 'svelte';
 	import { glide } from './glide';
+	import { words } from './words';
 
 	type Option = {
 		value: string;
@@ -46,9 +47,9 @@
 		label,
 		options,
 		value = $bindable(null),
-		placeholder = 'Choose one',
+		placeholder = words.chooseOne,
 		search,
-		emptyLabel = 'Nothing found',
+		emptyLabel = words.noOptions,
 		compact = false,
 		name,
 		disabled = false

@@ -6,6 +6,7 @@
 	import FieldMessage from './FieldMessage.svelte';
 	import GlidingHeight from './GlidingHeight.svelte';
 	import RollingNumber from './RollingNumber.svelte';
+	import { words } from './words';
 
 	type Props = {
 		label: string;
@@ -37,8 +38,8 @@
 		hint,
 		error,
 		limit,
-		limitError = `This is too long. Keep it to ${limit} characters.`,
-		leftLabel = (left) => `${left} ${left === 1 ? 'character' : 'characters'} left`,
+		limitError = words.tooLong(limit ?? 0),
+		leftLabel = words.charactersLeft,
 		rows = 3,
 		maxRows = 10,
 		actions,

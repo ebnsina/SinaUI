@@ -5,6 +5,7 @@
 	import { Field, FieldLabel } from '@ui-sdk/svelte/field';
 	import { Input } from '@ui-sdk/svelte/input';
 	import FieldMessage from './FieldMessage.svelte';
+	import { words } from './words';
 
 	type Change = 'added' | 'removed' | 'repeated' | 'marked';
 	type Props = {
@@ -34,7 +35,7 @@
 				repeated: `${tag} is already there`,
 				marked: `Press Backspace again to remove ${tag}`
 			})[change],
-		removeLabel = 'Remove',
+		removeLabel = words.remove,
 		name,
 		disabled = false
 	}: Props = $props();
