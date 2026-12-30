@@ -59,7 +59,7 @@
 				{#each items as item (item)}
 					<li class="kit-page-item" in:fade={{ duration }} animate:flip={{ duration }}>
 						{#if typeof item === 'number'}
-							<PaginationLink page={item} class="kit-page" />
+							<PaginationLink page={item} class="kit-page">{words.number(item)}</PaginationLink>
 						{:else}
 							<PaginationEllipsis class="kit-page-gap">…</PaginationEllipsis>
 						{/if}

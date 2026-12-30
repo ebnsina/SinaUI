@@ -42,6 +42,8 @@
 		muted?: boolean;
 		/** The page is a rounded panel on a gray frame. */
 		inset?: boolean;
+		/** With `inset`, the page fades out at the top and bottom while there is more to scroll to. */
+		fade?: boolean;
 		/** The button that opens the list on phones. */
 		menuLabel?: string;
 		/** The page itself. */
@@ -60,6 +62,7 @@
 		hideCollapseLabel = false,
 		muted = false,
 		inset = false,
+		fade = false,
 		menuLabel = words.menu,
 		children
 	}: Props = $props();
@@ -202,7 +205,7 @@
 	</nav>
 {/snippet}
 
-<div class={['kit-sidebar', { muted, inset }]}>
+<div class={['kit-sidebar', { muted, inset, fade }]}>
 	<div class={['frame', { collapsed }]}>
 		<div class="phone">
 			{@render header?.(false)}
@@ -390,6 +393,27 @@
 			0 0 0 2rem var(--frame);
 		clip-path: inset(-0.5rem -0.5rem -0.5rem -1px);
 		content: '';
+	}
+
+	@supports (animation-timeline: scroll()) {
+		.fade .edge::before {
+			background:
+				linear-gradient(var(--kit-bg), transparent) top / 100% var(--fade-top) no-repeat,
+				linear-gradient(transparent, var(--kit-bg)) bottom / 100% var(--fade-bottom) no-repeat;
+			/* Works like .kit-fade, driven by the window. */
+			animation:
+				kit-fade-top 1s linear both,
+				kit-fade-bottom 1s linear both;
+			animation-timeline: scroll(root block), scroll(root block);
+			animation-range:
+				0 3000rem,
+				calc(100% - 3rem) 100%;
+		}
+
+		/* Keeps what you move to with the keyboard clear of the fade. */
+		:global(html:has(.kit-sidebar.inset.fade)) {
+			scroll-padding-block: 3rem;
+		}
 	}
 
 	:global([dir='rtl']) .edge::before {

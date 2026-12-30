@@ -33,6 +33,8 @@ export const words = {
 	noMatch: 'Nothing matches that.',
 	noOptions: 'Nothing found',
 	nothing: 'Nothing to show',
+	/** The digits on a page's button. */
+	number: (value: number) => String(value),
 	page: (page: number) => `Page ${page}`,
 	pageOf: (page: number, count: number) => `Page ${page} of ${count}`,
 	pages: 'Pages',

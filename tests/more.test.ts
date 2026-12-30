@@ -472,3 +472,21 @@ test('an inset page keeps its rounded edge in view while the window scrolls, and
 	await expect(inset.locator('.edge')).toBeHidden();
 	await expect(panel).toHaveCSS('margin-top', '0px');
 });
+
+test('an inset page with fade fades only the sides with more to see', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 600 });
+	await open(page, 'sidebar');
+	const edge = page.locator('.kit-sidebar.inset .edge');
+	const fades = () => edge.evaluate((element) => {
+		const style = getComputedStyle(element, '::before');
+		return ['--fade-top', '--fade-bottom'].map((name) => parseFloat(style.getPropertyValue(name)) > 0);
+	});
+	expect(await fades()).toEqual([false, false]);
+	await page.locator('.kit-sidebar.inset').evaluate((sidebar) => sidebar.classList.add('fade'));
+	await page.evaluate(() => scrollTo(0, 0));
+	await expect.poll(fades).toEqual([false, true]);
+	await page.evaluate(() => scrollTo(0, 400));
+	await expect.poll(fades).toEqual([true, true]);
+	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+	await expect.poll(fades).toEqual([true, false]);
+});
