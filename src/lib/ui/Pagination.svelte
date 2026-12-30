@@ -12,6 +12,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { fade } from 'svelte/transition';
 	import { glide } from './glide';
+	import { words } from './words';
 
 	type Props = {
 		/** How many pages there are. */
@@ -31,10 +32,10 @@
 		count,
 		page = $bindable(1),
 		href,
-		label = 'Pages',
-		previousLabel = 'Previous page',
-		nextLabel = 'Next page',
-		status = (page, count) => `Page ${page} of ${count}`
+		label = words.pages,
+		previousLabel = words.previousPage,
+		nextLabel = words.nextPage,
+		status = words.pageOf
 	}: Props = $props();
 
 	const duration = $derived(prefersReducedMotion.current ? 0 : 280);

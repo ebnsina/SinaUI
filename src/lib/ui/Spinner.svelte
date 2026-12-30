@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { words } from './words';
 	type Props = {
 		/** Said by screen readers. Leave it empty when the words are right beside it. */
 		label?: string;
@@ -7,7 +8,7 @@
 		delay?: number;
 	};
 
-	let { label = 'Loading', size = 'medium', delay = 0 }: Props = $props();
+	let { label = words.loading, size = 'medium', delay = 0 }: Props = $props();
 </script>
 
 <span

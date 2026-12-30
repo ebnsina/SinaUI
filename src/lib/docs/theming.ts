@@ -84,3 +84,13 @@ export const themeExample = `/* After the kit.css import */
 [data-accent='brand'] {
 	--kit-accent: light-dark(#0f766e, #0d7f76);
 }`;
+
+export const wordsExample = `// Once, before the app starts, for example in your root layout.
+import { words } from '#lib/ui/words.ts';
+
+Object.assign(words, {
+	close: 'বন্ধ করুন',
+	invalid: { valueMissing: 'এই ঘরটা পূরণ করুন।', typeMismatch: 'আরেকবার দেখে ঠিক করে লিখুন।' },
+	noMatch: 'কিছু পাওয়া যায়নি।',
+	pageOf: (page: number, count: number) => \`\${count}টির মধ্যে \${page} নম্বর পাতা\`
+});`;

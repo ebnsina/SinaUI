@@ -18,6 +18,7 @@
 	} from '@ui-sdk/svelte/stepper';
 	import Button from './Button.svelte';
 	import GlidingHeight from './GlidingHeight.svelte';
+	import { words } from './words';
 
 	type Answer = boolean | void | Promise<boolean | void>;
 
@@ -59,11 +60,11 @@
 		finished,
 		done = $bindable(false),
 		onrestart,
-		backLabel = 'Back',
-		nextLabel = 'Next',
-		doneLabel = 'Finish',
-		restartLabel = 'Start over',
-		completeLabel = 'done'
+		backLabel = words.back,
+		nextLabel = words.next,
+		doneLabel = words.finish,
+		restartLabel = words.restart,
+		completeLabel = words.done
 	}: Props = $props();
 
 	const uid = $props.id();

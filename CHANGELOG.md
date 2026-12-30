@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- `words.ts` holds every word the components say on their own, like "Close" and "Next page". Replace them once for another language.
 - Data table: `onopen` makes a row open something, from a click anywhere in it or its first cell on the keyboard.
 - Drawer: `wide` gives a record or a longer form more room, and `trigger` can be left out when something else opens it.
 - Popover: `iconOnly` hides the button's text but keeps it as the name, and `wide` gives a list more room.

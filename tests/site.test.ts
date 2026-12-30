@@ -660,3 +660,12 @@ test('tabs that do not fit fade on the side with more, and the marker reaches th
 	]);
 	expect(marker!.x + marker!.width).toBeGreaterThanOrEqual(last!.x + last!.width);
 });
+
+test('no component keeps an English word of its own, or an app in another language could not change it', () => {
+	const own = readdirSync('src/lib/ui')
+		.filter((file) => file.endsWith('.svelte'))
+		.filter((file) =>
+			/aria-label="[A-Z]|(?:[lL]abel|placeholder|empty|prompt|Error) = ['`][A-Za-z]/.test(readFileSync(join('src/lib/ui', file), 'utf8'))
+		);
+	expect(own).toEqual([]);
+});

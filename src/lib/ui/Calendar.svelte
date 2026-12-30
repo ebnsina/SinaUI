@@ -2,6 +2,7 @@
 	import { Calendar, createCalendarController } from '@ui-sdk/svelte/calendar';
 	import type { ComponentProps } from 'svelte';
 	import CalendarMonths from './CalendarMonths.svelte';
+	import { words } from './words';
 
 	type Value = { single: string; range: [string, string]; multiple: string[] };
 	type Props = {
@@ -29,7 +30,7 @@
 		mode,
 		value = $bindable(null),
 		months = 1,
-		todayLabel = 'Today',
+		todayLabel = words.today,
 		...rest
 	}: Props = $props();
 

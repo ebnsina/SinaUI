@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { words } from './words';
 
 	type Props = {
 		loading: boolean;
@@ -13,7 +14,7 @@
 		children: Snippet;
 	};
 
-	let { loading, label = 'Loading', lines = 3, picture = false, children }: Props = $props();
+	let { loading, label = words.loading, lines = 3, picture = false, children }: Props = $props();
 
 	let waited = $state(false);
 	$effect(() => {

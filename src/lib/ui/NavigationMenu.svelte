@@ -28,6 +28,7 @@
 		NavigationMenuViewport
 	} from '@ui-sdk/svelte/navigation-menu';
 	import Drawer from './Drawer.svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** Names the menu for screen readers, like "Main". */
@@ -39,7 +40,7 @@
 		menuLabel?: string;
 	};
 
-	let { label, items, current, menuLabel = 'Menu' }: Props = $props();
+	let { label, items, current, menuLabel = words.menu }: Props = $props();
 
 	let open = $state(false);
 	const holds = (item: NavigationEntry) => item.links?.some(({ href }) => href === current);

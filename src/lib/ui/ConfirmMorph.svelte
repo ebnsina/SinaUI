@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick, type Snippet } from 'svelte';
+	import { words } from './words';
 
 	type Step = 'idle' | 'confirm' | 'pending' | 'done' | 'failed';
 	type Props = {
@@ -25,12 +26,12 @@
 		icon,
 		question,
 		confirmLabel,
-		cancelLabel = 'Cancel',
+		cancelLabel = words.cancel,
 		pendingLabel,
 		doneLabel,
 		failedLabel,
-		retryLabel = 'Try again',
-		undoLabel = 'Undo',
+		retryLabel = words.retry,
+		undoLabel = words.undo,
 		onconfirm,
 		onundo
 	}: Props = $props();

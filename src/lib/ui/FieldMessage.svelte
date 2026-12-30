@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { FieldDescription, FieldError } from '@ui-sdk/svelte/field';
+	import { words } from './words';
 
 	type Props = { hint?: string; error?: string };
 
@@ -11,6 +12,10 @@
 	{#if hint}<FieldDescription class="kit-field-hint">{hint}</FieldDescription>{/if}
 	{#if error}
 		<FieldError match class="kit-field-error">{error}</FieldError>
+	{:else if words.invalid}
+		{#each Object.entries(words.invalid) as [flag, text] (flag)}
+			<FieldError match={flag as keyof typeof words.invalid} class="kit-field-error">{text}</FieldError>
+		{/each}
 	{:else}
 		<FieldError class="kit-field-error" />
 	{/if}

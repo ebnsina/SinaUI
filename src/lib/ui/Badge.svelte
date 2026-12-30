@@ -2,6 +2,7 @@
 	import { tick, untrack, type Snippet } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
+	import { words } from './words';
 
 	type Props = {
 		label: string;
@@ -27,7 +28,7 @@
 		dot,
 		icon,
 		onremove,
-		removeLabel = 'Remove'
+		removeLabel = words.remove
 	}: Props = $props();
 
 	// Shapes from Hugeicons, written out so the component needs no icon package.

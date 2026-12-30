@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Checkbox, MorphSelect, NumberField, Switch, Tabs } from '#lib';
-	import { accents, densities, themeExample, themeTokens } from '#lib/docs/theming.ts';
+	import { accents, densities, themeExample, themeTokens, wordsExample } from '#lib/docs/theming.ts';
 	import Code from '#lib/site/Code.svelte';
 	import Head from '#lib/site/Head.svelte';
 
@@ -90,6 +90,18 @@
 	<p>
 		To change only the fields and buttons, set <code>--kit-height</code>, <code>--kit-pad</code> and
 		<code>--kit-gap</code>, below.
+	</p>
+</section>
+
+<section>
+	<h2 id="language">Another language</h2>
+	<p>
+		Words the components say on their own, like “Close” and “Next page”, are in <code>words.ts</code>.
+		Replace any of them once. A label you pass to a component still wins.
+	</p>
+	<Code lang="ts" label="language example" code={wordsExample} />
+	<p>
+		<code>add --overwrite</code> brings back the file, so keep your words in one of your own.
 	</p>
 </section>
 

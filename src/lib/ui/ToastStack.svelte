@@ -8,6 +8,7 @@
 		ToastTitle
 	} from '@ui-sdk/svelte/toast';
 	import Button from './Button.svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** How many show at once. The rest wait their turn. */
@@ -24,8 +25,8 @@
 		maxVisible = 3,
 		side = 'bottom',
 		align = 'end',
-		retryLabel = 'Try again',
-		dismissLabel = 'Dismiss'
+		retryLabel = words.retry,
+		dismissLabel = words.dismiss
 	}: Props = $props();
 </script>
 

@@ -20,6 +20,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { slide } from 'svelte/transition';
 	import Drawer from './Drawer.svelte';
+	import { words } from './words';
 
 	type Props = {
 		/** Names the list for screen readers, like "Main". */
@@ -54,12 +55,12 @@
 		collapsed = $bindable(false),
 		header,
 		footer,
-		collapseLabel = 'Collapse',
-		expandLabel = 'Expand',
+		collapseLabel = words.collapse,
+		expandLabel = words.expand,
 		hideCollapseLabel = false,
 		muted = false,
 		inset = false,
-		menuLabel = 'Menu',
+		menuLabel = words.menu,
 		children
 	}: Props = $props();
 

@@ -6,6 +6,7 @@
 		PasswordInputToggle
 	} from '@ui-sdk/svelte/password-input';
 	import FieldMessage from './FieldMessage.svelte';
+	import { words } from './words';
 
 	type Props = {
 		label: string;
@@ -36,9 +37,9 @@
 		rules = [],
 		hint,
 		error,
-		showLabel = 'Show password',
-		capsLabel = 'Caps Lock is on',
-		metLabel = 'done',
+		showLabel = words.showPassword,
+		capsLabel = words.capsLock,
+		metLabel = words.done,
 		disabled = false,
 		...rest
 	}: Props = $props();

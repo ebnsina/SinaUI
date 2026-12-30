@@ -13,7 +13,7 @@ import {
 	versions,
 	type ComponentDoc
 } from './components';
-import { accents, themeExample, themeTokens } from './theming';
+import { accents, themeExample, themeTokens, wordsExample } from './theming';
 
 const fence = (language: string, code: string) => '```' + language + '\n' + code + '\n```';
 const list = (rows: [string, string][]) => rows.map(([a, b]) => `- **${a}**: ${b}`).join('\n');
@@ -108,6 +108,12 @@ The theme follows the system. To force one, put \`data-theme="light"\` or \`data
 ## Ready colors
 
 Put \`data-accent\` on the \`html\` element: ${accents.map((name) => `\`${name}\``).join(', ')}. Without it, the accent is black in light and white in dark.
+
+## Another language
+
+Words the components say on their own, like "Close" and "Next page", are in \`words.ts\`. Replace any of them once. A label you pass to a component still wins. \`add --overwrite\` brings back the file, so keep your words in one of your own:
+
+${fence('ts', wordsExample)}
 
 ${themeTokens.map(({ title, tokens }) => `## ${title}\n\n${list(tokens)}`).join('\n\n')}
 `;
