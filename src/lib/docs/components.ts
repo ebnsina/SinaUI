@@ -895,7 +895,9 @@ export const components: ComponentDoc[] = [
 			['Escape', 'Closes it and returns to the button']
 		],
 		props: [
-			['trigger, title', 'The button’s text and the drawer’s name.'],
+			['title', 'The drawer’s name.'],
+			['trigger', 'The button’s text. Leave it out when something else sets open.'],
+			['wide', 'More room at the side, for a record or a longer form.'],
 			['side', '"end" by default, or "start", "bottom" or "auto".'],
 			['stops', 'Where a bottom sheet can rest, as shares of the screen, like [0.5, 1].'],
 			['resizeLabel', 'Names the handle. Resize by default.'],
@@ -1185,6 +1187,11 @@ export const components: ComponentDoc[] = [
 				text: 'Pass what people typed as search. It finds accents without typing them, and you decide what an empty result says.'
 			},
 			{
+				demo: 'data-table-open',
+				title: 'Rows that open',
+				text: 'Click anywhere in a row for the rest of it. From the keyboard, its first cell is the button.'
+			},
+			{
 				demo: 'data-table-long',
 				title: 'Very long',
 				text: 'Ten thousand rows. Give it a height and TanStack Virtual draws only the ones in view.'
@@ -1197,7 +1204,7 @@ export const components: ComponentDoc[] = [
 		],
 		keys: [
 			['Tab', 'Goes through the headings, checkboxes and pages'],
-			['Enter, Space', 'Sorts by the heading, or ticks the checkbox'],
+			['Enter, Space', 'Sorts by the heading, ticks the checkbox, or opens the row'],
 			['Up, Down', 'Moves between the checkboxes'],
 			['Shift with a click', 'Ticks every row since the last one'],
 			['Arrow keys', 'Scroll the table when it is taller or wider than its space']
@@ -1216,6 +1223,7 @@ export const components: ComponentDoc[] = [
 			['height', 'Any CSS height. The rows scroll under the headings, and only those in view are drawn.'],
 			['total', 'How many rows your server has. Sorting, searching and paging are then up to the server.'],
 			['loading', 'Shows placeholders, or dims the rows that are already there.'],
+			['onopen', 'Makes every row open something, and gets the row.'],
 			['empty', 'Text or a snippet for when there are no rows.'],
 			['summary', 'The line under the table, from (total, selected).'],
 			['selectLabel, selectAllLabel, clearLabel', 'The other words, for your language.']

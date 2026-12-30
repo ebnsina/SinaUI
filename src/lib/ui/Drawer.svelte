@@ -14,7 +14,8 @@
 	import { reachable } from './reachable';
 
 	type Props = {
-		trigger: string;
+		/** The button that opens it. Leave it out when something else sets `open`. */
+		trigger?: string;
 		title: string;
 		description?: string;
 		/** "auto" is a panel at the end, and a sheet from the bottom on phones. */
@@ -24,6 +25,8 @@
 		/** Names the handle that moves between stops. */
 		resizeLabel?: string;
 		open?: boolean;
+		/** Room for a record or a longer form. For panels at the side. */
+		wide?: boolean;
 		/** Looks and sizes for the button, like "ghost small". */
 		class?: string;
 		children?: Snippet;
@@ -39,6 +42,7 @@
 		stops,
 		resizeLabel = 'Resize',
 		open = $bindable(false),
+		wide = false,
 		class: look,
 		children,
 		actions
@@ -50,9 +54,9 @@
 </script>
 
 <Drawer bind:open side={edge} snapPoints={resting}>
-	<DrawerTrigger class={['kit-button', look]}>{trigger}</DrawerTrigger>
+	{#if trigger}<DrawerTrigger class={['kit-button', look]}>{trigger}</DrawerTrigger>{/if}
 	<DrawerBackdrop class="kit-drawer-backdrop" />
-	<DrawerContent class="kit-drawer" data-stops={resting ? '' : undefined}>
+	<DrawerContent class={wide ? 'kit-drawer wide' : 'kit-drawer'} data-stops={resting ? '' : undefined}>
 		<header>
 			<DrawerTitle class="kit-drawer-title">{title}</DrawerTitle>
 			{#if description}
@@ -123,6 +127,10 @@
 			max-width: none;
 			height: 100dvh;
 			max-height: none;
+		}
+
+		.kit-drawer.wide:is([data-side='left'], [data-side='right']) {
+			width: min(42rem, 100vw - 2.5rem);
 		}
 
 		/* Only the corners and the edge that face the page. */
