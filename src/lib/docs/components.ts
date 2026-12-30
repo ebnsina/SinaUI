@@ -1576,6 +1576,7 @@ export const components: ComponentDoc[] = [
 			['hideCollapseLabel', 'Shows only the icon on the button that folds it, on the same row as the footer. The label still names it.'],
 			['muted', 'Smaller, softer names, so the page stands out more than the list. The current page keeps its color.'],
 			['inset', 'Puts the page in a rounded panel on a gray frame. Stick things in the page to var(--kit-page-top, 0px).'],
+			['fade', 'With inset, fades the page out at the top and bottom while there is more to scroll to. For an app that fills the window. Leave it off if something sticks to the top of the page.'],
 			['children', 'The page itself.']
 		]
 	},
