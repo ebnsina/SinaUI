@@ -66,6 +66,8 @@
 		/** The tallest it gets before its rows scroll. Only the rows in view are drawn. */
 		height?: string;
 		loading?: boolean;
+		/** Opens a row, when it is clicked or its first cell is pressed. */
+		onopen?: (row: Row) => void;
 		/** Shown when there are no rows. */
 		empty?: string | Snippet;
 		/** The line under the rows. */
@@ -91,6 +93,7 @@
 		total,
 		height,
 		loading = false,
+		onopen,
 		empty = 'Nothing to show',
 		summary = (total, selected) =>
 			selected
@@ -250,6 +253,13 @@
 		glides = false;
 	}
 
+	/** Anywhere in the row counts, except on its own controls and at the end of selecting text. */
+	function openFrom(event: MouseEvent, row: Row) {
+		if ((event.target as HTMLElement).closest('a, button, input, label, .pick')) return;
+		if (getSelection()?.toString()) return;
+		onopen?.(row);
+	}
+
 	/** The click that changes a checkbox tells whether Shift was down. */
 	let shiftKey = false;
 
@@ -332,8 +342,11 @@
 				<tbody class={{ waiting: loading && shown.length }}>
 					{#if view.above}<tr class="room" aria-hidden="true" style:height="{view.above}px"></tr>{/if}
 					{#each view.rows as { row, index } (row.id)}
+						<!-- The mouse gets the whole row. The button in its first cell is the control. -->
+						<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 						<tr
-							class={{ chosen: selectable && row.getIsSelected() }}
+							class={{ chosen: selectable && row.getIsSelected(), opens: onopen }}
+							onclick={onopen && ((event) => openFrom(event, row.original))}
 							data-index={index}
 							aria-rowindex={height ? index + 2 : undefined}
 							animate:flip={{ duration: glides ? 480 : 0, easing: spring }}
@@ -359,12 +372,17 @@
 								</td>
 							{/if}
 							{#each columns as { key, cell, number }, i (key)}
+								{#snippet content()}{#if cell}{@render cell(row.original)}{:else}{row.getValue(key) ?? ''}{/if}{/snippet}
 								<svelte:element
 									this={i ? 'td' : 'th'}
 									scope={i ? undefined : 'row'}
 									class={['cell', { number, sorted: sort?.key === key }]}
 								>
-									{#if cell}{@render cell(row.original)}{:else}{row.getValue(key) ?? ''}{/if}
+									{#if onopen && !i}
+										<button type="button" class="open" onclick={() => onopen(row.original)}>{@render content()}</button>
+									{:else}
+										{@render content()}
+									{/if}
 								</svelte:element>
 							{/each}
 						</tr>
@@ -594,6 +612,36 @@
 
 	th.cell {
 		font-weight: 500;
+	}
+
+	.opens {
+		cursor: pointer;
+	}
+
+	.open {
+		display: block;
+		min-height: 0;
+		padding: 0;
+	}
+
+	/* The finger gets the whole cell. */
+	.cell:has(> .open) {
+		position: relative;
+	}
+
+	.open::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.open:focus-visible {
+		outline: none;
+	}
+
+	.open:focus-visible::after {
+		outline: var(--kit-ring);
+		outline-offset: -3px;
 	}
 
 	.number {

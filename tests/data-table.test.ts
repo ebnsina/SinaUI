@@ -127,3 +127,22 @@ test('a row added to the same list shows at once', async ({ page }) => {
 	await scholars.getByRole('button', { name: 'Add this scholar' }).click();
 	await expect(scholars.locator('tbody')).toContainText('Not known');
 });
+
+test('a row opens from a click anywhere in it, or its first cell on the keyboard', async ({ page }) => {
+	const loans = table(page, 'Loans');
+	await loans.getByRole('cell', { name: 'January 12' }).click();
+	const sheet = page.getByRole('dialog', { name: 'Algebra' });
+	await expect(sheet).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(sheet).toHaveCount(0);
+
+	const button = loans.getByRole('button', { name: 'Book of Optics' });
+	await button.focus();
+	await page.keyboard.press('Enter');
+	const optics = page.getByRole('dialog', { name: 'Book of Optics' });
+	await expect(optics).toBeVisible();
+	if (page.viewportSize()!.width > 900) expect((await optics.boundingBox())!.width).toBeGreaterThan(600);
+	await page.keyboard.press('Escape');
+	await expect(optics).toHaveCount(0);
+	await expect(button).toBeFocused();
+});
