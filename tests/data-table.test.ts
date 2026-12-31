@@ -158,3 +158,24 @@ test('choosing how many rows a page has keeps the rows people were at', async ({
 	await page.getByLabel('Find a scholar').fill('sufi');
 	await expect(scholars.getByText('Rows per page')).toHaveCount(0);
 });
+
+test('on a phone, the message in an empty table is all in view', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.getByLabel('Find a scholar').fill('nobody');
+	const frame = (await table(page, 'Scholars').getByRole('region', { name: 'Scholars' }).boundingBox())!;
+	const message = (await table(page, 'Scholars').locator('.empty > *').boundingBox())!;
+	expect(message.x).toBeGreaterThanOrEqual(frame.x);
+	expect(message.x + message.width).toBeLessThanOrEqual(frame.x + frame.width + 1);
+});
+
+test('on a phone, the first column stays on the right in a right-to-left page', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+	const off = await table(page, 'Books').getByRole('region', { name: 'Books' }).evaluate((el) => {
+		el.scrollTo(-200, 0);
+		const name = el.querySelector('tbody th')!.getBoundingClientRect();
+		return Math.round(el.getBoundingClientRect().right - name.right);
+	});
+	// The boxes for choosing rows scroll away; the names stay at the edge.
+	expect(off).toBe(0);
+});

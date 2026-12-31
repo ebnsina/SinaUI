@@ -41,6 +41,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Data table: on a phone, the message in an empty table is all in view, and in a right-to-left page the first column stays on the right.
 - Dialog, Confirm dialog, Command palette: they open in the center in apps whose reset takes away every margin, like Tailwind's. Before, they opened in the top corner.
 - A button with only an icon is square at the normal size too. It was 8px narrower than it was tall.
 - Timeline: the dot of a plain event sits in line with its title.
