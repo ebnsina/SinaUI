@@ -184,7 +184,7 @@
 			display: block;
 			width: min(34rem, calc(100vw - 2rem));
 			/* Hangs from one line, so the field stays put while the results change. */
-			margin-block: min(14dvh, 7rem) auto;
+			margin: min(14dvh, 7rem) auto auto;
 			max-width: none;
 			padding: 0;
 			overflow: hidden;

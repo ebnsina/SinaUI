@@ -39,6 +39,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Dialog, Confirm dialog, Command palette: they open in the center in apps whose reset takes away every margin, like Tailwind's. Before, they opened in the top corner.
 - A button with only an icon is square at the normal size too. It was 8px narrower than it was tall.
 - Timeline: the dot of a plain event sits in line with its title.
 - Sidebar: items that open near the bottom scroll into view, and the list starts at the current page.

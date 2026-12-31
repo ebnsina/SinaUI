@@ -109,6 +109,8 @@
 			width: min(26rem, calc(100vw - 2rem));
 			max-width: none;
 			max-height: calc(100dvh - 2rem);
+			/* The browser centers a dialog with this, but resets like Tailwind's take it away. */
+			margin: auto;
 			padding: 1.25rem;
 			overflow: hidden;
 			border: 1px solid var(--kit-line);
