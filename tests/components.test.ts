@@ -2282,3 +2282,20 @@ test('on a phone the calendar is a sheet with every day in view', async ({ brows
 	await expect(page.getByRole('textbox', { name: 'Pick it up on' })).toHaveValue(/30/);
 	await context.close();
 });
+
+test('dialogs stay centered in an app whose reset takes away every margin, as Tailwind does', async ({ page }) => {
+	for (const [slug, trigger, popup] of [
+		['dialog', 'Rename chapter', '.kit-dialog'],
+		['command-palette', 'Find a book', '.kit-command-dialog']
+	]) {
+		await page.goto(`/docs/${slug}`);
+		await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+		await page.addStyleTag({ content: '@layer base { * { margin: 0; } }' });
+		await page.getByRole('button', { name: trigger }).first().click();
+		const [left, right] = await page.locator(popup).evaluate((el) => {
+			const { offsetLeft, offsetWidth } = el as HTMLElement;
+			return [offsetLeft, document.documentElement.clientWidth - offsetLeft - offsetWidth];
+		});
+		expect(Math.abs(left - right), popup).toBeLessThanOrEqual(1);
+	}
+});
