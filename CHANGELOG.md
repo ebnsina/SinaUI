@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Accordion: `padded` puts space beside the words, so in a card the lines reach its edges.
 - Navigation menu: a link's `icon` can be larger than the usual 20px, like a colored disc, and the snippet gets the link, so one can draw them all.
 - Data table: `pageSizes` lets people choose how many rows a page has.
 - Sidebar: with `inset`, `fade` fades the page out at the top and bottom while there is more to scroll to.

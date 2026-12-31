@@ -12,13 +12,15 @@
 		items: Item[];
 		value?: string[];
 		multiple?: boolean;
+		/** Space at the sides of the words, for use in a card. The lines then reach its edges. */
+		padded?: boolean;
 		panel: Snippet<[Item]>;
 	};
 
-	let { items, value = $bindable([]), multiple = false, panel }: Props = $props();
+	let { items, value = $bindable([]), multiple = false, padded = false, panel }: Props = $props();
 </script>
 
-<Accordion bind:value {multiple} class="kit-accordion">
+<Accordion bind:value {multiple} class={['kit-accordion', { padded }]}>
 	{#each items as item (item.value)}
 		<AccordionItem value={item.value} class="kit-accordion-item">
 			<AccordionHeader class="kit-accordion-header">
@@ -103,6 +105,19 @@
 		.kit-accordion-trigger:focus-visible {
 			outline: var(--kit-ring);
 			outline-offset: 2px;
+		}
+
+		.kit-accordion.padded .kit-accordion-trigger {
+			padding-inline: calc(var(--kit-pad) + 0.5rem);
+		}
+
+		/* Inside, or the edge of the card cuts it off. */
+		.kit-accordion.padded .kit-accordion-trigger:focus-visible {
+			outline-offset: -2px;
+		}
+
+		.kit-accordion.padded .body {
+			padding-inline: calc(var(--kit-pad) + 0.5rem) calc(var(--kit-pad) + 2.5rem);
 		}
 
 		.kit-accordion-trigger[data-open] svg {
