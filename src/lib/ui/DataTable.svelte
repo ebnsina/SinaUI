@@ -40,6 +40,7 @@
 	import { get } from 'svelte/store';
 	import Button from './Button.svelte';
 	import Checkbox from './Checkbox.svelte';
+	import MorphSelect from './MorphSelect.svelte';
 	import Pagination from './Pagination.svelte';
 	import { reachable } from './reachable';
 	import RollingNumber from './RollingNumber.svelte';
@@ -61,6 +62,8 @@
 		selected?: string[];
 		/** Splits the rows into pages of this many. */
 		pageSize?: number;
+		/** Lets people choose how many rows a page has, like [20, 50, 100]. Bind `pageSize` to keep the choice. */
+		pageSizes?: number[];
 		page?: number;
 		/** How many rows your server has. Sorting, searching and paging are then up to the server. */
 		total?: number;
@@ -87,7 +90,8 @@
 		search = '',
 		selectable = false,
 		selected = $bindable([]),
-		pageSize,
+		pageSize = $bindable(),
+		pageSizes,
 		page = $bindable(1),
 		total,
 		height,
@@ -198,6 +202,13 @@
 	const pages = $derived(pageSize ? Math.max(1, Math.ceil(count / pageSize)) : 1);
 	const shown = $derived(table.getRowModel().rows);
 	const line = $derived(summary(count, selected.length));
+
+	/** Stays on the page that has the row people were at the top of. */
+	function resize(next: string | null) {
+		const first = (page - 1) * (pageSize ?? 0);
+		pageSize = Number(next);
+		page = Math.floor(first / pageSize) + 1;
+	}
 
 	let searched = untrack(() => search);
 	$effect.pre(() => {
@@ -416,6 +427,16 @@
 				<Button variant="ghost" size="small" onclick={() => (selected = [])}>{clearLabel}</Button>
 			{/if}
 		</div>
+		{#if pageSizes && count > Math.min(...pageSizes)}
+			<div class="size">
+				<MorphSelect
+					compact
+					label={words.perPage}
+					options={pageSizes.map((size) => ({ value: String(size), label: words.number(size) }))}
+					bind:value={() => String(pageSize), resize}
+				/>
+			</div>
+		{/if}
 		{#if pages > 1}
 			<div class="pages"><Pagination count={pages} bind:page label={words.pagesOf(label)} /></div>
 		{/if}
@@ -752,6 +773,11 @@
 		padding-inline-start: calc(var(--kit-pad) + 0.25rem);
 		color: var(--kit-ink-muted);
 		font-variant-numeric: tabular-nums;
+	}
+
+	/* Beside the count, so it stays put when the pages come and go. */
+	.size {
+		margin-inline-end: auto;
 	}
 
 	.pages {

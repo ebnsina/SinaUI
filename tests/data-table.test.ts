@@ -146,3 +146,15 @@ test('a row opens from a click anywhere in it, or its first cell on the keyboard
 	await expect(optics).toHaveCount(0);
 	await expect(button).toBeFocused();
 });
+
+test('choosing how many rows a page has keeps the rows people were at', async ({ page }) => {
+	const scholars = table(page, 'Scholars');
+	await scholars.getByRole('link', { name: '3', exact: true }).or(scholars.getByRole('button', { name: '3', exact: true })).click();
+	await expect(scholars.locator('tbody th').first()).toHaveText('Ibn Sina');
+	await scholars.getByRole('combobox', { name: 'Rows per page' }).click();
+	await page.getByRole('option', { name: '10' }).click();
+	await expect(scholars.locator('tbody th')).toHaveCount(6);
+	await expect(scholars.locator('tbody th').first()).toHaveText('Ibn Sina');
+	await page.getByLabel('Find a scholar').fill('sufi');
+	await expect(scholars.getByText('Rows per page')).toHaveCount(0);
+});

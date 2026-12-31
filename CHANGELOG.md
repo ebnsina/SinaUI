@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Data table: `pageSizes` lets people choose how many rows a page has.
 - Sidebar: with `inset`, `fade` fades the page out at the top and bottom while there is more to scroll to.
 - Pagination: `words.number` writes the page numbers, for languages with digits of their own.
 - `words.ts` holds every word the components say on their own, like "Close" and "Next page". Replace them once for another language.
