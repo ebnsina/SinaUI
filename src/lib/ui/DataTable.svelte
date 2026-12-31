@@ -406,7 +406,7 @@
 						{:else}
 							<tr>
 								<td class="empty" colspan={span}>
-									{#if typeof empty === 'string'}{empty}{:else}{@render empty()}{/if}
+									<div>{#if typeof empty === 'string'}{empty}{:else}{@render empty()}{/if}</div>
 								</td>
 							</tr>
 						{/if}
@@ -699,7 +699,7 @@
 
 		tr > :is(th[scope='row'], .pick + th, th:first-child:not(.pick)) {
 			position: sticky;
-			left: 0;
+			inset-inline-start: 0;
 			z-index: 1;
 			min-width: min(9rem, 45cqi);
 			max-width: 45cqi;
@@ -748,9 +748,18 @@
 	}
 
 	.empty {
-		padding: 2.5rem 1rem;
+		padding: 0;
 		color: var(--kit-ink-muted);
 		text-align: center;
+	}
+
+	/* As wide as the frame, not the columns, so on a phone the message is all in view. */
+	.empty div {
+		position: sticky;
+		inset-inline-start: 0;
+		box-sizing: border-box;
+		width: calc(100cqi - 2px);
+		padding: 2.5rem 1rem;
 	}
 
 	.foot {
