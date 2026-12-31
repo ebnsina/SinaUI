@@ -2314,3 +2314,24 @@ test('navigation menu makes room for an icon larger than its own', async ({ page
 	});
 	expect(gap).toBeGreaterThanOrEqual(40 + 12);
 });
+
+test('a padded accordion draws its lines to the edges of the card', async ({ page }) => {
+	await page.goto('/docs/accordion');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	const list = page.locator('.kit-accordion.padded');
+	const { card, line, words } = await list.evaluate((list) => ({
+		card: list.parentElement!.clientWidth,
+		line: list.querySelectorAll('.kit-accordion-item')[1].clientWidth,
+		words: parseFloat(getComputedStyle(list.querySelector('.kit-accordion-trigger')!).paddingLeft)
+	}));
+	expect(line).toBe(card);
+	expect(words).toBeGreaterThanOrEqual(16);
+	await list.getByRole('button').first().click();
+	await settle(page);
+	const [question, answer] = await Promise.all(
+		['.kit-accordion-trigger', '.body'].map((part) =>
+			list.locator(part).first().evaluate((el) => el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft))
+		)
+	);
+	expect(answer).toBe(question);
+});

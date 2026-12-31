@@ -1083,6 +1083,7 @@ export const components: ComponentDoc[] = [
 		group: 'Content',
 		summary: 'Questions that open to show their answers.',
 		motion: 'The answer slides down into focus while the plus spins into a minus.',
+		examples: [{ demo: 'accordion-padded', title: 'In a card', text: 'padded puts space beside the words, so the lines reach the edges of the card.' }],
 		pattern: apg('accordion'),
 		keys: [
 			['Tab', 'Moves between questions'],
@@ -1092,6 +1093,7 @@ export const components: ComponentDoc[] = [
 			['items', 'A list of { value, title } and anything your panel needs.'],
 			['panel', 'A snippet that receives the item.'],
 			['multiple', 'Lets several stay open.'],
+			['padded', 'Puts space beside the words, for use in a card.'],
 			['value', 'Bindable. The open items’ values.']
 		]
 	},
