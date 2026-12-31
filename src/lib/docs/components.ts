@@ -1546,7 +1546,7 @@ export const components: ComponentDoc[] = [
 		props: [
 			['label', 'Names the menu for screen readers, like "Main".'],
 			['items', 'A list of { label, href } for a link, or { label, links } for a panel.'],
-			['links', 'In a panel: a list of { label, href, text, icon }.'],
+			['links', 'In a panel: a list of { label, href, text, icon }. The icon snippet gets the link and can be any size.'],
 			['current', 'The address of the page people are on.'],
 			['menuLabel', 'The button that opens it all where there is no room for a row. "Menu" by default.']
 		]

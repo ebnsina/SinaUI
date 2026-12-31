@@ -6,7 +6,8 @@
 		href: string;
 		/** A line about what is there. */
 		text?: string;
-		icon?: Snippet;
+		/** Gets the link, so one snippet can draw every icon. */
+		icon?: Snippet<[NavigationLink]>;
 	};
 	export type NavigationEntry = {
 		label: string;
@@ -47,7 +48,7 @@
 </script>
 
 {#snippet inside(link: NavigationLink)}
-	{#if link.icon}<span class="kit-nav-icon" aria-hidden="true">{@render link.icon()}</span>{/if}
+	{#if link.icon}<span class="kit-nav-icon" aria-hidden="true">{@render link.icon(link)}</span>{/if}
 	<span class="kit-nav-words">
 		<span class="kit-nav-name">{link.label}</span>
 		{#if link.text}<span class="kit-nav-text">{link.text}</span>{/if}
@@ -358,8 +359,8 @@
 			display: grid;
 			flex: none;
 			place-items: center;
-			width: 1.25rem;
-			height: 1.25rem;
+			min-width: 1.25rem;
+			min-height: 1.25rem;
 		}
 
 		.kit-nav-icon > svg {

@@ -2299,3 +2299,18 @@ test('dialogs stay centered in an app whose reset takes away every margin, as Ta
 		expect(Math.abs(left - right), popup).toBeLessThanOrEqual(1);
 	}
 });
+
+test('navigation menu makes room for an icon larger than its own', async ({ page }) => {
+	await page.goto('/docs/navigation-menu');
+	await page.waitForFunction(() => 'ready' in document.documentElement.dataset);
+	await page.getByRole('button', { name: 'Collections' }).first().click();
+	const link = page.locator('.kit-nav-panel .kit-nav-link').first();
+	await expect(link).toBeVisible();
+	const gap = await link.evaluate((row) => {
+		const picture = document.createElement('span');
+		picture.style.cssText = 'display: block; width: 40px; height: 40px';
+		row.querySelector('.kit-nav-icon')!.replaceChildren(picture);
+		return row.querySelector<HTMLElement>('.kit-nav-words')!.offsetLeft - row.querySelector<HTMLElement>('.kit-nav-icon')!.offsetLeft;
+	});
+	expect(gap).toBeGreaterThanOrEqual(40 + 12);
+});
