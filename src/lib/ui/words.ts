@@ -37,6 +37,7 @@ export const words = {
 	number: (value: number) => String(value),
 	page: (page: number) => `Page ${page}`,
 	pageOf: (page: number, count: number) => `Page ${page} of ${count}`,
+	perPage: 'Rows per page',
 	pages: 'Pages',
 	pagesOf: (label: string) => `${label}, pages`,
 	pause: 'Pause',

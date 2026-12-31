@@ -32,7 +32,7 @@
 </script>
 
 <TextField label="Find a scholar" type="search" bind:value={search} />
-<DataTable label="Scholars" rowKey="name" rows={scholars} {columns} {search} pageSize={5} bind:page>
+<DataTable label="Scholars" rowKey="name" rows={scholars} {columns} {search} pageSize={5} pageSizes={[5, 10]} bind:page>
 	{#snippet empty()}
 		<p>No scholar matches that.</p>
 		<Button variant="outline" size="small" onclick={() => (search = '')}>Show everyone</Button>
